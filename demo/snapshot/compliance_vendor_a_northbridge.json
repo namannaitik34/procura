@@ -1,0 +1,1907 @@
+{
+  "specialist": "spec_compliance",
+  "version": "0.1.0",
+  "result": {
+    "package": "SECTION 26 24 13 - SWITCHBOARDS",
+    "vendor": "vendor_a_northbridge",
+    "spec_doc_id": "262413_switchboards",
+    "submittal_doc_ids": [
+      "vendor_a_northbridge"
+    ],
+    "findings": [
+      {
+        "requirement": {
+          "req_id": "R-1.1.A-1",
+          "section": "1.1.A",
+          "text": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+          "attribute": "Voltage class",
+          "operator": "<=",
+          "value": "600 V",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 VAC",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 VAC, 3 phase, 4 wire, 60 Hz",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The system voltage of 480Y/277 VAC is within the 600 V and below scope. Numeric check: submitted 480Y/277 VAC (480) <= required 600 V (600) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.A-1",
+          "section": "1.3.A",
+          "text": "Product data for each switchboard, including ratings, dimensions and weights.",
+          "attribute": "Product data with ratings, dimensions and weights",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "Product data with ratings and dimensions; no weights",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "1. Product data and ratings (page 2)",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "Ratings (page 2) and dimensions (page 3) are provided. Equipment weights are not stated anywhere in the submittal.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.B-1",
+          "section": "1.3.B",
+          "text": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+          "attribute": "Shop drawings (front elevations, one-line, bus arrangement, conduit entry)",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "Shop drawing summary with dimensions and conduit entry only",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Conduit entry: top and bottom.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "Only a text shop drawing summary is provided, covering dimensions and conduit entry. Front elevations, the one-line diagram and the bus arrangement are not shown.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.C-1",
+          "section": "1.3.C",
+          "text": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+          "attribute": "Seismic qualification certificate included in submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Certificate NB-SC-2291 attached",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 4,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certificate NB-SC-2291 attached to this submittal.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The seismic certificate is stated as attached to the submittal, not 'available upon request'.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.D-1",
+          "section": "1.3.D",
+          "text": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+          "attribute": "Certified factory test reports",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.D",
+            "row": null,
+            "url": null,
+            "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Certified test reports issued before shipment",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 4,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certified test reports issued before shipment.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Certified factory test reports will be provided before shipment, as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-1",
+          "section": "1.4.A",
+          "text": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+          "attribute": "Warranty duration",
+          "operator": ">=",
+          "value": "24 months",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "24 months from substantial completion",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Warranty: 24 months from substantial completion, covering materials and workmanship.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The warranty meets the 24-month minimum for materials and workmanship. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-1",
+          "section": "2.1.A",
+          "text": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+          "attribute": "Manufacturer experience",
+          "operator": ">=",
+          "value": "10 years",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "The submittal does not state the manufacturer's years of experience producing UL 891 switchboards.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-1",
+          "section": "2.2.A",
+          "text": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+          "attribute": "System voltage",
+          "operator": "==",
+          "value": "480Y/277 V, 3-phase, 4-wire, 60 Hz",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 VAC, 3 phase, 4 wire, 60 Hz",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 VAC, 3 phase, 4 wire, 60 Hz",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The system voltage matches the specification. Numeric check: submitted 480Y/277 VAC (480) == required 480Y/277 V (480) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.B-1",
+          "section": "2.2.B",
+          "text": "Main bus continuous current rating: 4000 A.",
+          "attribute": "Main bus continuous current rating",
+          "operator": ">=",
+          "value": "4000 A",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.B",
+            "row": null,
+            "url": null,
+            "quote": "Main bus continuous current rating: 4000 A.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "4000 A continuous",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "4000 A continuous",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The main bus rating meets the 4000 A requirement. Numeric check: submitted 4000 A (4000) >= required 4000 A (4000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.C-1",
+          "section": "2.2.C",
+          "text": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+          "attribute": "Short-circuit current rating",
+          "operator": ">=",
+          "value": "65 kA symmetrical at 480 V",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.C",
+            "row": null,
+            "url": null,
+            "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "100 kA symmetrical at 480 V",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "100 kA symmetrical at 480 V, fully rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 100 kA rating exceeds the 65 kA minimum. Numeric check: submitted 100 kA (100000) >= required 65 kA (65000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.C-2",
+          "section": "2.2.C",
+          "text": "Series ratings are not acceptable.",
+          "attribute": "Fully rated (no series rating)",
+          "operator": "text",
+          "value": "fully rated",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.C",
+            "row": null,
+            "url": null,
+            "quote": "Series ratings are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "fully rated",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "100 kA symmetrical at 480 V, fully rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The switchboard is stated as fully rated, not series rated.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.D-1",
+          "section": "2.2.D",
+          "text": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+          "attribute": "Design ambient temperature",
+          "operator": ">=",
+          "value": "40 deg C",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.D",
+            "row": null,
+            "url": null,
+            "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "40 deg C",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| Ambient rating | 40 deg C |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The ambient rating meets the 40 deg C requirement. Numeric check: submitted 40 deg C (40) >= required 40 deg C (40) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-1",
+          "section": "2.3.A",
+          "text": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+          "attribute": "Phase and neutral bus material",
+          "operator": "in",
+          "value": "copper tin-plated, copper silver-plated",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Copper, tin-plated",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| Phase and neutral bus | Copper, tin-plated |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Tin-plated copper is an accepted bus material.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-2",
+          "section": "2.3.A",
+          "text": "Aluminum bus is not acceptable.",
+          "attribute": "Aluminum bus prohibited",
+          "operator": "text",
+          "value": "no aluminum bus",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Aluminum bus is not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Copper, tin-plated",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| Phase and neutral bus | Copper, tin-plated |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The phase and neutral bus is copper; no aluminum bus is offered.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-1",
+          "section": "2.3.B",
+          "text": "Neutral bus: 100 percent rated.",
+          "attribute": "Neutral bus rating",
+          "operator": ">=",
+          "value": "100 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Neutral bus: 100 percent rated.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "100% rated",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| Neutral rating | 100% rated |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The neutral bus is 100 percent rated. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.C-1",
+          "section": "2.3.C",
+          "text": "Ground bus: copper, extending the full length of the switchboard.",
+          "attribute": "Ground bus",
+          "operator": "text",
+          "value": "copper, full length",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Ground bus: copper, extending the full length of the switchboard.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Copper, full length",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| Ground bus | Copper, full length |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The ground bus is copper and runs the full length of the switchboard.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.A-1",
+          "section": "2.4.A",
+          "text": "Type: NEMA 1, general purpose, indoor.",
+          "attribute": "Enclosure type",
+          "operator": "==",
+          "value": "NEMA 1",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Type: NEMA 1, general purpose, indoor.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "NEMA 1, indoor",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "NEMA 1, indoor, front accessible",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The enclosure type matches NEMA 1, indoor. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.B-1",
+          "section": "2.4.B",
+          "text": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+          "attribute": "Overall height including lifting provisions",
+          "operator": "<=",
+          "value": "90 inches",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.B",
+            "row": null,
+            "url": null,
+            "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "90 in H including removable lifting angles",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Overall dimensions: 90 in H x 60 in D x 228 in W (6 sections). Height includes removable lifting angles.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The overall height including lifting provisions is 90 in, which equals the 90 in maximum. Numeric check: submitted 90 in (2286) <= required 90 inches (2286) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.C-1",
+          "section": "2.4.C",
+          "text": "Front-accessible construction; rear access is not available in this room.",
+          "attribute": "Front-accessible construction",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.C",
+            "row": null,
+            "url": null,
+            "quote": "Front-accessible construction; rear access is not available in this room.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "front accessible",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "NEMA 1, indoor, front accessible",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Front-accessible construction is stated.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-1",
+          "section": "2.5.A",
+          "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "attribute": "Main device type",
+          "operator": "in",
+          "value": "electrically operated power circuit breaker, insulated-case circuit breaker",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "4000 A electrically operated insulated-case circuit breaker",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Main device: 4000 A electrically operated insulated-case circuit breaker, LSIG electronic trip.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The main device is an insulated-case circuit breaker, which is an accepted type.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-2",
+          "section": "2.5.A",
+          "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "attribute": "Main trip unit",
+          "operator": "==",
+          "value": "LSIG electronic",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "LSIG electronic trip",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Main device: 4000 A electrically operated insulated-case circuit breaker, LSIG electronic trip.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The main breaker has an LSIG electronic trip unit. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.B-1",
+          "section": "2.5.B",
+          "text": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+          "attribute": "Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A)",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.B",
+            "row": null,
+            "url": null,
+            "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Arc energy reduction maintenance switch with blue status light on main and feeders 1200 A and above",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Arc energy reduction maintenance switch with blue status light provided on the main and all feeders 1200 A and above (NEC 240.87).",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A maintenance switch with local status indicator is provided on all breakers 1200 A and above, per NEC 240.87.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-1",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker type",
+          "operator": "in",
+          "value": "molded-case, insulated-case",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "insulated-case and molded-case breakers",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The feeder breaker types are acceptable.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-2",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker trip unit",
+          "operator": "==",
+          "value": "electronic",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "electronic trip",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The feeder breakers have electronic trip units. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-3",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker interrupting rating",
+          "operator": ">=",
+          "value": "65 kA (full switchboard SCCR)",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "fully rated 100 kA",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The feeders are fully rated at 100 kA, which meets the full switchboard SCCR. Numeric check: submitted 100 kA (100000) >= required 65 kA (65000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-1",
+          "section": "2.6.A",
+          "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "attribute": "Meter accuracy",
+          "operator": "==",
+          "value": "ANSI C12.20 Class 0.2",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "ANSI C12.20 Class 0.2",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Metering: revenue-grade power meter, ANSI C12.20 Class 0.2 accuracy, Modbus TCP and BACnet/IP.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The meter is revenue-grade with Class 0.2 accuracy. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-2",
+          "section": "2.6.A",
+          "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "attribute": "Meter communication",
+          "operator": "==",
+          "value": "Modbus TCP",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Modbus TCP and BACnet/IP",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Metering: revenue-grade power meter, ANSI C12.20 Class 0.2 accuracy, Modbus TCP and BACnet/IP.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Modbus TCP communication is provided; BACnet/IP is offered in addition. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.7.A-1",
+          "section": "2.7.A",
+          "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "attribute": "SPD type / listing",
+          "operator": "in",
+          "value": "Type 1, Type 2 per UL 1449 5th Edition",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.7.A",
+            "row": null,
+            "url": null,
+            "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Type 1, UL 1449 5th Edition",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Surge protection: integral SPD, Type 1, UL 1449 5th Edition, 200 kA per phase surge current rating.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The integral SPD is Type 1 per UL 1449 5th Edition.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.7.A-2",
+          "section": "2.7.A",
+          "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "attribute": "SPD surge current rating",
+          "operator": ">=",
+          "value": "200 kA per phase",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.7.A",
+            "row": null,
+            "url": null,
+            "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "200 kA per phase",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Surge protection: integral SPD, Type 1, UL 1449 5th Edition, 200 kA per phase surge current rating.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The surge current rating meets the 200 kA per phase minimum. Numeric check: submitted 200 kA (200000) >= required 200 kA (200000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.8.A-1",
+          "section": "2.8.A",
+          "text": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+          "attribute": "Seismic certification",
+          "operator": "==",
+          "value": "ICC-ES AC156, Ip = 1.5",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.8.A",
+            "row": null,
+            "url": null,
+            "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "ICC-ES AC156, Ip = 1.5, SDS up to 2.5 g",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 4,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic: certified per ICC-ES AC156 shake-table testing, Ip = 1.5, SDS up to 2.5 g.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "inferred",
+        "confidence": 0.35,
+        "explanation": "Certification is per ICC-ES AC156 with Ip = 1.5. Confirm the project site SDS does not exceed the certified 2.5 g. Submitted value 'ICC-ES AC156, Ip = 1.5, SDS up to 2.5 g' does not appear in the quoted evidence.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.8.A-2",
+          "section": "2.8.A",
+          "text": "The certificate shall be included in the action submittal.",
+          "attribute": "Seismic certificate in action submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.8.A",
+            "row": null,
+            "url": null,
+            "quote": "The certificate shall be included in the action submittal.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Certificate NB-SC-2291 attached",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 4,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certificate NB-SC-2291 attached to this submittal.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The certificate is stated as included in the submittal.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-1",
+          "section": "3.1.A",
+          "text": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+          "attribute": "UL 891 production test reports (dielectric and functional)",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 891 production tests incl. dielectric withstand and functional tests; certified reports",
+        "evidence": [
+          {
+            "doc_id": "vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 4,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Factory tests: standard production tests per UL 891, including dielectric withstand and functional tests. Certified test reports issued before shipment.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The required UL 891 production tests are included, with certified reports.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "complies": 28,
+      "deviates": 0,
+      "missing": 1,
+      "needs_review": 3
+    },
+    "critical_deviations": [],
+    "recommendation": "approve_as_noted"
+  },
+  "sources": [
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Main bus continuous current rating: 4000 A.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Series ratings are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.D",
+      "row": null,
+      "url": null,
+      "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Aluminum bus is not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Neutral bus: 100 percent rated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Ground bus: copper, extending the full length of the switchboard.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Type: NEMA 1, general purpose, indoor.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.B",
+      "row": null,
+      "url": null,
+      "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.C",
+      "row": null,
+      "url": null,
+      "quote": "Front-accessible construction; rear access is not available in this room.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.B",
+      "row": null,
+      "url": null,
+      "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "The certificate shall be included in the action submittal.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 VAC, 3 phase, 4 wire, 60 Hz",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "1. Product data and ratings (page 2)",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Conduit entry: top and bottom.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 4,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certificate NB-SC-2291 attached to this submittal.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 4,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certified test reports issued before shipment.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Warranty: 24 months from substantial completion, covering materials and workmanship.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 VAC, 3 phase, 4 wire, 60 Hz",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "4000 A continuous",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "100 kA symmetrical at 480 V, fully rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "100 kA symmetrical at 480 V, fully rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| Ambient rating | 40 deg C |",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| Phase and neutral bus | Copper, tin-plated |",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| Phase and neutral bus | Copper, tin-plated |",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| Neutral rating | 100% rated |",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| Ground bus | Copper, full length |",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "NEMA 1, indoor, front accessible",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Overall dimensions: 90 in H x 60 in D x 228 in W (6 sections). Height includes removable lifting angles.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "NEMA 1, indoor, front accessible",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Main device: 4000 A electrically operated insulated-case circuit breaker, LSIG electronic trip.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Main device: 4000 A electrically operated insulated-case circuit breaker, LSIG electronic trip.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Arc energy reduction maintenance switch with blue status light provided on the main and all feeders 1200 A and above (NEC 240.87).",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: insulated-case and molded-case breakers, electronic trip, fully rated 100 kA.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Metering: revenue-grade power meter, ANSI C12.20 Class 0.2 accuracy, Modbus TCP and BACnet/IP.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Metering: revenue-grade power meter, ANSI C12.20 Class 0.2 accuracy, Modbus TCP and BACnet/IP.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Surge protection: integral SPD, Type 1, UL 1449 5th Edition, 200 kA per phase surge current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Surge protection: integral SPD, Type 1, UL 1449 5th Edition, 200 kA per phase surge current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 4,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic: certified per ICC-ES AC156 shake-table testing, Ip = 1.5, SDS up to 2.5 g.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 4,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certificate NB-SC-2291 attached to this submittal.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Submittal Package NB-26-0412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 4,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Factory tests: standard production tests per UL 891, including dielectric withstand and functional tests. Certified test reports issued before shipment.",
+      "verified": true
+    }
+  ],
+  "confidence": 0.79,
+  "needs_human": true,
+  "human_review_reasons": [
+    "R-1.3.A-1 (Product data with ratings, dimensions and weights): needs_review, confidence 0.4",
+    "R-1.3.B-1 (Shop drawings (front elevations, one-line, bus arrangement, conduit entry)): needs_review, confidence 0.4",
+    "R-2.8.A-1 (Seismic certification): needs_review, confidence 0.35"
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 4515,
+    "output_tokens": 5857,
+    "cost_usd": 0.1352,
+    "latency_s": 40.64,
+    "llm_calls": 1,
+    "started_at": "2026-11-26T16:34:17.995629+00:00"
+  }
+}

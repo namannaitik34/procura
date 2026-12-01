@@ -1,0 +1,36 @@
+{
+  "_about": "Hand-labelled expected status per spec paragraph for each synthetic Project Alpha submittal. A list means any of those statuses is acceptable (genuinely ambiguous cases). Paragraphs that are not product requirements (1.1, 1.2, 1.3.A/B, 3.2) are not scored.",
+  "_revisions": [
+    "2026-11-26, after the first real-model run (93.7% on the original labels): three labels widened to also accept 'needs_review' because the documents really are ambiguous: vendor_b 2.3.C (submittal says ground bus 'copper' but never 'full length'); vendor_b 2.4.C ('front and rear accessible' in a room with no rear access); vendor_c 2.4.B ('90 in' at the limit, not stated whether it includes lifting provisions). No label was changed toward 'complies'. Project Alpha is the development set; the held-out set is scored without any relabelling."
+  ],
+  "spec": "data/project_alpha/spec/262413_switchboards.md",
+  "vendors": {
+    "vendor_a_northbridge": {
+      "1.3.C": "complies", "1.3.D": "complies", "1.4.A": "complies",
+      "2.1.A": ["missing", "needs_review"],
+      "2.2.A": "complies", "2.2.B": "complies", "2.2.C": "complies", "2.2.D": "complies",
+      "2.3.A": "complies", "2.3.B": "complies", "2.3.C": "complies",
+      "2.4.A": "complies", "2.4.B": "complies", "2.4.C": "complies",
+      "2.5.A": "complies", "2.5.B": "complies", "2.5.C": "complies",
+      "2.6.A": "complies", "2.7.A": "complies", "2.8.A": "complies", "3.1.A": "complies"
+    },
+    "vendor_b_calder": {
+      "1.3.C": ["deviates", "missing"], "1.3.D": ["missing", "needs_review"], "1.4.A": "deviates",
+      "2.1.A": ["missing", "needs_review"],
+      "2.2.A": "complies", "2.2.B": "complies", "2.2.C": "deviates", "2.2.D": "complies",
+      "2.3.A": "deviates", "2.3.B": "complies", "2.3.C": ["complies", "needs_review"],
+      "2.4.A": "complies", "2.4.B": "deviates", "2.4.C": ["complies", "needs_review"],
+      "2.5.A": "deviates", "2.5.B": ["needs_review", "deviates"], "2.5.C": ["missing", "needs_review"],
+      "2.6.A": "deviates", "2.7.A": "deviates", "2.8.A": ["missing", "deviates"], "3.1.A": ["needs_review", "missing", "complies"]
+    },
+    "vendor_c_westmark": {
+      "1.3.C": "complies", "1.3.D": ["complies", "needs_review"], "1.4.A": ["needs_review", "missing"],
+      "2.1.A": ["missing", "needs_review"],
+      "2.2.A": "complies", "2.2.B": "complies", "2.2.C": "complies", "2.2.D": "complies",
+      "2.3.A": "complies", "2.3.B": "complies", "2.3.C": "complies",
+      "2.4.A": "complies", "2.4.B": ["complies", "needs_review"], "2.4.C": "complies",
+      "2.5.A": "complies", "2.5.B": "missing", "2.5.C": "complies",
+      "2.6.A": "deviates", "2.7.A": "complies", "2.8.A": "complies", "3.1.A": "complies"
+    }
+  }
+}

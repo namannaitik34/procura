@@ -1,0 +1,22 @@
+{
+  "_about": "Hand-worked leveling answers for the synthetic Project Alpha bids, with compliance checked first. Totals follow the plug rules in procura/specialists/bid_leveling.py; worked arithmetic is in tests/test_bid_leveling.py.",
+  "checklist": "data/project_alpha/bids/scope_checklist.json",
+  "spec": "data/project_alpha/spec/262413_switchboards.md",
+  "vendors": {
+    "vendor_a_northbridge": {"bid": "data/project_alpha/bids/bid_vendor_a_northbridge.md",
+                             "submittal": "data/project_alpha/submittals/vendor_a_northbridge.md",
+                             "adjusted_total_usd": 1184500, "eligibility": "eligible",
+                             "must_flag": ["hidden_exclusion"]},
+    "vendor_b_calder": {"bid": "data/project_alpha/bids/bid_vendor_b_calder.md",
+                        "submittal": "data/project_alpha/submittals/vendor_b_calder.md",
+                        "adjusted_total_usd": 1100400, "eligibility": "ineligible",
+                        "must_flag": ["escalation", "short_validity", "payment_terms", "non_compliance"]},
+    "vendor_c_westmark": {"bid": "data/project_alpha/bids/bid_vendor_c_westmark.md",
+                          "submittal": "data/project_alpha/submittals/vendor_c_westmark.md",
+                          "adjusted_total_usd": 1074000, "eligibility": "conditional",
+                          "must_flag": ["arithmetic_error", "non_compliance"]}
+  },
+  "recommended_vendor_id": "vendor_c_westmark",
+  "runner_up_vendor_id": "vendor_a_northbridge",
+  "total_tolerance_usd": 15000
+}

@@ -1,0 +1,13 @@
+{
+  "package": "26 32 13 Engine Generators - GEN-B1, Project Beta",
+  "_about": "Leveling checklist written by the team for the held-out set. Allowances are synthetic engineer's estimates, used only when no bidder priced an item separately.",
+  "items": [
+    {"scope_id": "S1", "description": "2,000 kWe diesel generator set with enclosure and sub-base tank per spec 26 32 13 (base equipment)", "allowance_usd": null},
+    {"scope_id": "S2", "description": "Freight to jobsite, delivered and offloaded", "allowance_usd": 25000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S3", "description": "Factory-authorized startup and commissioning", "allowance_usd": 20000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S4", "description": "On-site 4-hour load bank test with load bank rental", "allowance_usd": 10000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S5", "description": "Owner training", "allowance_usd": 5000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S6", "description": "First fill of diesel fuel", "allowance_usd": 12000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S7", "description": "Seismic certification documentation per spec 2.6", "allowance_usd": 4000, "allowance_source": "Team estimate (synthetic)"}
+  ]
+}

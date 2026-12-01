@@ -1,0 +1,29 @@
+{
+  "_about": "HELD-OUT set. Written 2026-11-29, after the Project Alpha results, by the same person who wrote the prompts (not ideal; a teammate-written set is stronger). Frozen before the first run: no prompt, code or label changes until the first result is recorded. Different equipment (diesel generator), different vendors, different document styles (dotted lists, prose, tables) and units (kWe, MW, kVA, dBA, deg C, hours, gallons). A list means any of those statuses is acceptable. 1.1, 1.2 and 3.2 are not scored.",
+  "spec": "data/project_beta/spec/263213_engine_generators.md",
+  "vendors": {
+    "vendor_d_harrowgate": {
+      "1.3.A": "complies", "1.3.B": "complies", "1.3.C": "complies", "1.3.D": "complies", "1.4.A": "complies",
+      "2.1.A": "complies", "2.1.B": "complies", "2.1.C": "complies", "2.1.D": "complies", "2.1.E": "complies",
+      "2.2.A": "deviates", "2.2.B": "complies",
+      "2.3.A": "complies", "2.3.B": "complies",
+      "2.4.A": "complies", "2.5.A": "complies", "2.6.A": "complies", "3.1.A": "complies"
+    },
+    "vendor_e_kestrel": {
+      "1.3.A": ["deviates", "missing", "needs_review"], "1.3.B": "complies", "1.3.C": "complies",
+      "1.3.D": ["deviates", "missing"], "1.4.A": "deviates",
+      "2.1.A": "deviates", "2.1.B": "complies", "2.1.C": "complies", "2.1.D": "complies", "2.1.E": "complies",
+      "2.2.A": "deviates", "2.2.B": "deviates",
+      "2.3.A": "deviates", "2.3.B": "deviates",
+      "2.4.A": ["deviates", "missing"], "2.5.A": "complies", "2.6.A": ["deviates", "missing"], "3.1.A": "complies"
+    },
+    "vendor_f_brightwater": {
+      "1.3.A": "complies", "1.3.B": "complies", "1.3.C": ["deviates", "missing", "needs_review"],
+      "1.3.D": "complies", "1.4.A": "complies",
+      "2.1.A": "complies", "2.1.B": "complies", "2.1.C": "complies", "2.1.D": "complies", "2.1.E": "complies",
+      "2.2.A": "complies", "2.2.B": "complies",
+      "2.3.A": ["needs_review", "missing"], "2.3.B": "complies",
+      "2.4.A": ["missing", "deviates"], "2.5.A": "complies", "2.6.A": "complies", "3.1.A": "deviates"
+    }
+  }
+}

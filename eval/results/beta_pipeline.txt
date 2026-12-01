@@ -1,0 +1,29 @@
+[compliance] vendor_d_harrowgate: revise_and_resubmit, critical ['R-2.2.A-2']
+[compliance] vendor_e_kestrel: revise_and_resubmit, critical ['R-1.3.D-1', 'R-2.1.A-1', 'R-2.2.A-2', 'R-2.2.B-1', 'R-2.3.B-2', 'R-2.6.A-2']
+[compliance] vendor_f_brightwater: approve_as_noted, critical []
+
+  PASS  vendor_d_harrowgate adjusted total 1440000.0 ~ 1440000
+  PASS  vendor_d_harrowgate eligibility conditional in ['conditional']
+  PASS  vendor_d_harrowgate flags short_validity
+  PASS  vendor_d_harrowgate flags hidden_exclusion
+  PASS  vendor_e_kestrel adjusted total 1314700.0 ~ 1314700
+  PASS  vendor_e_kestrel eligibility ineligible in ['ineligible']
+  PASS  vendor_e_kestrel flags escalation
+  PASS  vendor_e_kestrel flags payment_terms
+  PASS  vendor_e_kestrel flags non_compliance
+  PASS  vendor_f_brightwater adjusted total 1352800.0 ~ 1352800
+  PASS  vendor_f_brightwater eligibility conditional in ['conditional', 'eligible']
+  PASS  vendor_f_brightwater flags payment_terms
+  PASS  recommended vendor_f_brightwater
+  PASS  runner-up vendor_d_harrowgate
+
+14/14 checks passed
+Award reasons:
+  - Brightwater Energy has the lowest leveled total of the technically acceptable bids: $1,352,800 (base $1,345,000 + $7,800 adjustments).
+  - Award is CONDITIONAL: deviations cured by priced alternates: R-3.1.A-1.
+  - Unpriced items to settle before award: cure for R-2.4.A-1: Modbus TCP gateway for the controller, unpriced (price on request) (bidder gave no price).
+  - Runner-up Harrowgate Power Ltd. at $1,440,000 (+$87,200, conditional).
+  - Quoted lead time 40-44 weeks; check against the need-by date with the delivery-risk specialist.
+  - Kestrel Generator Systems excluded although its base bid is the lowest: uncured critical deviations: Seismic certificate included in submittal deviates (Available upon request) [spec 1.3.D]; Standby rating deviates (1,750 kWe standby) [spec 2.1.A]; Alternator temperature rise deviates (125 deg C) [spec 2.2.A]; Excitation type deviates (AREP auxiliary winding) [spec 2.2.B]; Component importance factor missing (not stated) [spec 2.6.A].
+
+Model claude-opus-5-5 | calls 7 | tokens 26742 in / 25511 out | cost $0.6172 | LLM time 186s

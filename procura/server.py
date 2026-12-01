@@ -1,0 +1,117 @@
+"""MCP server: exposes each Procura specialist as a tool Amber can call.
+
+Run:  procura-mcp            (stdio, for Claude Desktop / any MCP client)
+      procura-mcp --http     (streamable HTTP)
+"""
+
+from __future__ import annotations
+
+import sys
+from typing import Any
+
+from mcp.server.mcpserver import MCPServer
+
+from . import api
+
+server = MCPServer(
+    name="procura",
+    title="Procura procurement specialists",
+    instructions=(
+        "Specialist agents for construction procurement. Every tool returns an Envelope: "
+        "result, sources (doc/page/quote, each verified against the document), confidence 0-1, "
+        "needs_human and human_review_reasons. If needs_human is true, do not act on the result "
+        "without a person's sign-off."
+    ),
+    version="0.1.0",
+)
+
+
+@server.tool(
+    title="Extract spec requirements",
+    description=(
+        "Read a specification section (PDF/MD/TXT path) and return every checkable requirement, "
+        "each with a verbatim quote and page verified against the spec. Reuse the output as the "
+        "`requirements` input of check_submittal_compliance to score several vendors on the same list."
+    ),
+)
+def extract_spec_requirements(spec_path: str) -> dict[str, Any]:
+    return api.run_extract_requirements(spec_path)
+
+
+@server.tool(
+    title="Check submittal compliance",
+    description=(
+        "Check a vendor's submittal documents against a specification section. Returns one finding per "
+        "requirement (complies / deviates / missing / needs_review) citing both the spec and the "
+        "submittal page, a confidence per finding, and an approve / revise_and_resubmit recommendation."
+    ),
+)
+def check_submittal_compliance(
+    spec_path: str,
+    submittal_paths: list[str],
+    vendor: str,
+    package: str = "",
+    requirements: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    return api.run_compliance(spec_path, submittal_paths, vendor, package, requirements)
+
+
+@server.tool(
+    title="Level bids",
+    description=(
+        "Level several vendors' bids for one package on a common scope checklist (JSON path). Finds "
+        "exclusions, 'by others' items and hidden conditions, re-adds each bid's arithmetic, prices gaps "
+        "(median of other bidders' prices, else the checklist allowance, else flagged unpriced), adds "
+        "alternates that cure compliance deviations, and recommends an award with reasons. "
+        "bids: [{vendor_id, bid_path}]. compliance (optional): {vendor_id: Envelope returned by "
+        "check_submittal_compliance}; without it technical acceptability is not checked. "
+        "Always returns needs_human=true: an award commits money."
+    ),
+)
+def level_bids(
+    bids: list[dict[str, str]],
+    checklist_path: str,
+    compliance: dict[str, dict[str, Any]] | None = None,
+    package: str = "",
+) -> dict[str, Any]:
+    return api.run_level_bids(bids, checklist_path, compliance, package)
+
+
+@server.tool(
+    title="Predict lead time",
+    description=(
+        "Forecast when one procurement-log item (by equipment tag) will arrive on site, as P10/P50/P90 dates. "
+        "Accounts for when the vendor's clock starts (order vs submittal approval, adding the review cycle if "
+        "not yet approved), how much quotes for that equipment category have slipped historically, and transit. "
+        "Lists every driver and assumption with the CSV rows used. as_of: ISO date (default today)."
+    ),
+)
+def predict_lead_time(procurement_log_path: str, tag: str, as_of: str | None = None,
+                      history_path: str | None = None, cycles_path: str | None = None) -> dict[str, Any]:
+    return api.run_lead_time(procurement_log_path, tag, as_of, history_path, cycles_path)
+
+
+@server.tool(
+    title="Assess delivery risk",
+    description=(
+        "Link the schedule (CSV: activity_id, activity_name, equipment_tag, start, finish, total_float_days) to "
+        "the procurement log by equipment tag, forecast every item's arrival, and rank the items that will really "
+        "hold up the project by P(late) and expected slip beyond float. Each suggested action carries P(late) "
+        "after taking it (what-if). Pass a level_bids Envelope as `leveling` and its package tag as "
+        "`leveling_tag` to use the recommended bidder's lead time and test the other acceptable bidders. "
+        "Flags records that exist in only one system."
+    ),
+)
+def assess_delivery_risk(schedule_path: str, procurement_log_path: str, as_of: str | None = None,
+                         leveling: dict[str, Any] | None = None, leveling_tag: str | None = None,
+                         receiving_buffer_days: int = 14) -> dict[str, Any]:
+    return api.run_delivery_risk(schedule_path, procurement_log_path, as_of, leveling, leveling_tag,
+                                 receiving_buffer_days)
+
+
+def main() -> None:
+    server.run("streamable-http" if "--http" in sys.argv else "stdio")
+
+
+if __name__ == "__main__":
+    main()

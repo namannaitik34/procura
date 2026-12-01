@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procura · procurement specialists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=8">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" title="Back to the Procura home page">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <div class="brand-name">Procura</div>
+        <div class="brand-sub">Procurement specialists for Amber</div>
+      </div>
+    </a>
+    <div class="project" id="project"></div>
+    <div class="run-controls">
+      <span class="mode-chip" id="modeChip"></span>
+      <button class="btn" id="btnReplay">Load recorded run</button>
+      <button class="btn primary" id="btnLive">Run live with Claude</button>
+    </div>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="Specialists">
+    <button data-tab="upload" class="step"><span class="n">↑</span>Documents</button>
+    <button data-tab="compliance" class="step active"><span class="n">1</span>Spec compliance</button>
+    <button data-tab="leveling" class="step"><span class="n">2</span>Bid leveling</button>
+    <button data-tab="risk" class="step"><span class="n">3</span>Delivery risk</button>
+    <button data-tab="trail" class="step"><span class="n">4</span>Audit trail</button>
+  </nav>
+
+  <div class="progress" id="progress" hidden></div>
+
+  <main id="main"></main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <button class="icon-btn" id="drawerBack" hidden aria-label="Back">←</button>
+      <div class="drawer-title" id="drawerTitle"></div>
+      <button class="icon-btn" id="drawerClose" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

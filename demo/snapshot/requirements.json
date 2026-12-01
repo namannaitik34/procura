@@ -1,0 +1,952 @@
+{
+  "specialist": "spec_requirements",
+  "version": "0.1.0",
+  "result": {
+    "spec_doc_id": "262413_switchboards",
+    "requirements": [
+      {
+        "req_id": "R-1.1.A-1",
+        "section": "1.1.A",
+        "text": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+        "attribute": "Voltage class",
+        "operator": "<=",
+        "value": "600 V",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.A-1",
+        "section": "1.3.A",
+        "text": "Product data for each switchboard, including ratings, dimensions and weights.",
+        "attribute": "Product data with ratings, dimensions and weights",
+        "operator": "present",
+        "value": null,
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.B-1",
+        "section": "1.3.B",
+        "text": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+        "attribute": "Shop drawings (front elevations, one-line, bus arrangement, conduit entry)",
+        "operator": "present",
+        "value": null,
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.3.B",
+          "row": null,
+          "url": null,
+          "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.C-1",
+        "section": "1.3.C",
+        "text": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+        "attribute": "Seismic qualification certificate included in submittal",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.3.C",
+          "row": null,
+          "url": null,
+          "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.D-1",
+        "section": "1.3.D",
+        "text": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+        "attribute": "Certified factory test reports",
+        "operator": "present",
+        "value": null,
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.3.D",
+          "row": null,
+          "url": null,
+          "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.4.A-1",
+        "section": "1.4.A",
+        "text": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+        "attribute": "Warranty duration",
+        "operator": ">=",
+        "value": "24 months",
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 1,
+          "section": "1.4.A",
+          "row": null,
+          "url": null,
+          "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-1",
+        "section": "2.1.A",
+        "text": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+        "attribute": "Manufacturer experience",
+        "operator": ">=",
+        "value": "10 years",
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.A-1",
+        "section": "2.2.A",
+        "text": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+        "attribute": "System voltage",
+        "operator": "==",
+        "value": "480Y/277 V, 3-phase, 4-wire, 60 Hz",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.2.A",
+          "row": null,
+          "url": null,
+          "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.B-1",
+        "section": "2.2.B",
+        "text": "Main bus continuous current rating: 4000 A.",
+        "attribute": "Main bus continuous current rating",
+        "operator": ">=",
+        "value": "4000 A",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.2.B",
+          "row": null,
+          "url": null,
+          "quote": "Main bus continuous current rating: 4000 A.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.C-1",
+        "section": "2.2.C",
+        "text": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+        "attribute": "Short-circuit current rating",
+        "operator": ">=",
+        "value": "65 kA symmetrical at 480 V",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.2.C",
+          "row": null,
+          "url": null,
+          "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.C-2",
+        "section": "2.2.C",
+        "text": "Series ratings are not acceptable.",
+        "attribute": "Fully rated (no series rating)",
+        "operator": "text",
+        "value": "fully rated",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.2.C",
+          "row": null,
+          "url": null,
+          "quote": "Series ratings are not acceptable.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.D-1",
+        "section": "2.2.D",
+        "text": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+        "attribute": "Design ambient temperature",
+        "operator": ">=",
+        "value": "40 deg C",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.2.D",
+          "row": null,
+          "url": null,
+          "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.A-1",
+        "section": "2.3.A",
+        "text": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+        "attribute": "Phase and neutral bus material",
+        "operator": "in",
+        "value": "copper tin-plated, copper silver-plated",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.A-2",
+        "section": "2.3.A",
+        "text": "Aluminum bus is not acceptable.",
+        "attribute": "Aluminum bus prohibited",
+        "operator": "text",
+        "value": "no aluminum bus",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Aluminum bus is not acceptable.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.B-1",
+        "section": "2.3.B",
+        "text": "Neutral bus: 100 percent rated.",
+        "attribute": "Neutral bus rating",
+        "operator": ">=",
+        "value": "100 percent",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.3.B",
+          "row": null,
+          "url": null,
+          "quote": "Neutral bus: 100 percent rated.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.C-1",
+        "section": "2.3.C",
+        "text": "Ground bus: copper, extending the full length of the switchboard.",
+        "attribute": "Ground bus",
+        "operator": "text",
+        "value": "copper, full length",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.3.C",
+          "row": null,
+          "url": null,
+          "quote": "Ground bus: copper, extending the full length of the switchboard.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.4.A-1",
+        "section": "2.4.A",
+        "text": "Type: NEMA 1, general purpose, indoor.",
+        "attribute": "Enclosure type",
+        "operator": "==",
+        "value": "NEMA 1",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.4.A",
+          "row": null,
+          "url": null,
+          "quote": "Type: NEMA 1, general purpose, indoor.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.4.B-1",
+        "section": "2.4.B",
+        "text": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+        "attribute": "Overall height including lifting provisions",
+        "operator": "<=",
+        "value": "90 inches",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.4.B",
+          "row": null,
+          "url": null,
+          "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.4.C-1",
+        "section": "2.4.C",
+        "text": "Front-accessible construction; rear access is not available in this room.",
+        "attribute": "Front-accessible construction",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 2,
+          "section": "2.4.C",
+          "row": null,
+          "url": null,
+          "quote": "Front-accessible construction; rear access is not available in this room.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.A-1",
+        "section": "2.5.A",
+        "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+        "attribute": "Main device type",
+        "operator": "in",
+        "value": "electrically operated power circuit breaker, insulated-case circuit breaker",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.A",
+          "row": null,
+          "url": null,
+          "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.A-2",
+        "section": "2.5.A",
+        "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+        "attribute": "Main trip unit",
+        "operator": "==",
+        "value": "LSIG electronic",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.A",
+          "row": null,
+          "url": null,
+          "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.B-1",
+        "section": "2.5.B",
+        "text": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+        "attribute": "Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A)",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.B",
+          "row": null,
+          "url": null,
+          "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.C-1",
+        "section": "2.5.C",
+        "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+        "attribute": "Feeder breaker type",
+        "operator": "in",
+        "value": "molded-case, insulated-case",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.C",
+          "row": null,
+          "url": null,
+          "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.C-2",
+        "section": "2.5.C",
+        "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+        "attribute": "Feeder breaker trip unit",
+        "operator": "==",
+        "value": "electronic",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.C",
+          "row": null,
+          "url": null,
+          "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.C-3",
+        "section": "2.5.C",
+        "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+        "attribute": "Feeder breaker interrupting rating",
+        "operator": ">=",
+        "value": "65 kA (full switchboard SCCR)",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.5.C",
+          "row": null,
+          "url": null,
+          "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.6.A-1",
+        "section": "2.6.A",
+        "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+        "attribute": "Meter accuracy",
+        "operator": "==",
+        "value": "ANSI C12.20 Class 0.2",
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.6.A",
+          "row": null,
+          "url": null,
+          "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.6.A-2",
+        "section": "2.6.A",
+        "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+        "attribute": "Meter communication",
+        "operator": "==",
+        "value": "Modbus TCP",
+        "critical": false,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.6.A",
+          "row": null,
+          "url": null,
+          "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.7.A-1",
+        "section": "2.7.A",
+        "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+        "attribute": "SPD type / listing",
+        "operator": "in",
+        "value": "Type 1, Type 2 per UL 1449 5th Edition",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.7.A",
+          "row": null,
+          "url": null,
+          "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.7.A-2",
+        "section": "2.7.A",
+        "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+        "attribute": "SPD surge current rating",
+        "operator": ">=",
+        "value": "200 kA per phase",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.7.A",
+          "row": null,
+          "url": null,
+          "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.8.A-1",
+        "section": "2.8.A",
+        "text": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+        "attribute": "Seismic certification",
+        "operator": "==",
+        "value": "ICC-ES AC156, Ip = 1.5",
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.8.A",
+          "row": null,
+          "url": null,
+          "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.8.A-2",
+        "section": "2.8.A",
+        "text": "The certificate shall be included in the action submittal.",
+        "attribute": "Seismic certificate in action submittal",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "2.8.A",
+          "row": null,
+          "url": null,
+          "quote": "The certificate shall be included in the action submittal.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-3.1.A-1",
+        "section": "3.1.A",
+        "text": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+        "attribute": "UL 891 production test reports (dielectric and functional)",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "262413_switchboards",
+          "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+          "page": 3,
+          "section": "3.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+          "verified": true
+        }
+      }
+    ],
+    "rejected": []
+  },
+  "sources": [
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Main bus continuous current rating: 4000 A.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Series ratings are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.D",
+      "row": null,
+      "url": null,
+      "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Aluminum bus is not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Neutral bus: 100 percent rated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Ground bus: copper, extending the full length of the switchboard.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Type: NEMA 1, general purpose, indoor.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.B",
+      "row": null,
+      "url": null,
+      "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.C",
+      "row": null,
+      "url": null,
+      "quote": "Front-accessible construction; rear access is not available in this room.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.B",
+      "row": null,
+      "url": null,
+      "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "The certificate shall be included in the action submittal.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+      "verified": true
+    }
+  ],
+  "confidence": 1.0,
+  "needs_human": false,
+  "human_review_reasons": [],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 2528,
+    "output_tokens": 3000,
+    "cost_usd": 0.0701,
+    "latency_s": 21.35,
+    "llm_calls": 1,
+    "started_at": "2026-11-26T16:33:37.346223+00:00"
+  }
+}

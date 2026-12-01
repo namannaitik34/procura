@@ -1,0 +1,358 @@
+# Procura: procurement specialist agents for construction
+
+Kaya Amber hackathon, **Track 03: Vertical Agents** (Student division).
+
+Procura is a suite of specialist agents that a general agent such as Amber can call over **MCP**.
+Each specialist does one procurement job deeply. Every answer is structured JSON, cites the exact
+document page it came from (checked by code, not just claimed by the model), carries a confidence
+score, and hands off to a human when it isn't sure.
+
+## The suite
+
+| # | Specialist | Status | Input → Output |
+|---|---|---|---|
+| 1 | **Spec & submittal compliance** | ✅ built | spec section + vendor submittal → per-requirement complies / deviates / missing / needs_review, with spec and submittal citations |
+| 2 | **Bid leveling** | ✅ built | bids + scope checklist + compliance reports → common-scope line-up, hidden exclusions, arithmetic check, priced gaps, adjusted totals, award recommendation with reasons |
+| 3 | **Lead-time prediction** | ✅ built | procurement-log item + history → P10/P50/P90 arrival dates, every driver and assumption cited |
+| 4 | **Schedule & delivery risk** | ✅ built | schedule + procurement log + bid leveling → ranked risks, P(late), slip beyond float, what-if actions |
+
+Specialists chain: compliance deviations feed bid leveling, the awarded vendor's lead time feeds the risk agent.
+
+## How it avoids making things up
+
+```
+ spec ──► ① LLM extracts requirements (verbatim quote + page)
+          ② code verifies each quote exists in the spec ── invented → dropped + reported
+ submittal ──► ③ LLM finds evidence per requirement (verbatim quote + page)
+          ④ code verifies each evidence quote ─────────── unverifiable → needs_review
+          ⑤ code re-checks numbers with unit normalization (65 kA = 65,000 A)
+               model and code disagree → needs_review, human flagged
+          ⑥ code sets confidence from evidence strength + rolls up a recommendation
+```
+
+The model reads, and the code verifies. The model never sets its own confidence.
+
+| Evidence level | Meaning | Confidence |
+|---|---|---|
+| `exact` | verified quote, same value as spec, numeric check passes | 0.95 |
+| `normalized` | verified quote, numeric check passes after unit conversion | 0.92 |
+| `textual` | verified quote, qualitative requirement | 0.80 |
+| `none` | requirement not addressed (status `missing`) | 0.70 |
+| `inferred` | no verifiable quote, or model and code disagree | ≤ 0.40 → human |
+
+## How bid leveling prices what a bid leaves out
+
+Bids for the same package rarely cover the same things. For every checklist item a bid excludes, puts "by others"
+or stays silent on, the leveler adds a plug price, always with its basis cited:
+
+1. **Median of what the other bidders priced that item at.** For example, Calder excludes freight, so the plug is
+   the median of Northbridge's $39,000 and Westmark's $18,500.
+2. **The estimator's checklist allowance**, if no other bidder priced the item separately.
+3. **Unpriced.** If neither exists, the gap goes to a person to price. The leveler never invents a number.
+
+It also:
+- **Re-adds every bid.** Westmark's lines sum to $1,058,500, but its stated total is $1,048,500. That gets flagged,
+  and the higher figure is carried until the bidder confirms.
+- **Uses the compliance report.** A priced alternate that cures a deviation is added (Calder: copper bus +$58,400).
+  An uncured critical deviation makes the bid ineligible (Calder: 50 kA vs 65 kA). A cure the bidder offered without
+  a price makes the bid *conditional*.
+- **Flags commercial risk**: escalation clauses, short validity, advance payment, and exclusions that aren't on the
+  checklist.
+
+On the sample data, Calder's $962,000 is the lowest base bid, but it levels to $1,100,400 and is technically
+unacceptable. The recommendation is Westmark at $1,074,000, conditional on pricing the missing arc-energy-reduction
+switches, with Northbridge as runner-up at +$110,500.
+
+## How lead time and delivery risk work
+
+These two are **deterministic, with no LLM**. They take facts that the document specialists have already verified,
+plus schedule and history tables, and run a Monte Carlo simulation (4,000 runs per item, seeded so results are
+reproducible). Every number cites a CSV row. Cost per run is $0, and the run takes under 2 seconds.
+
+A vendor's "44-48 weeks" is not a delivery date. The forecast combines:
+1. **When the vendor's clock starts.** "After receipt of order" and "after approved drawings" are very different.
+   If the submittal isn't approved yet (not submitted, under review, or *revise and resubmit*), a review cycle is
+   sampled from the project's submittal history.
+2. **How much quotes slip.** Actual vs quoted ratios for that equipment category are bootstrapped from the lead-time
+   history. With fewer than 3 records it falls back to pooled data, lowers its confidence and asks a human.
+3. **Transit** (stated as an assumption).
+
+Delivery risk links the schedule to the procurement log by normalized equipment tag ("ATS 1" = "ATS-1"), so records
+in only one system get flagged instead of dropped. It computes **P(late)** against need-by (install start minus a
+receiving buffer) and the **expected slip beyond total float**, then re-runs the simulation for each action. That
+way every suggestion comes with the probability of being late *after* taking it.
+
+Project Alpha result (as of 2026-11-26):
+
+| Rank | Item | Risk | Why | Best action |
+|---|---|---|---|---|
+| 1 | Transformer XFMR-1 | high, P(late) 100% | submittal "revise and resubmit": vendor clock not started; 60-70 wk quote | no procurement action recovers it → escalate to PM |
+| 2 | Switchboard MSB-1 (Westmark, from bid leveling) | high, P(late) 94% | PO not placed, submittal not started, 44-48 wks | fast-track submittal → **10%**; award to Northbridge instead (+$110,500) → only 48% |
+| 3-4 | ATS 1, PDU-3 | unlinked | exist in only one system | link the records |
+| 5 | Chiller CH-1 | medium, 51% | arrives about on need-by, 20 days float absorbs it | watch |
+| 6-7 | Generator, UPS | low | | |
+
+So the cheapest fix for the switchboard is free (move the submittal), not the $110,500 bidder. The agent puts that
+trade-off in front of a person, with every input cited.
+
+## Output format (shared by every specialist)
+
+```json
+{
+  "specialist": "spec_compliance",
+  "result": { "vendor": "...", "findings": [...], "summary": {...}, "recommendation": "revise_and_resubmit" },
+  "sources": [{ "doc_id": "vendor_b_calder", "page": 2, "quote": "Short circuit rating: 50 kA ...", "verified": true }],
+  "confidence": 0.81,
+  "needs_human": true,
+  "human_review_reasons": ["R-2.4.B-1 (overall height): needs_review, confidence 0.35", "..."],
+  "meta": { "model": "claude-opus-5-5", "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "latency_s": 0.0 },
+  "run_id": "20261126T101500Z-a1b2c3"
+}
+```
+
+Schemas live in [procura/schemas.py](procura/schemas.py).
+
+## Setup
+
+Requires Python 3.10+ and an Anthropic API key.
+
+```powershell
+pip install -e ".[dev]"
+```
+
+```powershell
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+> **Windows note:** if `pip install` fails with a long-path error (common with the Microsoft Store Python),
+> install the dependencies to a short folder and point `PYTHONPATH` at it:
+> `pip install --target C:\pydeps anthropic pydantic pypdf "mcp>=2.3,<3" starlette uvicorn python-multipart pytest`, then `$env:PYTHONPATH="C:\pydeps;."`.
+
+## Demo UI
+
+A local web page over the same specialists Amber calls over MCP:
+
+```powershell
+.\run_ui.ps1
+```
+
+It opens http://127.0.0.1:8765. Paste an API key at the hidden prompt to enable live runs, or press Enter to skip.
+
+- **http://127.0.0.1:8765/** is the product home page: what Procura is, how it's used, the four specialists, why it
+  stands out, an honest comparison with Procore, Kaya, DESTINI Bid Day and Datagrid (from their public pages),
+  measured results and known limits.
+- **http://127.0.0.1:8765/app** is the tool itself. `/app#demo` opens it with the recorded run loaded, `/app#upload`
+  on the Documents tab.
+
+- **Load recorded run** replays the real Claude Opus 5.5 run from 2026-11-26 (`demo/snapshot/`). It's instant, free and
+  needs no key, which makes it good for recording the video.
+- **Run live with Claude** re-runs the whole chain (3 compliance checks, bid leveling, delivery risk) with live
+  progress: about 7 model calls, ~$0.66 and 3-4 minutes.
+
+Tabs:
+0. **Documents**: check your own documents. The **engineer** creates a project by uploading the spec, plus an optional
+   scope checklist (needed for bid leveling) and an optional schedule + procurement log (needed for delivery risk).
+   Each **seller** then adds their submittal and, optionally, their bid (up to 6 sellers). PDF with a text layer,
+   Markdown or plain text. Every file is opened with the specialists' own loader on upload, so a scanned PDF is refused
+   straight away instead of failing in a paid run. Files are saved under `uploads/<project>/` on this computer, with
+   names chosen by the server. The checklist can be plain text, one item per line (`Freight to site | 20000`), a CSV with
+   `description` and `allowance_usd` columns, or the JSON format in `data/project_alpha/bids/`. Then press
+   **Run live with Claude**. **Back to the demo project** returns to the recorded run.
+1. **Spec compliance**: requirement × vendor matrix. Click any status to see the spec quote, the submittal quote, the
+   numeric check and the confidence. Click a source to open the document with the exact quote highlighted.
+2. **Bid leveling**: recommended award with reasons, a base-bid vs leveled-total chart, and every adjustment and risk
+   with its source.
+3. **Delivery risk**: arrival ranges against need-by dates, plus ranked risks with what-if actions and
+   P(late) after each.
+4. **Audit trail**: every Envelope with model, tokens, cost, time, confidence and hand-off reasons, plus the raw JSON.
+
+The server binds to 127.0.0.1 only and serves only the documents of the current project (the demo's are listed in
+`demo/project_alpha.json`).
+
+## Run
+
+Check a submittal from the command line:
+
+```powershell
+python -m procura.cli compliance --spec data/project_alpha/spec/262413_switchboards.md --submittal data/project_alpha/submittals/vendor_b_calder.md --vendor "Calder Power Systems"
+```
+
+Level bids, feeding in compliance reports saved from the command above:
+
+```powershell
+python -m procura.cli compliance --spec data/project_alpha/spec/262413_switchboards.md --submittal data/project_alpha/submittals/vendor_b_calder.md --vendor vendor_b_calder > runs/comp_b.json
+```
+
+```powershell
+python -m procura.cli level --checklist data/project_alpha/bids/scope_checklist.json --bid vendor_a_northbridge=data/project_alpha/bids/bid_vendor_a_northbridge.md --bid vendor_b_calder=data/project_alpha/bids/bid_vendor_b_calder.md --bid vendor_c_westmark=data/project_alpha/bids/bid_vendor_c_westmark.md --compliance vendor_b_calder=runs/comp_b.json
+```
+
+Forecast one item, or rank every delivery risk (add `--leveling runs/<leveling>.json --leveling-tag MSB-1` to use
+the bid-leveling award):
+
+```powershell
+python -m procura.cli leadtime --log data/project_alpha/procurement_log.csv --tag XFMR-1 --as-of 2026-11-26
+```
+
+```powershell
+python -m procura.cli risk --schedule data/project_alpha/schedule.csv --log data/project_alpha/procurement_log.csv --as-of 2026-11-26
+```
+
+Or run the whole chain (compliance for every vendor, then leveling, then a check against gold answers):
+
+```powershell
+python eval/run_pipeline_eval.py
+```
+
+Run as an MCP server (stdio):
+
+```powershell
+python -m procura.server
+```
+
+Claude Desktop / any MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "procura": {
+      "command": "python",
+      "args": ["-m", "procura.server"],
+      "cwd": "<path to this repo>",
+      "env": { "ANTHROPIC_API_KEY": "sk-ant-..." }
+    }
+  }
+}
+```
+
+MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `predict_lead_time`,
+`assess_delivery_risk`.
+
+Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
+output to `runs/<run_id>.json`.
+
+## Tests and evaluation
+
+Offline tests use a fake model that makes realistic mistakes: a wrong verdict, a wrong page, invented evidence and an
+invented requirement. They check that the verification layer catches each one:
+
+```powershell
+python -m pytest -q
+```
+
+Accuracy against hand-labelled gold answers (uses the real model):
+
+```powershell
+python eval/run_compliance_eval.py
+```
+
+Reports status accuracy, problem recall/precision, false approvals, caught hallucinations, cost and latency.
+
+### Results on the real model (Claude Opus 5.5, effort high, 2026-11-26, Project Alpha dev set)
+
+| Metric | Compliance (63 spec paragraphs × 3 vendors) |
+|---|---|
+| Status accuracy | **93.7%** (59/63) on the original hand labels |
+| Problem recall (deviations/missing caught) | **100%** |
+| Problem precision | **100%** |
+| False approvals (a real problem marked "complies") | **0** |
+| Evidence quotes failing verification | 0 of 87 |
+
+All 4 misses were the safe kind: `needs_review` where the label said `complies`. One was a bug in our
+value-in-quote check for text values (fixed, with a regression test built from the model's exact output). Three
+were real ambiguities in the documents, and the labels were widened to accept `needs_review`. The reason is
+recorded in the gold file's `_revisions`.
+
+| Full chain (compliance → bid leveling → gold) | Result |
+|---|---|
+| Checks passed | **15/15** |
+| Leveled totals | all 3 exact to the dollar ($1,184,500 / $1,100,400 / $1,074,000) |
+| Award | correct: Westmark (conditional), runner-up Northbridge, Calder excluded despite lowest base bid |
+
+These numbers are on the development set the prompts were built against.
+
+### Held-out results (Project Beta, first run, frozen code, 2026-11-29)
+
+A different package (26 32 13 diesel engine generator) with three new fictional vendors, written in new styles
+(dotted lists, prose, tables) and units (kWe, MW, dBA, deg C, hours). Gold answers and code were frozen before the
+run (code SHA-256 `a4b6cd0389d70f15`). See [DATA.md](DATA.md).
+
+| Metric | Compliance (54 spec paragraphs × 3 vendors) |
+|---|---|
+| Status accuracy | **100%** (54/54) |
+| Problem recall / precision | **100% / 100%** |
+| False approvals | **0** |
+| Evidence quotes failing verification | 0 of 87 |
+| Cost / LLM time | $0.44 / 137 s |
+
+| Full chain (compliance → leveling → gold) | Result |
+|---|---|
+| Checks passed | **12/14** |
+| Award | **correct**: Brightwater at $1,352,800 (exact), conditional on pricing the Modbus gateway |
+| Lowest base bid (Kestrel) | correctly excluded; leveled $1,313,700 vs $1,314,700 expected |
+| The 2 failures | Harrowgate got **no leveled total**, so there was no runner-up |
+| Cost / LLM time | $0.56 / 169 s |
+
+**Why the 2 failures happened, and what changed.** Harrowgate's bid is a dot-leader price list
+(`Startup and commissioning ...... $18,000`). The model quoted only the label, and the anti-hallucination rule
+("an amount counts only if it is inside the verified quote") correctly refused every Harrowgate price. It failed
+safely: no total, sent to a person, nothing invented. The fix (made after the run, with regression tests from these
+exact documents): if the quote is verified and the amount is **on the same document line**, accept it and cite the
+whole line. A label paired with a wrong amount is still rejected.
+
+**A prediction we wrote down before the run.** The unit parser did not know "dBA", so in "75 dBA at 7 m" it would
+compare the distance. That did not bite: the model extracted the value as "75 dBA", the numeric check was skipped,
+and the model's correct verdict stood. The parser now knows dBA anyway.
+
+### Held-out re-run after the fix (Project Beta, 2026-11-29)
+
+Reported separately from the first run above; it does not replace it.
+
+| | First run (frozen code) | After the fix |
+|---|---|---|
+| Compliance accuracy | 100% (54/54) | 100% (54/54) |
+| False approvals | 0 | 0 |
+| Full-chain checks | 12/14 | **14/14** |
+| Harrowgate leveled total | none (prices rejected) | **$1,440,000** (exact) |
+| Kestrel / Brightwater leveled totals | $1,313,700 / $1,352,800 | **$1,314,700 / $1,352,800** (both exact) |
+| Award / runner-up | Brightwater / none | **Brightwater / Harrowgate (+$87,200)** |
+| Cost (compliance + chain) | $0.44 + $0.56 | $0.42 + $0.62 |
+
+Raw outputs: `eval/results/beta_run1_frozen_*.txt` and `eval/results/beta_run2_postfix_*.txt`.
+
+## Models, cost, latency
+
+| Setting | Default |
+|---|---|
+| Model | `claude-opus-5-5` (override with `PROCURA_MODEL`, e.g. `claude-sonnet-5-5`) |
+| Effort | `high` (override with `PROCURA_EFFORT`) |
+| Calls per vendor | compliance: 1 (+1 per spec for extraction, reused across vendors); leveling: 1 per bid |
+| Compliance, 3 vendors (4 calls) | **$0.45, 138 s** total LLM time, about $0.15 / 45 s per vendor (measured 2026-11-26) |
+| Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
+| Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
+
+Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10.
+
+## Data
+
+See [DATA.md](DATA.md). All project documents are synthetic, and vendors are fictional and labelled as such.
+
+## Layout
+
+```
+procura/
+  schemas.py        shared data formats (Envelope, Source, Requirement, findings)
+  ingest.py         PDF / Markdown → page-tagged documents
+  grounding.py      verbatim-quote verification (anti-hallucination)
+  units.py          unit normalization + numeric comparison
+  llm.py            Claude structured-output wrapper, usage + cost tracking
+  specialists/      one module per specialist
+  api.py            entry points shared by CLI and MCP
+  server.py         MCP server
+  runlog.py         append-only action log
+  ui/               demo web UI (server.py, uploads.py + static/ page, no build step)
+demo/               project definition + recorded real-model run for replay
+data/project_alpha/ synthetic spec + 3 vendor submittals
+eval/               gold labels + eval runner
+tests/              offline tests
+```

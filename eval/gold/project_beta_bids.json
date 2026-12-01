@@ -1,0 +1,22 @@
+{
+  "_about": "HELD-OUT set, frozen before the first run. Leveled totals follow the plug rules: D = 1,412,000 + first fill 11,200 (Brightwater's price) + 105 C alternator option 16,800 = 1,440,000. E = 1,171,000 + freight 22,500 (median of 24,000 and 21,000) + load bank 9,500 (only Harrowgate priced it alone) + first fill 11,200 + 24-hr tank option 38,500 + 5-yr warranty option 62,000 = 1,314,700, ineligible (1,750 kWe < 2,000 kWe has no cure). F = 1,345,000 + 4-hr factory test option 7,800 = 1,352,800.",
+  "checklist": "data/project_beta/bids/scope_checklist.json",
+  "spec": "data/project_beta/spec/263213_engine_generators.md",
+  "vendors": {
+    "vendor_d_harrowgate": {"bid": "data/project_beta/bids/bid_vendor_d_harrowgate.md",
+                            "submittal": "data/project_beta/submittals/vendor_d_harrowgate.md",
+                            "adjusted_total_usd": 1440000, "eligibility": "conditional",
+                            "must_flag": ["short_validity", "hidden_exclusion"]},
+    "vendor_e_kestrel": {"bid": "data/project_beta/bids/bid_vendor_e_kestrel.md",
+                         "submittal": "data/project_beta/submittals/vendor_e_kestrel.md",
+                         "adjusted_total_usd": 1314700, "eligibility": "ineligible",
+                         "must_flag": ["escalation", "payment_terms", "non_compliance"]},
+    "vendor_f_brightwater": {"bid": "data/project_beta/bids/bid_vendor_f_brightwater.md",
+                             "submittal": "data/project_beta/submittals/vendor_f_brightwater.md",
+                             "adjusted_total_usd": 1352800, "eligibility": ["conditional", "eligible"],
+                             "must_flag": ["payment_terms"]}
+  },
+  "recommended_vendor_id": "vendor_f_brightwater",
+  "runner_up_vendor_id": "vendor_d_harrowgate",
+  "total_tolerance_usd": 15000
+}

@@ -1,0 +1,13 @@
+{
+  "package": "26 24 13 Switchboards - MSB-1, Project Alpha Data Hall 1",
+  "_about": "Leveling checklist written by the team. Allowances are synthetic engineer's estimates for this sample project, used only when no bidder priced the item separately. They are not market data.",
+  "items": [
+    {"scope_id": "S1", "description": "Switchboard MSB-1 equipment per spec 26 24 13 (base equipment)", "allowance_usd": null},
+    {"scope_id": "S2", "description": "Freight to jobsite, delivered and offloaded (FOB jobsite)", "allowance_usd": 20000, "allowance_source": "Team estimate (synthetic), 6 shipping splits"},
+    {"scope_id": "S3", "description": "Factory-authorized startup and field service at energization", "allowance_usd": 25000, "allowance_source": "Team estimate (synthetic), 5 field service days"},
+    {"scope_id": "S4", "description": "Owner training on switchboard operation and maintenance", "allowance_usd": 6000, "allowance_source": "Team estimate (synthetic), 1 day on site"},
+    {"scope_id": "S5", "description": "Spare parts: two spare feeder breakers of the largest feeder frame", "allowance_usd": 14000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S6", "description": "Seismic certification documentation per spec 2.8", "allowance_usd": 5000, "allowance_source": "Team estimate (synthetic)"},
+    {"scope_id": "S7", "description": "Submittals, shop drawings and O&M manuals", "allowance_usd": 3000, "allowance_source": "Team estimate (synthetic)"}
+  ]
+}

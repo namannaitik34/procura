@@ -1,0 +1,8 @@
+activity_id,activity_name,equipment_tag,start,finish,total_float_days
+A100,Set and terminate main switchboard,MSB-1,2028-01-10,2028-01-28,0
+A120,Set substation transformer,XFMR-1,2027-12-06,2027-12-17,0
+A110,Set standby generator,GEN-1,2027-09-13,2027-09-24,10
+A130,Set air-cooled chillers,CH-1,2027-07-12,2027-07-23,20
+A140,Install UPS system,UPS-1,2027-10-25,2027-11-12,5
+A150,Install automatic transfer switch,ATS 1,2027-10-11,2027-10-15,15
+M900,Energize Data Hall 1,,2028-03-01,2028-03-01,0

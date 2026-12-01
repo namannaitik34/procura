@@ -1,0 +1,30 @@
+[compliance] vendor_a_northbridge: approve_as_noted, critical []
+[compliance] vendor_b_calder: revise_and_resubmit, critical ['R-1.3.C-1', 'R-2.2.C-1', 'R-2.2.C-2', 'R-2.3.A-1', 'R-2.3.A-2', 'R-2.4.B-1', 'R-2.5.A-2', 'R-2.5.C-1', 'R-2.5.C-2', 'R-2.5.C-3', 'R-2.7.A-2', 'R-2.8.A-2']
+[compliance] vendor_c_westmark: revise_and_resubmit, critical ['R-2.5.B-1']
+
+  PASS  vendor_a_northbridge adjusted total 1184500.0 ~ 1184500
+  PASS  vendor_a_northbridge eligibility eligible == eligible
+  PASS  vendor_a_northbridge flags hidden_exclusion
+  PASS  vendor_b_calder adjusted total 1100400.0 ~ 1100400
+  PASS  vendor_b_calder eligibility ineligible == ineligible
+  PASS  vendor_b_calder flags escalation
+  PASS  vendor_b_calder flags short_validity
+  PASS  vendor_b_calder flags payment_terms
+  PASS  vendor_b_calder flags non_compliance
+  PASS  vendor_c_westmark adjusted total 1074000.0 ~ 1074000
+  PASS  vendor_c_westmark eligibility conditional == conditional
+  PASS  vendor_c_westmark flags arithmetic_error
+  PASS  vendor_c_westmark flags non_compliance
+  PASS  recommended vendor_c_westmark
+  PASS  runner-up vendor_a_northbridge
+
+15/15 checks passed
+Award reasons:
+  - Westmark Switchgear Co. has the lowest leveled total of the technically acceptable bids: $1,074,000 (base $1,048,500 + $25,500 adjustments).
+  - Award is CONDITIONAL: must still price/cure: Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A): missing (spec "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87."; submitted None).
+  - Unpriced items to settle before award: cure for R-2.5.B-1: Arc energy reduction maintenance switches available as an unpriced adder. (bidder gave no price).
+  - Runner-up Northbridge Electric Mfg. at $1,184,500 (+$110,500, eligible).
+  - Quoted lead time 44-48 weeks; check against the need-by date with the delivery-risk specialist.
+  - Calder Power Systems excluded although its base bid is the lowest: uncured critical deviations: Seismic qualification certificate included in submittal: deviates (spec "Seismic qualification certificate with the submittal; certificates "available upon request" are not acceptable."; submitted 'available upon request'); Short-circuit current rating: deviates (spec "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V."; submitted '50 kA symmetrical at 480 V'); Fully rated (no series rating): missing (spec "Series ratings are not acceptable."; submitted None); Overall height including lifting provisions: deviates (spec "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches."; submitted '92 in (including lifting eyes)'); Main trip unit: deviates (spec "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit."; submitted 'LSI trip unit'); Feeder breaker type: missing (spec "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating."; submitted None); Feeder breaker trip unit: missing (spec "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating."; submitted None); Feeder breaker interrupting rating: missing (spec "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating."; submitted None); SPD surge current rating: deviates (spec "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase."; submitted '160 kA per phase'); Seismic certificate in action submittal: deviates (spec "The certificate shall be included in the action submittal."; submitted 'available upon request').
+
+Model claude-opus-5-5 | calls 7 | tokens 29739 in / 27221 out | cost $0.6634 | LLM time 201s

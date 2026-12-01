@@ -1,0 +1,15 @@
+Model: claude-opus-5-5  effort: high
+Paragraphs scored:      63
+Status accuracy:        93.7%
+Problem recall:         100.0%
+Problem precision:      100.0%
+False approvals:        0
+Unverified evidence:    0 of 87 quotes (caught, not trusted)
+LLM calls / tokens:     4 / 15277 in, 19360 out
+Cost (USD):             0.4483
+Total LLM latency (s):  138.4
+Mismatches:
+  vendor_a_northbridge   2.8.A  want ['complies'] got needs_review
+  vendor_b_calder        2.3.C  want ['complies'] got needs_review
+  vendor_b_calder        2.4.C  want ['complies'] got needs_review
+  vendor_c_westmark      2.4.B  want ['complies'] got needs_review

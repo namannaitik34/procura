@@ -1,0 +1,1353 @@
+{
+  "specialist": "bid_leveling",
+  "version": "0.1.0",
+  "result": {
+    "package": "26 24 13 Switchboards - MSB-1, Project Alpha Data Hall 1",
+    "vendors": [
+      {
+        "vendor_id": "vendor_c_westmark",
+        "vendor_name": "Westmark Switchgear Co.",
+        "base_bid_usd": 1048500.0,
+        "line_items_sum_usd": 1058500.0,
+        "adjustments": [
+          {
+            "kind": "arithmetic",
+            "description": "Carry the higher line-item sum",
+            "amount_usd": 10000.0,
+            "basis": "conservative: leveled on the sum of priced lines, pending bidder confirmation",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "BASE BID TOTAL: $1,048,500",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S5 Spare parts: two spare feeder breakers of the largest feeder frame (excluded)",
+            "amount_usd": 15500.0,
+            "basis": "median of other bidders' prices: Northbridge Electric Mfg. $15,500",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Spare parts are not included and can be quoted on request.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 5 | Spare breakers: two 1200 A feeder breakers | $15,500 |",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "adjusted_total_usd": 1074000.0,
+        "unpriced_gaps": [
+          "cure for R-2.5.B-1: Arc energy reduction maintenance switches available as an unpriced adder. (bidder gave no price)"
+        ],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "Switchboard MSB-1 equipment per spec 26 24 13 (base equipment)",
+            "status": "included",
+            "bid_amount_usd": 1010000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Switchboard equipment, 4000 A, 65 kA fully rated: $1,010,000",
+                "verified": true
+              }
+            ],
+            "note": "Base equipment priced. Known deviations apply: no arc energy reduction switches (R-2.5.B-1), meter Class 0.5 vs required 0.2 (R-2.6.A-1), manufacturer experience not documented (R-2.1.A-1)."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded (FOB jobsite)",
+            "status": "clarified",
+            "bid_amount_usd": 18500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight to jobsite (FOB jobsite): $18,500",
+                "verified": true
+              }
+            ],
+            "note": "Freight FOB jobsite is priced, but the bid does not state that offloading is included; confirm offloading."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and field service at energization",
+            "status": "included",
+            "bid_amount_usd": 24000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup and field service (4 days): $24,000",
+                "verified": true
+              }
+            ],
+            "note": "Startup and field service priced, limited to 4 days."
+          },
+          {
+            "scope_id": "S4",
+            "description": "Owner training on switchboard operation and maintenance",
+            "status": "included",
+            "bid_amount_usd": 6000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Owner training (1 day): $6,000",
+                "verified": true
+              }
+            ],
+            "note": "Owner training priced, 1 day."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Spare parts: two spare feeder breakers of the largest feeder frame",
+            "status": "excluded",
+            "bid_amount_usd": null,
+            "adjustment_usd": 15500.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Northbridge Electric Mfg. $15,500",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Spare parts are not included and can be quoted on request.",
+                "verified": true
+              }
+            ],
+            "note": "Spare feeder breakers not included; available on request, unpriced."
+          },
+          {
+            "scope_id": "S6",
+            "description": "Seismic certification documentation per spec 2.8",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Included: seismic certification per AC156",
+                "verified": true
+              }
+            ],
+            "note": "Seismic certification per AC156 included; confirm it satisfies spec 2.8 documentation."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Submittals, shop drawings and O&M manuals",
+            "status": "clarified",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "submittals and O&M manuals",
+                "verified": true
+              }
+            ],
+            "note": "Submittals and O&M manuals included, but shop drawings (front elevations, one-line, bus arrangement, conduit entry) are not mentioned (known deviation R-1.3.B-1)."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "arithmetic_error",
+            "severity": "high",
+            "description": "Line items add up to $1,058,500 but the stated total is $1,048,500 (difference $+10,000). Confirm with the bidder before award.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "BASE BID TOTAL: $1,048,500",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Arc energy reduction maintenance switches not included (NEC 240.87 requirement).",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Arc energy reduction maintenance switches are not included in this bid; available as an adder.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Lead time clock starts from approved drawings, not from award.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Lead time: 44-48 weeks from approved drawings.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Price validity limited to 45 days.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Price valid 45 days.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "non_compliance",
+            "severity": "medium",
+            "description": "must still price/cure: Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A) missing (not stated)",
+            "sources": []
+          }
+        ],
+        "lead_time_weeks": [
+          44.0,
+          48.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_c_westmark",
+          "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "Lead time: 44-48 weeks from approved drawings.",
+          "verified": true
+        },
+        "validity_days": 45,
+        "compliance_recommendation": "revise_and_resubmit",
+        "critical_deviations": [
+          "R-2.5.B-1"
+        ],
+        "award_eligibility": "conditional",
+        "eligibility_reason": "must still price/cure: Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A) missing (not stated)",
+        "rank": 1
+      },
+      {
+        "vendor_id": "vendor_a_northbridge",
+        "vendor_name": "Northbridge Electric Mfg.",
+        "base_bid_usd": 1184500.0,
+        "line_items_sum_usd": 1184500.0,
+        "adjustments": [],
+        "adjusted_total_usd": 1184500.0,
+        "unpriced_gaps": [],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "Switchboard MSB-1 equipment per spec 26 24 13 (base equipment)",
+            "status": "included",
+            "bid_amount_usd": 1098500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Switchboard MSB-1, 4000 A, 480Y/277 V, 100 kA, six sections",
+                "verified": true
+              }
+            ],
+            "note": "Base equipment priced at $1,098,500; SPD and metering included in item 1."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded (FOB jobsite)",
+            "status": "clarified",
+            "bid_amount_usd": 39000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight, FOB jobsite, offloading by others",
+                "verified": true
+              }
+            ],
+            "note": "Freight FOB jobsite is included, but offloading is by others and offloading/rigging at jobsite is excluded on page 2."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and field service at energization",
+            "status": "included",
+            "bid_amount_usd": 26000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup and field service, 5 days",
+                "verified": true
+              }
+            ],
+            "note": "5 days of startup and field service priced at $26,000. Factory-authorized status is not explicitly stated."
+          },
+          {
+            "scope_id": "S4",
+            "description": "Owner training on switchboard operation and maintenance",
+            "status": "included",
+            "bid_amount_usd": 5500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Owner training, 1 day on site",
+                "verified": true
+              }
+            ],
+            "note": "1 day of on-site training priced at $5,500."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Spare parts: two spare feeder breakers of the largest feeder frame",
+            "status": "included",
+            "bid_amount_usd": 15500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Spare breakers: two 1200 A feeder breakers",
+                "verified": true
+              }
+            ],
+            "note": "Two 1200 A feeder breakers priced at $15,500. Verify that 1200 A is the largest feeder frame on MSB-1."
+          },
+          {
+            "scope_id": "S6",
+            "description": "Seismic certification documentation per spec 2.8",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Seismic certification documentation per ICC-ES AC156 included.",
+                "verified": true
+              }
+            ],
+            "note": "Seismic certification documentation is included per ICC-ES AC156."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Submittals, shop drawings and O&M manuals",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Submittals, shop drawings and O&M manuals included.",
+                "verified": true
+              }
+            ],
+            "note": "Explicitly included."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Installation excluded",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "installation",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Field testing by NETA agency excluded",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "field testing by NETA agency",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Lead time runs from receipt of approved submittals, not from award",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Lead time: 38-42 weeks after receipt of approved submittals.",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "lead_time_weeks": [
+          38.0,
+          42.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_a_northbridge",
+          "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "Lead time: 38-42 weeks after receipt of approved submittals.",
+          "verified": true
+        },
+        "validity_days": 60,
+        "compliance_recommendation": "approve_as_noted",
+        "critical_deviations": [],
+        "award_eligibility": "eligible",
+        "eligibility_reason": "compliance recommendation: approve_as_noted",
+        "rank": 2
+      },
+      {
+        "vendor_id": "vendor_b_calder",
+        "vendor_name": "Calder Power Systems",
+        "base_bid_usd": 962000.0,
+        "line_items_sum_usd": null,
+        "adjustments": [
+          {
+            "kind": "scope_gap",
+            "description": "S2 Freight to jobsite, delivered and offloaded (FOB jobsite) (excluded)",
+            "amount_usd": 28750.0,
+            "basis": "median of other bidders' prices: Northbridge Electric Mfg. $39,000, Westmark Switchgear Co. $18,500",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight to jobsite not included.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 6 | Freight, FOB jobsite, offloading by others | $39,000 |",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight to jobsite (FOB jobsite): $18,500",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S3 Factory-authorized startup and field service at energization (by_others)",
+            "amount_usd": 25000.0,
+            "basis": "median of other bidders' prices: Northbridge Electric Mfg. $26,000, Westmark Switchgear Co. $24,000",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup, commissioning and training by others.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 3 | Startup and field service, 5 days | $26,000 |",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup and field service (4 days): $24,000",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S4 Owner training on switchboard operation and maintenance (by_others)",
+            "amount_usd": 5750.0,
+            "basis": "median of other bidders' prices: Northbridge Electric Mfg. $5,500, Westmark Switchgear Co. $6,000",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup, commissioning and training by others.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 4 | Owner training, 1 day on site | $5,500 |",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_c_westmark",
+                "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Owner training (1 day): $6,000",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S5 Spare parts: two spare feeder breakers of the largest feeder frame (not_addressed)",
+            "amount_usd": 15500.0,
+            "basis": "median of other bidders' prices: Northbridge Electric Mfg. $15,500",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_a_northbridge",
+                "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 5 | Spare breakers: two 1200 A feeder breakers | $15,500 |",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S6 Seismic certification documentation per spec 2.8 (not_addressed)",
+            "amount_usd": 5000.0,
+            "basis": "checklist allowance (Team estimate (synthetic))",
+            "sources": []
+          },
+          {
+            "kind": "compliance_cure",
+            "description": "Copper bus in lieu of aluminum (cures R-2.3.A-1, R-2.3.A-2)",
+            "amount_usd": 58400.0,
+            "basis": "bidder's own alternate price",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Copper bus in lieu of aluminum: add $58,400",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "adjusted_total_usd": 1100400.0,
+        "unpriced_gaps": [],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "Switchboard MSB-1 equipment per spec 26 24 13 (base equipment)",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Distribution switchboard, 4000 A main, 480Y/277 V, CPS-DS line",
+                "verified": true
+              }
+            ],
+            "note": "Base switchboard priced at $905,000 plus SPD and meter lines; base bid uses aluminum bus (copper is an add option) and carries multiple technical deviations from spec."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded (FOB jobsite)",
+            "status": "excluded",
+            "bid_amount_usd": null,
+            "adjustment_usd": 28750.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Northbridge Electric Mfg. $39,000, Westmark Switchgear Co. $18,500",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight to jobsite not included.",
+                "verified": true
+              }
+            ],
+            "note": "Prices FOB factory, freight allowed only to nearest rail depot; jobsite delivery and offloading not included."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and field service at energization",
+            "status": "by_others",
+            "bid_amount_usd": null,
+            "adjustment_usd": 25000.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Northbridge Electric Mfg. $26,000, Westmark Switchgear Co. $24,000",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup, commissioning and training by others.",
+                "verified": true
+              }
+            ],
+            "note": "Startup by others in base; startup service offered as unpriced option at current field service rates."
+          },
+          {
+            "scope_id": "S4",
+            "description": "Owner training on switchboard operation and maintenance",
+            "status": "by_others",
+            "bid_amount_usd": null,
+            "adjustment_usd": 5750.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Northbridge Electric Mfg. $5,500, Westmark Switchgear Co. $6,000",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup, commissioning and training by others.",
+                "verified": true
+              }
+            ],
+            "note": "Owner training stated as by others."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Spare parts: two spare feeder breakers of the largest feeder frame",
+            "status": "not_addressed",
+            "bid_amount_usd": null,
+            "adjustment_usd": 15500.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Northbridge Electric Mfg. $15,500",
+            "evidence": [],
+            "note": "Bid is silent on spare feeder breakers."
+          },
+          {
+            "scope_id": "S6",
+            "description": "Seismic certification documentation per spec 2.8",
+            "status": "not_addressed",
+            "bid_amount_usd": null,
+            "adjustment_usd": 5000.0,
+            "plug_method": "allowance",
+            "plug_basis": "checklist allowance (Team estimate (synthetic))",
+            "evidence": [],
+            "note": "Bid is silent on seismic certification documentation."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Submittals, shop drawings and O&M manuals",
+            "status": "clarified",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Standard documentation (product data and outline drawings) included.",
+                "verified": true
+              }
+            ],
+            "note": "Only standard product data and outline drawings included; shop drawings (one-line, bus arrangement, conduit entry) and O&M manuals not mentioned."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Metals price escalation at release to manufacturing",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Prices subject to adjustment for copper and aluminum per the metals price index at time of release to manufacturing.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Warranty limited to 12 months from shipment (spec requires 24 months from substantial completion)",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Warranty: 12 months from shipment.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Short 30-day validity",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Quotation valid for 30 days.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: 30% deposit required with order",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Payment: 30% with order, balance net 30.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "escalation",
+            "severity": "high",
+            "description": "Price can change after award: Copper and aluminum price adjustment per metals price index at time of release to manufacturing. Adjusted total excludes this exposure.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Prices subject to adjustment for copper and aluminum per the metals price index at time of release to manufacturing.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "short_validity",
+            "severity": "medium",
+            "description": "Bid valid only 30 days",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Quotation valid for 30 days.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "payment_terms",
+            "severity": "medium",
+            "description": "Advance payment required: 30% with order, balance net 30",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_b_calder",
+                "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Payment: 30% with order, balance net 30.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "non_compliance",
+            "severity": "high",
+            "description": "uncured critical deviations: Seismic qualification certificate included in submittal deviates (available upon request); Short-circuit current rating deviates (50 kA symmetrical at 480 V); Fully rated (no series rating) missing (not stated); Overall height including lifting provisions deviates (92 in (including lifting eyes)); Main trip unit deviates (LSI trip unit); Feeder breaker type missing (not stated); Feeder breaker trip unit missing (not stated); Feeder breaker interrupting rating missing (not stated); SPD surge current rating deviates (160 kA per phase); Seismic certificate in action submittal deviates (available upon request)",
+            "sources": []
+          }
+        ],
+        "lead_time_weeks": [
+          30.0,
+          34.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_b_calder",
+          "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "Lead time: 30-34 weeks after release.",
+          "verified": true
+        },
+        "validity_days": 30,
+        "compliance_recommendation": "revise_and_resubmit",
+        "critical_deviations": [
+          "R-1.3.C-1",
+          "R-2.2.C-1",
+          "R-2.2.C-2",
+          "R-2.3.A-1",
+          "R-2.3.A-2",
+          "R-2.4.B-1",
+          "R-2.5.A-2",
+          "R-2.5.C-1",
+          "R-2.5.C-2",
+          "R-2.5.C-3",
+          "R-2.7.A-2",
+          "R-2.8.A-2"
+        ],
+        "award_eligibility": "ineligible",
+        "eligibility_reason": "uncured critical deviations: Seismic qualification certificate included in submittal deviates (available upon request); Short-circuit current rating deviates (50 kA symmetrical at 480 V); Fully rated (no series rating) missing (not stated); Overall height including lifting provisions deviates (92 in (including lifting eyes)); Main trip unit deviates (LSI trip unit); Feeder breaker type missing (not stated); Feeder breaker trip unit missing (not stated); Feeder breaker interrupting rating missing (not stated); SPD surge current rating deviates (160 kA per phase); Seismic certificate in action submittal deviates (available upon request)",
+        "rank": 3
+      }
+    ],
+    "recommended_vendor_id": "vendor_c_westmark",
+    "runner_up_vendor_id": "vendor_a_northbridge",
+    "award_reasons": [
+      "Westmark Switchgear Co. has the lowest leveled total of the technically acceptable bids: $1,074,000 (base $1,048,500 + $25,500 adjustments).",
+      "Award is CONDITIONAL: must still price/cure: Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A) missing (not stated).",
+      "Unpriced items to settle before award: cure for R-2.5.B-1: Arc energy reduction maintenance switches available as an unpriced adder. (bidder gave no price).",
+      "Runner-up Northbridge Electric Mfg. at $1,184,500 (+$110,500, eligible).",
+      "Quoted lead time 44-48 weeks; check against the need-by date with the delivery-risk specialist.",
+      "Calder Power Systems excluded although its base bid is the lowest: uncured critical deviations: Seismic qualification certificate included in submittal deviates (available upon request); Short-circuit current rating deviates (50 kA symmetrical at 480 V); Fully rated (no series rating) missing (not stated); Overall height including lifting provisions deviates (92 in (including lifting eyes)); Main trip unit deviates (LSI trip unit); Feeder breaker type missing (not stated); Feeder breaker trip unit missing (not stated); Feeder breaker interrupting rating missing (not stated); SPD surge current rating deviates (160 kA per phase); Seismic certificate in action submittal deviates (available upon request)."
+    ],
+    "spread_usd": 110500.0
+  },
+  "sources": [
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "**Total lump sum: $1,184,500**",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 1 | Switchboard MSB-1, 4000 A, 480Y/277 V, 100 kA, six sections | $1,098,500 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 2 | Integral SPD and revenue-grade metering | included in item 1 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 3 | Startup and field service, 5 days | $26,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 4 | Owner training, 1 day on site | $5,500 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 5 | Spare breakers: two 1200 A feeder breakers | $15,500 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 6 | Freight, FOB jobsite, offloading by others | $39,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Quotation total: $962,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Distribution switchboard, 4000 A main, 480Y/277 V, CPS-DS line",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Surge protective device",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Power meter",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Freight to jobsite not included.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 6 | Freight, FOB jobsite, offloading by others | $39,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Freight to jobsite (FOB jobsite): $18,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Startup, commissioning and training by others.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 3 | Startup and field service, 5 days | $26,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Startup and field service (4 days): $24,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Startup, commissioning and training by others.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 4 | Owner training, 1 day on site | $5,500 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Owner training (1 day): $6,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 5 | Spare breakers: two 1200 A feeder breakers | $15,500 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Quotation CPS-Q-30417 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Copper bus in lieu of aluminum: add $58,400",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "BASE BID TOTAL: $1,048,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Switchboard equipment, 4000 A, 65 kA fully rated: $1,010,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Freight to jobsite (FOB jobsite): $18,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Startup and field service (4 days): $24,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Owner training (1 day): $6,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "BASE BID TOTAL: $1,048,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Bid Form WSG-B-2291 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Spare parts are not included and can be quoted on request.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Proposal Q-NB-55120 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 5 | Spare breakers: two 1200 A feeder breakers | $15,500 |",
+      "verified": true
+    }
+  ],
+  "confidence": 0.8,
+  "needs_human": true,
+  "human_review_reasons": [
+    "Award recommendations commit money; an estimator must sign off.",
+    "Calder Power Systems: line 'Distribution switchboard, 4000 A main, 480Y/277 V, CPS-DS line' amount '$905,000' not verified",
+    "Calder Power Systems: line 'Surge protective device (part of MSB-1 equipment)' amount '$22,000' not verified",
+    "Calder Power Systems: line 'Power meter (part of MSB-1 equipment)' amount '$35,000' not verified",
+    "Calder Power Systems: price escalation clause, exposure not quantified",
+    "Westmark Switchgear Co.: bid arithmetic does not add up ($+10,000)",
+    "Westmark Switchgear Co.: unpriced gaps: cure for R-2.5.B-1: Arc energy reduction maintenance switches available as an unpriced adder. (bidder gave no price)"
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 14375,
+    "output_tokens": 7336,
+    "cost_usd": 0.2042,
+    "latency_s": 59.68,
+    "llm_calls": 3,
+    "started_at": "2026-11-26T16:36:36.748145+00:00"
+  }
+}

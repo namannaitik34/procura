@@ -1,0 +1,71 @@
+"""Command line:  procura compliance --spec S --submittal F [--submittal F2] --vendor NAME"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import api
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="procura")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("compliance", help="check a submittal against a spec section")
+    c.add_argument("--spec", required=True)
+    c.add_argument("--submittal", action="append", required=True)
+    c.add_argument("--vendor", required=True)
+    c.add_argument("--package", default="")
+
+    r = sub.add_parser("requirements", help="extract requirements from a spec section")
+    r.add_argument("--spec", required=True)
+
+    b = sub.add_parser("level", help="level bids for one package")
+    b.add_argument("--checklist", required=True)
+    b.add_argument("--bid", action="append", required=True, metavar="VENDOR_ID=PATH")
+    b.add_argument("--compliance", action="append", default=[], metavar="VENDOR_ID=ENVELOPE.json",
+                   help="compliance Envelope JSON saved from `procura compliance`")
+
+    lt = sub.add_parser("leadtime", help="forecast arrival for one procurement-log item")
+    lt.add_argument("--log", required=True)
+    lt.add_argument("--tag", required=True)
+    lt.add_argument("--as-of")
+
+    dr = sub.add_parser("risk", help="rank delivery risks across schedule and procurement log")
+    dr.add_argument("--schedule", required=True)
+    dr.add_argument("--log", required=True)
+    dr.add_argument("--as-of")
+    dr.add_argument("--leveling", help="level_bids Envelope JSON")
+    dr.add_argument("--leveling-tag", help="equipment tag the leveled package is for, e.g. MSB-1")
+    dr.add_argument("--buffer-days", type=int, default=14)
+
+    a = p.parse_args(argv)
+    if a.cmd == "leadtime":
+        out = api.run_lead_time(a.log, a.tag, a.as_of)
+    elif a.cmd == "risk":
+        lev = None
+        if a.leveling:
+            with open(a.leveling, encoding="utf-8") as f:
+                lev = json.load(f)
+        out = api.run_delivery_risk(a.schedule, a.log, a.as_of, lev, a.leveling_tag, a.buffer_days)
+    elif a.cmd == "compliance":
+        out = api.run_compliance(a.spec, a.submittal, a.vendor, a.package)
+    elif a.cmd == "level":
+        bids = [dict(zip(("vendor_id", "bid_path"), x.split("=", 1))) for x in a.bid]
+        comp = {}
+        for x in a.compliance:
+            vid, path = x.split("=", 1)
+            with open(path, encoding="utf-8") as f:
+                comp[vid] = json.load(f)
+        out = api.run_level_bids(bids, a.checklist, comp or None)
+    else:
+        out = api.run_extract_requirements(a.spec)
+    json.dump(out, sys.stdout, indent=2)
+    print()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

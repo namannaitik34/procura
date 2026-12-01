@@ -1,0 +1,7 @@
+tag,description,vendor,po_date,po_status,submittal_status,submittal_date,quoted_lead_time,promised_ship_date
+MSB-1,Main switchboard 4000 A 480Y/277 V,Award pending (see bid leveling),2026-12-15,planned,not_submitted,,44-48 weeks from approved drawings,
+XFMR-1,Substation transformer 2500 kVA 13.8 kV to 480Y/277 V,VND-021 (fictional),2026-09-01,placed,revise_resubmit,2026-11-20,60-70 weeks after approved submittals,
+GEN-1,Diesel standby generator 2500 kW,VND-007 (fictional),2026-06-01,placed,approved,2026-08-10,52-56 weeks after receipt of order,2027-07-15
+CH-1,Air-cooled chiller 500 ton,VND-033 (fictional),2026-10-01,placed,approved,2026-11-01,28-32 weeks after approval,
+UPS-1,UPS system 1500 kVA,VND-012 (fictional),2026-08-15,placed,approved,2026-09-20,36-40 weeks after receipt of order,
+PDU-3,Power distribution unit 300 kVA,VND-012 (fictional),2026-10-15,placed,under_review,2026-11-10,16-18 weeks after approval,

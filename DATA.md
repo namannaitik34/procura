@@ -1,0 +1,71 @@
+# Data
+
+No confidential client data is used. Everything in `data/` was written by the team for this project.
+
+## Project Alpha (development set)
+
+| File | What it is | How it was made |
+|---|---|---|
+| `spec/262413_switchboards.md` | Spec section 26 24 13 Switchboards for a fictional data hall | Written by the team in standard CSI MasterFormat three-part layout. Ratings and references (UL 891, NEMA PB 2, NEC 240.87, ICC-ES AC156, UL 1449, ANSI C12.20) are real public standards used the way public-agency specs use them. |
+| `submittals/vendor_a_northbridge.md` | Submittal that meets the spec | Written by the team. Vendor and product line are **fictional**. |
+| `submittals/vendor_b_calder.md` | Submittal with seeded deviations (50 kA vs 65 kA, aluminum bus, 92 in height, 12-month warranty, Class 0.5 meter, 160 kA SPD, LSI vs LSIG trip, seismic cert "available upon request") | Written by the team. **Fictional** vendor. |
+| `submittals/vendor_c_westmark.md` | Mostly compliant submittal with traps: rating written as "65,000 A" (must normalize to 65 kA), missing arc-energy-reduction switch, Class 0.5 meter, vague warranty | Written by the team. **Fictional** vendor. |
+
+| `bids/scope_checklist.json` | Leveling checklist (S1-S7) with estimator allowances | Written by the team. Allowances are **synthetic** estimates, labelled as such, used only as the second-choice plug. |
+| `bids/bid_vendor_a_northbridge.md` | Fully itemized bid, firm price | Written by the team. Trap: "offloading by others" buried in freight line and exclusions. |
+| `bids/bid_vendor_b_calder.md` | Lowest base bid | Written by the team. Traps: FOB factory (freight excluded), startup/training by others, no spares, metals escalation clause, 30-day validity, 30% with order, copper bus only as a priced option. |
+| `bids/bid_vendor_c_westmark.md` | Middle bid | Written by the team. Traps: stated total is $10,000 less than its own line items; spares excluded; arc energy reduction switches "available as an adder" with no price. |
+
+| `schedule.csv` | Install activities with equipment tags, start dates and total float | Written by the team. Trap: ATS written "ATS 1" and has no procurement record. |
+| `procurement_log.csv` | PO and submittal status per tag, with quoted lead times | Written by the team; vendors are fictional IDs. Traps: transformer submittal "revise_resubmit" (clock not started), switchboard PO not placed, PDU-3 with no schedule activity and no history category. |
+
+## Reference tables (`data/reference/`)
+
+| File | What it is |
+|---|---|
+| `lead_time_history.csv` | Past orders: category, quoted weeks, actual weeks |
+| `submittal_cycles.csv` | Weeks from submittal to approval, by category |
+
+**Both are SYNTHETIC samples made by the team** to show the method. Every row says so in its `source` column. The
+forecasts are only as good as this history. Before using it for real, replace it with the company's own past POs
+(quoted vs actual delivery), or with published observations cited in the `source` column. The code needs no
+changes for that.
+
+Page breaks are marked `=== PAGE n ===` so citations have page numbers. Real PDFs work too (`.pdf` is supported).
+
+## Gold labels
+
+`eval/gold/project_alpha_compliance.json` holds the expected status per spec paragraph per vendor, labelled by hand.
+Genuinely ambiguous items accept more than one status (for example "missing" or "needs_review").
+
+`eval/gold/project_alpha_bids.json` holds the hand-worked leveled total, award eligibility and must-flag risks per
+vendor, plus the expected award. The arithmetic is written out in `tests/test_bid_leveling.py`.
+
+## Project Beta (held-out set, `data/project_beta/`)
+
+A different package: **26 32 13 Engine Generators** (2,000 kWe diesel standby set), with three new fictional vendors
+(Harrowgate, Kestrel, Brightwater). The documents are written in different styles (dotted lists, prose, tables) and
+use different units (kWe, MW, kVA, dBA, deg C, hours, gallons).
+
+| File | Traps |
+|---|---|
+| `submittals/vendor_d_harrowgate.md` | Compliant except a 125 deg C alternator rise (spec: 105 max) |
+| `submittals/vendor_e_kestrel.md` | Written as prose. Under-rated (1,750 kWe), 78 dBA, 18-hour tank, AREP not PMG, Modbus RTU not TCP, seismic "available upon request", 2-year warranty |
+| `submittals/vendor_f_brightwater.md` | Rating stated as "2.0 MW" (must equal 2,000 kWe). Sound given at 1 m, not 7 m. BACnet only. 2-hour factory test (spec: 4) |
+| `bids/bid_vendor_d_harrowgate.md` | First fill of fuel by others, hidden exclusions (fuel polishing, permits), 30-day validity, priced cure for the alternator |
+| `bids/bid_vendor_e_kestrel.md` | Lowest bid, written as prose. FOB factory, load bank and fuel by others, engine surcharge clause, 30% with order |
+| `bids/bid_vendor_f_brightwater.md` | Startup and load bank priced as one combined line (not a clean unit price), unpriced Modbus adder |
+
+**How it was kept honest:**
+- Written on 2026-11-29, after the Alpha results, by the same author as the prompts. A set written by a teammate who
+  never saw the prompts would be a stronger test.
+- The gold answers (`eval/gold/project_beta_*.json`) were written and frozen **before** the first run.
+- The code was frozen too: the SHA-256 of `procura/**/*.py` was `a4b6cd0389d70f15` at the first Beta run.
+- **Weakness spotted before the run and deliberately left in:** the unit parser does not know "dBA", so in
+  "75 dBA at 7 m" it compares the distance. The prediction is that the code will contradict a correct model verdict
+  on Kestrel's 78 dBA and send it to a human. The first Beta score is reported with this weakness in place; fixes
+  come after.
+- **Outcome (first run, 2026-11-29):** compliance 54/54, full chain 12/14. The dBA prediction did not trigger (the
+  model extracted "75 dBA" without the distance). The unexpected failure was the dot-leader price list in
+  Harrowgate's bid. Both were fixed afterwards, with regression tests in `tests/test_beta_regressions.py`. The
+  first-run numbers stay in the README as the held-out result.

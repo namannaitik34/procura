@@ -1,0 +1,25 @@
+{
+  "name": "Project Alpha - Data Hall 1",
+  "package": "Switchboard MSB-1 - spec 26 24 13",
+  "leveling_tag": "MSB-1",
+  "as_of": "2026-11-26",
+  "spec": "data/project_alpha/spec/262413_switchboards.md",
+  "checklist": "data/project_alpha/bids/scope_checklist.json",
+  "schedule": "data/project_alpha/schedule.csv",
+  "procurement_log": "data/project_alpha/procurement_log.csv",
+  "vendors": [
+    {"vendor_id": "vendor_a_northbridge", "name": "Northbridge Electric Mfg.",
+     "submittal": "data/project_alpha/submittals/vendor_a_northbridge.md",
+     "bid": "data/project_alpha/bids/bid_vendor_a_northbridge.md"},
+    {"vendor_id": "vendor_b_calder", "name": "Calder Power Systems",
+     "submittal": "data/project_alpha/submittals/vendor_b_calder.md",
+     "bid": "data/project_alpha/bids/bid_vendor_b_calder.md"},
+    {"vendor_id": "vendor_c_westmark", "name": "Westmark Switchgear Co.",
+     "submittal": "data/project_alpha/submittals/vendor_c_westmark.md",
+     "bid": "data/project_alpha/bids/bid_vendor_c_westmark.md"}
+  ],
+  "snapshot": {
+    "dir": "demo/snapshot",
+    "label": "Recorded run - Claude Opus 5.5, 2026-11-26"
+  }
+}

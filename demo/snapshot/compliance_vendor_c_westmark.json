@@ -1,0 +1,1867 @@
+{
+  "specialist": "spec_compliance",
+  "version": "0.1.0",
+  "result": {
+    "package": "SECTION 26 24 13 - SWITCHBOARDS",
+    "vendor": "vendor_c_westmark",
+    "spec_doc_id": "262413_switchboards",
+    "submittal_doc_ids": [
+      "vendor_c_westmark"
+    ],
+    "findings": [
+      {
+        "requirement": {
+          "req_id": "R-1.1.A-1",
+          "section": "1.1.A",
+          "text": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+          "attribute": "Voltage class",
+          "operator": "<=",
+          "value": "600 V",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 V",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Nominal system: 480Y/277 V, three-phase four-wire, 60 Hz",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 480 V system is within the 600 V-and-below scope. Numeric check: submitted 480Y/277 V (480) <= required 600 V (600) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.A-1",
+          "section": "1.3.A",
+          "text": "Product data for each switchboard, including ratings, dimensions and weights.",
+          "attribute": "Product data with ratings, dimensions and weights",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "Ratings and height (90 in) only",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Height: 90 in",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "Ratings and height are given. Width, depth and weights are not provided, so the product data is incomplete.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.B-1",
+          "section": "1.3.B",
+          "text": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+          "attribute": "Shop drawings (front elevations, one-line, bus arrangement, conduit entry)",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "No shop drawings are included: no front elevations, one-line diagram, bus arrangement or conduit entry.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.C-1",
+          "section": "1.3.C",
+          "text": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+          "attribute": "Seismic qualification certificate included in submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Certificate WSG-SEI-0457 enclosed",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The seismic certificate is stated as enclosed with the submittal.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.D-1",
+          "section": "1.3.D",
+          "text": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+          "attribute": "Certified factory test reports",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.3.D",
+            "row": null,
+            "url": null,
+            "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Certified UL 891 production test reports provided",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Factory testing: UL 891 production tests (dielectric and functional); certified reports provided",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Certified factory test reports are committed. Confirm they are delivered before shipment.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-1",
+          "section": "1.4.A",
+          "text": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+          "attribute": "Warranty duration",
+          "operator": ">=",
+          "value": "24 months",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "per Westmark standard terms and conditions",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Warranty: per Westmark standard terms and conditions.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "No warranty duration or start date is stated, so the 24-month requirement from substantial completion cannot be verified.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-1",
+          "section": "2.1.A",
+          "text": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+          "attribute": "Manufacturer experience",
+          "operator": ">=",
+          "value": "10 years",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "The submittal does not state how many years the manufacturer has produced UL 891 switchboards.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-1",
+          "section": "2.2.A",
+          "text": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+          "attribute": "System voltage",
+          "operator": "==",
+          "value": "480Y/277 V, 3-phase, 4-wire, 60 Hz",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 V, three-phase four-wire, 60 Hz",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Nominal system: 480Y/277 V, three-phase four-wire, 60 Hz",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Matches the specified system voltage. Numeric check: submitted 480Y/277 V (480) == required 480Y/277 V (480) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.B-1",
+          "section": "2.2.B",
+          "text": "Main bus continuous current rating: 4000 A.",
+          "attribute": "Main bus continuous current rating",
+          "operator": ">=",
+          "value": "4000 A",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.B",
+            "row": null,
+            "url": null,
+            "quote": "Main bus continuous current rating: 4000 A.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "4,000 A",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Horizontal main bus: 4,000 A, silver-plated copper",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Main bus is rated 4000 A. Numeric check: submitted 4,000 A (4000) >= required 4000 A (4000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.C-1",
+          "section": "2.2.C",
+          "text": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+          "attribute": "Short-circuit current rating",
+          "operator": ">=",
+          "value": "65 kA symmetrical at 480 V",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.C",
+            "row": null,
+            "url": null,
+            "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "65,000 A RMS symmetrical at 480 V",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Withstand / interrupting: 65,000 A RMS symmetrical at 480 V, fully rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Meets the 65 kA symmetrical rating at 480 V. Numeric check: submitted 65,000 A (65000) >= required 65 kA (65000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.C-2",
+          "section": "2.2.C",
+          "text": "Series ratings are not acceptable.",
+          "attribute": "Fully rated (no series rating)",
+          "operator": "text",
+          "value": "fully rated",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.C",
+            "row": null,
+            "url": null,
+            "quote": "Series ratings are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "fully rated",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Withstand / interrupting: 65,000 A RMS symmetrical at 480 V, fully rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Stated as fully rated, not series rated.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.D-1",
+          "section": "2.2.D",
+          "text": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+          "attribute": "Design ambient temperature",
+          "operator": ">=",
+          "value": "40 deg C",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.2.D",
+            "row": null,
+            "url": null,
+            "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "40 deg C",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Ambient: 40 deg C",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "Design ambient is 40 deg C. Numeric check: submitted 40 deg C (40) >= required 40 deg C (40) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-1",
+          "section": "2.3.A",
+          "text": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+          "attribute": "Phase and neutral bus material",
+          "operator": "in",
+          "value": "copper tin-plated, copper silver-plated",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "silver-plated copper",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Horizontal main bus: 4,000 A, silver-plated copper",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Phase bus is silver-plated copper; neutral bus is also silver-plated copper.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-2",
+          "section": "2.3.A",
+          "text": "Aluminum bus is not acceptable.",
+          "attribute": "Aluminum bus prohibited",
+          "operator": "text",
+          "value": "no aluminum bus",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Aluminum bus is not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "silver-plated copper",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Neutral bus: silver-plated copper, 100% rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Bus material is stated as copper; no aluminum bus is offered.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-1",
+          "section": "2.3.B",
+          "text": "Neutral bus: 100 percent rated.",
+          "attribute": "Neutral bus rating",
+          "operator": ">=",
+          "value": "100 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Neutral bus: 100 percent rated.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "100% rated",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Neutral bus: silver-plated copper, 100% rated",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Neutral bus is 100 percent rated. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.C-1",
+          "section": "2.3.C",
+          "text": "Ground bus: copper, extending the full length of the switchboard.",
+          "attribute": "Ground bus",
+          "operator": "text",
+          "value": "copper, full length",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Ground bus: copper, extending the full length of the switchboard.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "copper, full length",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Ground bus: copper, full length",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Ground bus is copper and runs the full length.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.A-1",
+          "section": "2.4.A",
+          "text": "Type: NEMA 1, general purpose, indoor.",
+          "attribute": "Enclosure type",
+          "operator": "==",
+          "value": "NEMA 1",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Type: NEMA 1, general purpose, indoor.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "NEMA 1 indoor",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Enclosure: NEMA 1 indoor, front accessible only",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Enclosure is NEMA 1 indoor. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.B-1",
+          "section": "2.4.B",
+          "text": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+          "attribute": "Overall height including lifting provisions",
+          "operator": "<=",
+          "value": "90 inches",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.B",
+            "row": null,
+            "url": null,
+            "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "90 in",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Height: 90 in",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Height is exactly at the 90 in limit. Confirm the figure includes lifting provisions. Numeric check: submitted 90 in (2286) <= required 90 inches (2286) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.C-1",
+          "section": "2.4.C",
+          "text": "Front-accessible construction; rear access is not available in this room.",
+          "attribute": "Front-accessible construction",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 2,
+            "section": "2.4.C",
+            "row": null,
+            "url": null,
+            "quote": "Front-accessible construction; rear access is not available in this room.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "front accessible only",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Enclosure: NEMA 1 indoor, front accessible only",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Construction is front-accessible.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-1",
+          "section": "2.5.A",
+          "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "attribute": "Main device type",
+          "operator": "in",
+          "value": "electrically operated power circuit breaker, insulated-case circuit breaker",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "4000 A insulated-case circuit breaker, electrically operated",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Main: 4000 A insulated-case circuit breaker, electrically operated, LSIG trip unit",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Main is an electrically operated insulated-case breaker, which is an accepted device type.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-2",
+          "section": "2.5.A",
+          "text": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+          "attribute": "Main trip unit",
+          "operator": "==",
+          "value": "LSIG electronic",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "LSIG trip unit",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Main: 4000 A insulated-case circuit breaker, electrically operated, LSIG trip unit",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "An LSIG trip unit is provided; LSIG functions are inherently electronic. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.B-1",
+          "section": "2.5.B",
+          "text": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+          "attribute": "Arc energy reduction maintenance switch with local status indicator (breakers >=1200 A)",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.B",
+            "row": null,
+            "url": null,
+            "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "No arc energy reduction maintenance switch or local status indicator is mentioned for breakers rated 1200 A or higher (NEC 240.87).",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-1",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker type",
+          "operator": "in",
+          "value": "molded-case, insulated-case",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "molded-case breakers",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Feeders are molded-case breakers.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-2",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker trip unit",
+          "operator": "==",
+          "value": "electronic",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "electronic trip",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Feeders have electronic trip units. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.C-3",
+          "section": "2.5.C",
+          "text": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+          "attribute": "Feeder breaker interrupting rating",
+          "operator": ">=",
+          "value": "65 kA (full switchboard SCCR)",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.5.C",
+            "row": null,
+            "url": null,
+            "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "fully rated 65 kA",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Feeders are fully rated at 65 kA, matching the switchboard SCCR. Numeric check: submitted 65 kA (65000) >= required 65 kA (65000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-1",
+          "section": "2.6.A",
+          "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "attribute": "Meter accuracy",
+          "operator": "==",
+          "value": "ANSI C12.20 Class 0.2",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "ANSI C12.20 Class 0.5",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Metering: power meter, ANSI C12.20 Class 0.5, Modbus TCP",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Class 0.5 is less accurate than the specified ANSI C12.20 Class 0.2. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-2",
+          "section": "2.6.A",
+          "text": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+          "attribute": "Meter communication",
+          "operator": "==",
+          "value": "Modbus TCP",
+          "critical": false,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Modbus TCP",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Metering: power meter, ANSI C12.20 Class 0.5, Modbus TCP",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Meter communicates via Modbus TCP. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.7.A-1",
+          "section": "2.7.A",
+          "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "attribute": "SPD type / listing",
+          "operator": "in",
+          "value": "Type 1, Type 2 per UL 1449 5th Edition",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.7.A",
+            "row": null,
+            "url": null,
+            "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "integral Type 2 SPD, UL 1449 5th Edition",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "SPD: integral Type 2 SPD, UL 1449 5th Edition, 200 kA per phase",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Integral Type 2 SPD per UL 1449 5th Edition is an accepted type.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.7.A-2",
+          "section": "2.7.A",
+          "text": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+          "attribute": "SPD surge current rating",
+          "operator": ">=",
+          "value": "200 kA per phase",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.7.A",
+            "row": null,
+            "url": null,
+            "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "200 kA per phase",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "SPD: integral Type 2 SPD, UL 1449 5th Edition, 200 kA per phase",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "Surge current rating is 200 kA per phase, meeting the minimum. Numeric check: submitted 200 kA (200000) >= required 200 kA (200000) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.8.A-1",
+          "section": "2.8.A",
+          "text": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+          "attribute": "Seismic certification",
+          "operator": "==",
+          "value": "ICC-ES AC156, Ip = 1.5",
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.8.A",
+            "row": null,
+            "url": null,
+            "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "ICC-ES AC156, Ip = 1.5",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Seismic certification is per ICC-ES AC156 with Ip = 1.5. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.8.A-2",
+          "section": "2.8.A",
+          "text": "The certificate shall be included in the action submittal.",
+          "attribute": "Seismic certificate in action submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "2.8.A",
+            "row": null,
+            "url": null,
+            "quote": "The certificate shall be included in the action submittal.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "certificate WSG-SEI-0457 enclosed",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The certificate is stated as enclosed with the submittal.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-1",
+          "section": "3.1.A",
+          "text": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+          "attribute": "UL 891 production test reports (dielectric and functional)",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "262413_switchboards",
+            "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 891 production tests (dielectric and functional); certified reports provided",
+        "evidence": [
+          {
+            "doc_id": "vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Factory testing: UL 891 production tests (dielectric and functional); certified reports provided",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "UL 891 dielectric and functional production tests are committed, with certified reports.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "complies": 26,
+      "deviates": 1,
+      "missing": 3,
+      "needs_review": 2
+    },
+    "critical_deviations": [
+      "R-2.5.B-1"
+    ],
+    "recommendation": "revise_and_resubmit"
+  },
+  "sources": [
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Section includes service and distribution switchboards rated 600 V and below for the 480 V distribution system serving Data Hall 1.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data for each switchboard, including ratings, dimensions and weights.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Shop drawings showing front elevations, one-line diagram, bus arrangement and conduit entry.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Seismic qualification certificate with the submittal; certificates \"available upon request\" are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Factory test reports, certified by the manufacturer, submitted before shipment.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Manufacturer's warranty shall cover materials and workmanship for not less than 24 months from the date of substantial completion.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Products of manufacturers regularly engaged in the production of UL 891 switchboards for not less than 10 years.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Main bus continuous current rating: 4000 A.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.C",
+      "row": null,
+      "url": null,
+      "quote": "Series ratings are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.2.D",
+      "row": null,
+      "url": null,
+      "quote": "Design ambient temperature: switchboard shall carry rated current continuously at 40 deg C ambient.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Phase and neutral bus material: copper, tin-plated or silver-plated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Aluminum bus is not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Neutral bus: 100 percent rated.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Ground bus: copper, extending the full length of the switchboard.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Type: NEMA 1, general purpose, indoor.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.B",
+      "row": null,
+      "url": null,
+      "quote": "Overall height shall not exceed 90 inches including lifting provisions, to clear the cable tray at 96 inches.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 2,
+      "section": "2.4.C",
+      "row": null,
+      "url": null,
+      "quote": "Front-accessible construction; rear access is not available in this room.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Main device: electrically operated power circuit breaker or insulated-case circuit breaker with LSIG electronic trip unit.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.B",
+      "row": null,
+      "url": null,
+      "quote": "Arc energy reduction: provide an arc energy reduction maintenance switch with local status indicator on all breakers rated 1200 A or higher, per NEC 240.87.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.5.C",
+      "row": null,
+      "url": null,
+      "quote": "Feeder breakers: molded-case or insulated-case with electronic trip units, rated for the full switchboard short-circuit current rating.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Main power meter: revenue-grade, accuracy ANSI C12.20 Class 0.2, with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.7.A",
+      "row": null,
+      "url": null,
+      "quote": "Integral surge protective device (SPD), Type 1 or Type 2 per UL 1449 5th Edition, surge current rating not less than 200 kA per phase.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "Switchboards shall be seismically certified for the project site per ICC-ES AC156 with component importance factor Ip = 1.5.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "2.8.A",
+      "row": null,
+      "url": null,
+      "quote": "The certificate shall be included in the action submittal.",
+      "verified": true
+    },
+    {
+      "doc_id": "262413_switchboards",
+      "doc_title": "SECTION 26 24 13 - SWITCHBOARDS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Perform standard production tests per UL 891, including dielectric and functional tests. Provide certified test reports.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Nominal system: 480Y/277 V, three-phase four-wire, 60 Hz",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Height: 90 in",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Factory testing: UL 891 production tests (dielectric and functional); certified reports provided",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Warranty: per Westmark standard terms and conditions.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Nominal system: 480Y/277 V, three-phase four-wire, 60 Hz",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Horizontal main bus: 4,000 A, silver-plated copper",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Withstand / interrupting: 65,000 A RMS symmetrical at 480 V, fully rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Withstand / interrupting: 65,000 A RMS symmetrical at 480 V, fully rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Ambient: 40 deg C",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Horizontal main bus: 4,000 A, silver-plated copper",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Neutral bus: silver-plated copper, 100% rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Neutral bus: silver-plated copper, 100% rated",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Ground bus: copper, full length",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Enclosure: NEMA 1 indoor, front accessible only",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Height: 90 in",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Enclosure: NEMA 1 indoor, front accessible only",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Main: 4000 A insulated-case circuit breaker, electrically operated, LSIG trip unit",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Main: 4000 A insulated-case circuit breaker, electrically operated, LSIG trip unit",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Feeders: molded-case breakers with electronic trip, fully rated 65 kA",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Metering: power meter, ANSI C12.20 Class 0.5, Modbus TCP",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Metering: power meter, ANSI C12.20 Class 0.5, Modbus TCP",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "SPD: integral Type 2 SPD, UL 1449 5th Edition, 200 kA per phase",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "SPD: integral Type 2 SPD, UL 1449 5th Edition, 200 kA per phase",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic: certified per ICC-ES AC156, Ip = 1.5; certificate WSG-SEI-0457 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Submittal WSG-2026-118 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Factory testing: UL 891 production tests (dielectric and functional); certified reports provided",
+      "verified": true
+    }
+  ],
+  "confidence": 0.8,
+  "needs_human": true,
+  "human_review_reasons": [
+    "R-1.3.A-1 (Product data with ratings, dimensions and weights): needs_review, confidence 0.4",
+    "R-1.4.A-1 (Warranty duration): needs_review, confidence 0.4",
+    "Recommendation 'revise_and_resubmit' returns a submittal to the vendor; needs engineer sign-off."
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 4202,
+    "output_tokens": 5782,
+    "cost_usd": 0.1324,
+    "latency_s": 40.24,
+    "llm_calls": 1,
+    "started_at": "2026-11-26T16:35:37.046529+00:00"
+  }
+}
