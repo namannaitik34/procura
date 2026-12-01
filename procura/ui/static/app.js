@@ -80,8 +80,9 @@ function renderHeader() {
   const chip = $("#modeChip");
   chip.className = "mode-chip" + (S.mode === "live" ? " live" : "");
   chip.textContent = S.mode === "replay" ? S.project.snapshot.label : S.mode === "live" ? `Live · ${S.model}` : "No run loaded";
-  $("#btnLive").disabled = busy || !S.has_key || !S.can.compliance;
+  $("#btnLive").disabled = busy || !S.has_key || (!S.can.compliance && !S.locked);
   $("#btnLive").title = !S.has_key ? "No API key in the UI server. Start it with run_ui.ps1 to enter one." :
+    S.locked ? "Needs the access code (Documents tab)." :
     !S.can.compliance ? "Add at least one seller's submittal first (Documents tab)." :
     "Run every specialist now with Claude";
   $("#btnReplay").disabled = busy || !S.can.replay;
@@ -115,8 +116,21 @@ function renderUpload() {
     : !S.has_key ? "Ready. To run it, restart the UI with run_ui.ps1 and enter an API key."
     : `Ready. Press <b>Run live with Claude</b> (top right). About ${p.vendors.length + 1 + (S.can.leveling ? p.vendors.filter((v) => v.bid).length : 0)} model calls, roughly $${(0.15 * p.vendors.length + (S.can.leveling ? 0.07 * p.vendors.filter((v) => v.bid).length : 0) + 0.02).toFixed(2)}.`;
 
+  if (S.locked) {
+    return `<p class="lede">Check your own documents. The engineer uploads the spec, each seller uploads what they are offering.</p>
+      ${current}
+      <form class="card up-card up-lock" id="fUnlock">
+        <div class="up-who"><span class="who-ic">🔒</span><div><h3>Access code needed</h3>
+          <div class="meta">Uploads and live Claude runs use the team’s API key, so they are protected on this hosted demo.
+          The recorded demo project is open to everyone.</div></div></div>
+        <label class="field"><span class="flabel">Access code</span>
+          <input name="code" type="password" required autocomplete="off" maxlength="200" placeholder="Code from the Procura team"></label>
+        <div class="btns-row"><button class="btn primary" type="submit">Unlock</button>
+          <a class="btn" href="/app#demo">Open the recorded demo instead</a></div>
+      </form>`;
+  }
   return `<p class="lede">Check your own documents. The engineer uploads the spec, each seller uploads what they are offering.
-    Files stay on this computer (saved under <code>uploads/</code>). PDF with a text layer, Markdown or plain text.</p>
+    Files are saved with the project (under <code>uploads/</code>). PDF with a text layer, Markdown or plain text.</p>
     ${current}
     <div class="up-grid">
       <form class="card up-card" id="fProject">
@@ -143,6 +157,16 @@ function renderUpload() {
       </form>
     </div>
     ${next ? `<div class="card up-next">${next}</div>` : ""}`;
+}
+
+async function unlock(form) {
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true;
+  try {
+    S = await call("POST", "/api/unlock", { code: form.code.value });
+    toast("Unlocked. You can upload documents and run Claude live.");
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; tab = "upload"; render();
 }
 
 async function submitForm(form) {
@@ -535,6 +559,7 @@ async function replay() {
 }
 
 async function runLive() {
+  if (S.locked) { tab = "upload"; render(); toast("Enter the access code to run Claude live."); return; }
   const vs = S.project.vendors, nb = S.can.leveling ? vs.filter((v) => v.bid).length : 0;
   const parts = [`${vs.length} compliance check${vs.length === 1 ? "" : "s"}`].concat(nb ? ["bid leveling"] : [], S.can.risk ? ["delivery risk"] : []);
   const ok = confirm(`Run the specialists now with Claude?\n\n${parts.join(", then ")}.\nAbout ${vs.length + 1 + nb} model calls, roughly $${(0.15 * vs.length + 0.07 * nb + 0.02).toFixed(2)} and ${Math.max(1, Math.round((vs.length + 1 + nb) * 0.5))}-${Math.round((vs.length + 1 + nb) * 0.7) + 1} minutes.`);
@@ -589,6 +614,7 @@ document.addEventListener("click", (ev) => {
 });
 document.addEventListener("submit", (ev) => {
   if (ev.target.matches("#fProject,#fVendor")) { ev.preventDefault(); submitForm(ev.target); }
+  else if (ev.target.matches("#fUnlock")) { ev.preventDefault(); unlock(ev.target); }
 });
 $("#btnReplay").addEventListener("click", replay);
 $("#btnLive").addEventListener("click", runLive);

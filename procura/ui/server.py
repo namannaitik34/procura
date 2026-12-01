@@ -1,7 +1,7 @@
-"""Demo UI: a local web page on top of the same specialists Amber calls over MCP.
+"""Demo UI: a web page on top of the same specialists Amber calls over MCP.
 
-    python -m procura.ui                 # http://127.0.0.1:8765
-    python -m procura.ui --port 9000 --project demo/project_alpha.json
+    python -m procura.ui                                  # http://127.0.0.1:8765, local only
+    python -m procura.ui --host 0.0.0.0 --port $PORT      # hosted (e.g. Render)
 
 Two modes:
   * replay - shows a recorded real-model run from demo/snapshot (free, instant, no key)
@@ -10,22 +10,31 @@ Two modes:
 An engineer can also upload a spec (plus optional scope checklist, schedule and procurement log) to start a new
 project, and each seller their submittal and bid. Uploads are saved under uploads/<project_id>/.
 
-Binds to 127.0.0.1 only. Serves only the documents listed in the current project.
+Hosting safely:
+  * Each browser gets its own session (a cookie), so one visitor's uploads and runs are never shown to another.
+  * If PROCURA_ACCESS_CODE is set, uploads and live Claude runs need that code; the home page, the recorded demo and
+    the document viewer stay public. Without it (the local default) everything is open.
+  * Serves only the documents listed in the visitor's current project.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
+import hmac
 import json
 import os
+import secrets
 import threading
+import time
+from collections import OrderedDict, deque
 from pathlib import Path
-from typing import Any
+from typing import Any, Awaitable, Callable
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -35,15 +44,20 @@ from .uploads import MAX_BYTES, UploadError, UploadStore
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = Path(__file__).resolve().parent / "static"
+COOKIE = "procura_sid"
+MAX_SESSIONS = 200
+MAX_FAILED_CODES = 20          # wrong access codes allowed per window, across all visitors
+FAILED_WINDOW_S = 600
 
 
 class Session:
-    """In-memory results for the page. One user, one project at a time: the demo, or one uploaded here."""
+    """One visitor's results. One project at a time: the demo, or one uploaded in this session."""
 
-    def __init__(self, project_path: Path):
-        self.demo = json.loads(project_path.read_text(encoding="utf-8"))
+    def __init__(self, demo: dict, unlocked: bool):
+        self.demo = demo
+        self.unlocked = unlocked
         self.lock = threading.Lock()
-        self.load(self.demo)
+        self.load(copy.deepcopy(demo))
 
     def load(self, project: dict) -> None:
         self.project = project
@@ -75,6 +89,7 @@ class Session:
             "requirements": self.requirements,
             "documents": sorted(self.docs),
             "source": p.get("source", "demo"),
+            "locked": not self.unlocked,
             "can": {"replay": bool(p.get("snapshot")), "compliance": bool(p["vendors"]),
                     "leveling": bool(p.get("checklist") and bids), "risk": bool(p.get("schedule"))},
         }
@@ -88,6 +103,40 @@ class Session:
         return self.risk
 
 
+class Sessions:
+    """Session per browser cookie, oldest dropped past MAX_SESSIONS. In memory: a restart starts everyone fresh."""
+
+    def __init__(self, demo: dict, access_code: str):
+        self.demo, self.access_code = demo, access_code
+        self.items: OrderedDict[str, Session] = OrderedDict()
+        self.lock = threading.Lock()
+        self.failed: deque[float] = deque()
+
+    def get(self, sid: str) -> tuple[str, Session]:
+        with self.lock:
+            if sid in self.items:
+                self.items.move_to_end(sid)
+                return sid, self.items[sid]
+            sid = secrets.token_urlsafe(18)
+            s = self.items[sid] = Session(self.demo, unlocked=not self.access_code)
+            while len(self.items) > MAX_SESSIONS:
+                self.items.popitem(last=False)
+            return sid, s
+
+    def try_code(self, code: str) -> bool | None:
+        """True/False for right/wrong; None when too many wrong codes were tried recently."""
+        now = time.monotonic()
+        with self.lock:
+            while self.failed and now - self.failed[0] > FAILED_WINDOW_S:
+                self.failed.popleft()
+            if len(self.failed) >= MAX_FAILED_CODES:
+                return None
+            ok = bool(self.access_code) and hmac.compare_digest(code.encode(), self.access_code.encode())
+            if not ok:
+                self.failed.append(now)
+            return ok
+
+
 async def _file(form, key: str) -> tuple[bytes, str] | None:
     f = form.get(key)
     if f is None or isinstance(f, str) or not getattr(f, "filename", ""):
@@ -95,9 +144,29 @@ async def _file(form, key: str) -> tuple[bytes, str] | None:
     return await f.read(), f.filename
 
 
-def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
-    s = Session(project_path)
+Handler = Callable[[Request, Session], Awaitable[Response]]
+
+
+def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | None = None) -> Starlette:
+    demo = json.loads(project_path.read_text(encoding="utf-8"))
+    code = (os.getenv("PROCURA_ACCESS_CODE", "") if access_code is None else access_code).strip()
+    sessions = Sessions(demo, code)
     store = UploadStore(uploads_root)
+
+    def per_session(fn: Handler, guarded: bool = False):
+        """Resolve the visitor's session from the cookie. guarded = costs money or writes files."""
+        async def handler(request: Request) -> Response:
+            sid, s = sessions.get(request.cookies.get(COOKIE, ""))
+            if guarded and not s.unlocked:
+                resp: Response = JSONResponse({"error": "Enter the access code to upload documents or run Claude "
+                                                        "live. The recorded demo is open to everyone.",
+                                               "locked": True}, status_code=403)
+            else:
+                resp = await fn(request, s)
+            resp.set_cookie(COOKIE, sid, max_age=7 * 24 * 3600, httponly=True, samesite="lax",
+                            secure=request.url.scheme == "https")
+            return resp
+        return handler
 
     # no-cache: the pages name versioned assets (?v=N), so they must be re-checked after an update
     async def landing(_: Request):
@@ -106,10 +175,23 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
     async def index(_: Request):
         return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
-    async def state(_: Request):
+    async def state(_: Request, s: Session):
         return JSONResponse(s.state())
 
-    async def doc(request: Request):
+    async def unlock(request: Request, s: Session):
+        try:
+            body = await request.json()
+        except Exception:  # noqa: BLE001
+            body = {}
+        ok = sessions.try_code(str(body.get("code", ""))[:200])
+        if ok is None:
+            return JSONResponse({"error": "Too many wrong codes. Try again in a few minutes."}, status_code=429)
+        if not ok:
+            return JSONResponse({"error": "That access code is not right."}, status_code=403)
+        s.unlocked = True
+        return JSONResponse(s.state())
+
+    async def doc(request: Request, s: Session):
         doc_id = request.query_params.get("id", "")
         rel = s.docs.get(doc_id)
         if rel is None:
@@ -121,7 +203,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
         d = load_document(ROOT / rel)
         return JSONResponse({"doc_id": doc_id, "title": d.title, "kind": "text", "pages": d.pages})
 
-    async def replay(_: Request):
+    async def replay(_: Request, s: Session):
         if not s.project.get("snapshot"):
             return JSONResponse({"error": "This project has no recorded run. Use Run live with Claude."},
                                 status_code=400)
@@ -137,7 +219,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
             await run_in_threadpool(s.run_risk)
         return JSONResponse(s.state())
 
-    async def reset(_: Request):
+    async def reset(_: Request, s: Session):
         with s.lock:
             s.compliance, s.leveling, s.risk, s.requirements, s.mode = {}, None, None, None, "live"
         return JSONResponse(s.state())
@@ -148,7 +230,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
                                           "run_ui.ps1 to enter a key, or use the recorded run."}, status_code=400)
         return None
 
-    async def run_compliance(request: Request):
+    async def run_compliance(request: Request, s: Session):
         if (err := _need_key()) is not None:
             return err
         body = await request.json()
@@ -165,7 +247,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
         s.mode = "live"
         return JSONResponse(s.state())
 
-    async def run_leveling(_: Request):
+    async def run_leveling(_: Request, s: Session):
         if (err := _need_key()) is not None:
             return err
         p = s.project
@@ -178,7 +260,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
         s.mode = "live"
         return JSONResponse(s.state())
 
-    async def run_risk(_: Request):
+    async def run_risk(_: Request, s: Session):
         if not s.project.get("schedule"):
             return JSONResponse({"error": "Delivery risk needs a schedule and a procurement log."}, status_code=400)
         await run_in_threadpool(s.run_risk)
@@ -188,7 +270,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
     def _too_big(request: Request) -> bool:
         return int(request.headers.get("content-length") or 0) > 4 * MAX_BYTES + 1_000_000
 
-    async def upload_project(request: Request):
+    async def upload_project(request: Request, s: Session):
         if _too_big(request):
             return JSONResponse({"error": "Upload too large."}, status_code=413)
         form = await request.form()
@@ -206,7 +288,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
             s.load(project)
         return JSONResponse(s.state())
 
-    async def upload_vendor(request: Request):
+    async def upload_vendor(request: Request, s: Session):
         if _too_big(request):
             return JSONResponse({"error": "Upload too large."}, status_code=413)
         form = await request.form()
@@ -223,7 +305,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
             return JSONResponse({"error": str(e)}, status_code=400)
         return JSONResponse(s.state())
 
-    async def remove_vendor(request: Request):
+    async def remove_vendor(request: Request, s: Session):
         body = await request.json()
         try:
             with s.lock:
@@ -236,25 +318,27 @@ def build_app(project_path: Path, uploads_root: Path = ROOT) -> Starlette:
             return JSONResponse({"error": str(e)}, status_code=400)
         return JSONResponse(s.state())
 
-    async def use_demo(_: Request):
+    async def use_demo(_: Request, s: Session):
         with s.lock:
-            s.load(s.demo)
+            s.load(copy.deepcopy(s.demo))
         return JSONResponse(s.state())
 
+    post = {"methods": ["POST"]}
     return Starlette(routes=[
         Route("/", landing),
         Route("/app", index),
-        Route("/api/state", state),
-        Route("/api/doc", doc),
-        Route("/api/replay", replay, methods=["POST"]),
-        Route("/api/reset", reset, methods=["POST"]),
-        Route("/api/run/compliance", run_compliance, methods=["POST"]),
-        Route("/api/run/leveling", run_leveling, methods=["POST"]),
-        Route("/api/run/risk", run_risk, methods=["POST"]),
-        Route("/api/upload/project", upload_project, methods=["POST"]),
-        Route("/api/upload/vendor", upload_vendor, methods=["POST"]),
-        Route("/api/upload/remove_vendor", remove_vendor, methods=["POST"]),
-        Route("/api/project/demo", use_demo, methods=["POST"]),
+        Route("/api/state", per_session(state)),
+        Route("/api/doc", per_session(doc)),
+        Route("/api/unlock", per_session(unlock), **post),
+        Route("/api/replay", per_session(replay), **post),
+        Route("/api/reset", per_session(reset), **post),
+        Route("/api/run/compliance", per_session(run_compliance, guarded=True), **post),
+        Route("/api/run/leveling", per_session(run_leveling, guarded=True), **post),
+        Route("/api/run/risk", per_session(run_risk), **post),
+        Route("/api/upload/project", per_session(upload_project, guarded=True), **post),
+        Route("/api/upload/vendor", per_session(upload_vendor, guarded=True), **post),
+        Route("/api/upload/remove_vendor", per_session(remove_vendor, guarded=True), **post),
+        Route("/api/project/demo", per_session(use_demo), **post),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])
 
@@ -264,11 +348,17 @@ def main(argv: list[str] | None = None) -> None:
 
     ap = argparse.ArgumentParser(prog="procura-ui")
     ap.add_argument("--project", default=str(ROOT / "demo" / "project_alpha.json"))
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--host", default=os.getenv("HOST", "127.0.0.1"),
+                    help="127.0.0.1 = this computer only (default); 0.0.0.0 when hosted")
+    ap.add_argument("--port", type=int, default=int(os.getenv("PORT", "8765")))
     a = ap.parse_args(argv)
     os.environ.setdefault("PROCURA_LOG_DIR", str(ROOT / "runs"))
-    print(f"Procura demo UI on http://127.0.0.1:{a.port}  (key {'set' if os.getenv('ANTHROPIC_API_KEY') else 'not set: replay only'})")
-    uvicorn.run(build_app(Path(a.project)), host="127.0.0.1", port=a.port, log_level="warning")
+    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("PROCURA_ACCESS_CODE"):
+        print("WARNING: listening publicly with no PROCURA_ACCESS_CODE: anyone can upload and run Claude on your key.")
+    print(f"Procura UI on http://{a.host}:{a.port}  (key {'set' if os.getenv('ANTHROPIC_API_KEY') else 'not set: replay only'}"
+          f", access code {'on' if os.getenv('PROCURA_ACCESS_CODE') else 'off'})")
+    uvicorn.run(build_app(Path(a.project)), host=a.host, port=a.port, log_level="warning",
+                proxy_headers=True, forwarded_allow_ips="*")
 
 
 if __name__ == "__main__":

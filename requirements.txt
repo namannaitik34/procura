@@ -1,0 +1,7 @@
+anthropic>=0.70
+pydantic>=2.6
+pypdf>=4.0
+mcp>=2.3,<3
+starlette>=0.40
+uvicorn>=0.30
+python-multipart>=0.0.9

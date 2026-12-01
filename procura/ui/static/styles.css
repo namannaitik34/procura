@@ -413,6 +413,14 @@ table.csv tr.hl td { background: var(--mark); }
 .flabel i { font-style: normal; font-weight: 600; font-size: 10.5px; margin-left: 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .flabel i.req { color: var(--accent); }
 .fhelp { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.up-lock { max-width: 640px; }
+.btns-row { display: flex; gap: 10px; flex-wrap: wrap; }
+a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items: center; }
+.field input[type=password] {
+  font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: 10px 12px;
+}
+.field input[type=password]:focus { outline: none; border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); }
 .field input[type=text], .field input:not([type]) {
   font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px;
   padding: 10px 12px; transition: border-color .15s, box-shadow .15s, background .15s;

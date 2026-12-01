@@ -1,0 +1,18 @@
+# Render Blueprint: one free web service running the Procura UI.
+# Render > New > Blueprint > pick this repo. It asks for the two secret values below; they are never stored in git.
+services:
+  - type: web
+    name: procura
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m procura.ui --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/state
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANTHROPIC_API_KEY      # your key; set a monthly spend limit in the Anthropic Console too
+        sync: false
+      - key: PROCURA_ACCESS_CODE    # code you give the judges; uploads and live runs need it
+        sync: false

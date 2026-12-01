@@ -169,6 +169,21 @@ Tabs:
 The server binds to 127.0.0.1 only and serves only the documents of the current project (the demo's are listed in
 `demo/project_alpha.json`).
 
+## Deploy (public link)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/namannaitik34/procura)
+
+`render.yaml` defines one free web service. Render asks for two secrets, which never go into git:
+
+| Variable | What it is |
+|---|---|
+| `ANTHROPIC_API_KEY` | the key live runs use. Also set a monthly spend limit in the Anthropic Console. |
+| `PROCURA_ACCESS_CODE` | a code you give the judges. Uploads and live Claude runs need it. The home page, the recorded demo and the document viewer stay public. |
+
+Each browser gets its own session, so visitors never see each other's uploads or runs. Wrong codes are throttled.
+On Render's free plan the service sleeps after 15 idle minutes and takes about a minute to wake: open the link
+before a demo. Uploaded files and sessions are lost on restart.
+
 ## Run
 
 Check a submittal from the command line:
