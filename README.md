@@ -2,6 +2,10 @@
 
 Kaya Amber hackathon, **Track 03: Vertical Agents** (Student division).
 
+**Live demo: https://procura-17wy.onrender.com**. The recorded run opens instantly at
+[/app#demo](https://procura-17wy.onrender.com/app#demo). Uploads and live Claude runs need the access code from the
+team. The free host sleeps when idle, so the first visit can take about a minute.
+
 Procura is a suite of specialist agents that a general agent such as Amber can call over **MCP**.
 Each specialist does one procurement job deeply. Every answer is structured JSON, cites the exact
 document page it came from (checked by code, not just claimed by the model), carries a confidence
