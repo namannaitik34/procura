@@ -92,9 +92,12 @@ function renderHeader() {
 /* ---------- documents (uploads) ---------- */
 const baseName = (rel) => (rel || "").split("/").pop();
 function fileField(name, label, accept, help, required) {
-  return `<label class="field"><span class="flabel">${esc(label)}${required ? ' <i class="req">required</i>' : ' <i class="opt">optional</i>'}</span>
-    <input type="file" name="${name}" accept="${accept}" ${required ? "required" : ""}>
-    ${help ? `<span class="fhelp">${help}</span>` : ""}</label>`;
+  // A file OR a link: the server downloads the link and runs the same checks as an upload.
+  return `<div class="field"><span class="flabel">${esc(label)}${required ? ' <i class="req">required</i>' : ' <i class="opt">optional</i>'}</span>
+    <input type="file" name="${name}" accept="${accept}" aria-label="${esc(label)} file">
+    <div class="or-link"><span>or</span><input type="url" name="${name}_url" inputmode="url" pattern="https://.*"
+      placeholder="paste a link: https://…/document.pdf or a web page" aria-label="${esc(label)} link"></div>
+    ${help ? `<span class="fhelp">${help}</span>` : ""}</div>`;
 }
 function renderUpload() {
   const p = S.project, own = S.source === "upload";
@@ -130,7 +133,7 @@ function renderUpload() {
       </form>`;
   }
   return `<p class="lede">Check your own documents. The engineer uploads the spec, each seller uploads what they are offering.
-    Files are saved with the project (under <code>uploads/</code>). PDF with a text layer, Markdown or plain text.</p>
+    Upload a file or paste a public <b>https</b> link (a PDF, a text file or a web page). PDF needs a text layer.</p>
     ${current}
     <div class="up-grid">
       <form class="card up-card" id="fProject">
@@ -174,7 +177,8 @@ async function submitForm(form) {
   busy = true;
   const btn = form.querySelector("button[type=submit]");
   const label = btn.textContent;
-  btn.disabled = true; btn.textContent = "Uploading and checking…";
+  const hasLink = [...form.querySelectorAll("input[type=url]")].some((i) => i.value.trim());
+  btn.disabled = true; btn.textContent = hasLink ? "Downloading and checking…" : "Uploading and checking…";
   try {
     const r = await fetch(url, { method: "POST", body: new FormData(form) });
     const j = await r.json().catch(() => ({ error: r.statusText }));
@@ -513,7 +517,8 @@ async function showDoc(src) {
   const status = !src.quote && !src.row ? '<span>Uploaded document, as the specialists will read it.</span>'
     : src.verified === false ? '<span class="notverified">✕ This quote was NOT found in the document and was not trusted.</span>'
     : '<span class="verified">✓ Quote verified in this document.</span>';
-  pushDrawer(`${d.title}`, `<p class="meta">${status} ${src.page ? "Page " + src.page : src.row ? "Row " + src.row : ""}</p>${body}`);
+  const origin = d.source_url ? `<p class="meta">Fetched from <a href="${esc(d.source_url)}" target="_blank" rel="noopener noreferrer">${esc(d.source_url.length > 70 ? d.source_url.slice(0, 70) + "…" : d.source_url)}</a></p>` : "";
+  pushDrawer(`${d.title}`, `<p class="meta">${status} ${src.page ? "Page " + src.page : src.row ? "Row " + src.row : ""}</p>${origin}${body}`);
   const hit = $("#drawerBody mark") || $("#hit");
   if (hit) hit.scrollIntoView({ block: "center" });
 }

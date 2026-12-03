@@ -157,7 +157,11 @@ Tabs:
 0. **Documents**: check your own documents. The **engineer** creates a project by uploading the spec, plus an optional
    scope checklist (needed for bid leveling) and an optional schedule + procurement log (needed for delivery risk).
    Each **seller** then adds their submittal and, optionally, their bid (up to 6 sellers). PDF with a text layer,
-   Markdown or plain text. Every file is opened with the specialists' own loader on upload, so a scanned PDF is refused
+   Markdown or plain text, **uploaded or pasted as a link**: a public `https` link to a PDF, text/CSV file or web
+   page (articles are converted to text with page markers), including "anyone with the link" Google Drive and
+   Dropbox share links. Links are fetched safely: https only, every host and redirect must resolve to a public
+   address (private, loopback and cloud-metadata ranges are refused), 20 MB cap, timeout. The document viewer shows
+   where a linked file came from. Every file is opened with the specialists' own loader on upload, so a scanned PDF is refused
    straight away instead of failing in a paid run. Files are saved under `uploads/<project>/` on this computer, with
    names chosen by the server. The checklist can be plain text, one item per line (`Freight to site | 20000`), a CSV with
    `description` and `allowance_usd` columns, or the JSON format in `data/project_alpha/bids/`. Then press

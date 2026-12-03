@@ -40,6 +40,7 @@ from starlette.staticfiles import StaticFiles
 
 from .. import api
 from ..ingest import load_document
+from .links import fetch_link
 from .uploads import MAX_BYTES, UploadError, UploadStore
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -144,6 +145,17 @@ async def _file(form, key: str) -> tuple[bytes, str] | None:
     return await f.read(), f.filename
 
 
+async def _file_or_link(form, key: str, label: str) -> tuple[tuple[bytes, str] | None, str | None]:
+    """A field can be an uploaded file or, in its place, a link in `<key>_url`. Returns (file, link used)."""
+    f = await _file(form, key)
+    if f is not None:
+        return f, None
+    url = str(form.get(f"{key}_url", "") or "").strip()
+    if not url:
+        return None, None
+    return await run_in_threadpool(fetch_link, url, label), url
+
+
 Handler = Callable[[Request, Session], Awaitable[Response]]
 
 
@@ -201,7 +213,8 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             return JSONResponse({"doc_id": doc_id, "title": Path(rel).name, "kind": "table",
                                  "pages": [text]})
         d = load_document(ROOT / rel)
-        return JSONResponse({"doc_id": doc_id, "title": d.title, "kind": "text", "pages": d.pages})
+        return JSONResponse({"doc_id": doc_id, "title": d.title, "kind": "text", "pages": d.pages,
+                             "source_url": s.project.get("links", {}).get(doc_id)})
 
     async def replay(_: Request, s: Session):
         if not s.project.get("snapshot"):
@@ -274,16 +287,26 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         if _too_big(request):
             return JSONResponse({"error": "Upload too large."}, status_code=413)
         form = await request.form()
-        spec = await _file(form, "spec")
-        if spec is None:
-            return JSONResponse({"error": "The engineer's spec is required."}, status_code=400)
         try:
+            spec, spec_url = await _file_or_link(form, "spec", "Spec")
+            if spec is None:
+                return JSONResponse({"error": "The engineer's spec is required: upload a file or paste a link."},
+                                    status_code=400)
+            checklist, checklist_url = await _file_or_link(form, "checklist", "Scope checklist")
+            schedule, schedule_url = await _file_or_link(form, "schedule", "Schedule")
+            log, log_url = await _file_or_link(form, "procurement_log", "Procurement log")
             project = store.create_project(
                 name=str(form.get("name", "")), package=str(form.get("package", "")), spec=spec,
-                checklist=await _file(form, "checklist"), schedule=await _file(form, "schedule"),
-                log=await _file(form, "procurement_log"), equipment_tag=str(form.get("equipment_tag", "")))
+                checklist=checklist, schedule=schedule, log=log,
+                equipment_tag=str(form.get("equipment_tag", "")))
         except UploadError as e:
             return JSONResponse({"error": str(e)}, status_code=400)
+        links = {Path(project[k]).stem: u for k, u in (("spec", spec_url), ("checklist", checklist_url),
+                                                        ("schedule", schedule_url), ("procurement_log", log_url))
+                 if u and project.get(k)}
+        if links:
+            project["links"] = links
+            store.save(project)
         with s.lock:
             s.load(project)
         return JSONResponse(s.state())
@@ -292,13 +315,19 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         if _too_big(request):
             return JSONResponse({"error": "Upload too large."}, status_code=413)
         form = await request.form()
-        sub = await _file(form, "submittal")
-        if sub is None:
-            return JSONResponse({"error": "The seller's submittal is required."}, status_code=400)
+        name = str(form.get("name", "")).strip() or "Seller"
         try:
+            sub, sub_url = await _file_or_link(form, "submittal", f"{name} submittal")
+            if sub is None:
+                return JSONResponse({"error": "The seller's submittal is required: upload a file or paste a link."},
+                                    status_code=400)
+            bid, bid_url = await _file_or_link(form, "bid", f"{name} bid")
             with s.lock:
-                store.add_vendor(s.project, name=str(form.get("name", "")), submittal=sub,
-                                 bid=await _file(form, "bid"))
+                v = store.add_vendor(s.project, name=str(form.get("name", "")), submittal=sub, bid=bid)
+                links = {Path(v[k]).stem: u for k, u in (("submittal", sub_url), ("bid", bid_url)) if u and v.get(k)}
+                if links:
+                    s.project.setdefault("links", {}).update(links)
+                    store.save(s.project)
                 s.docs = s._doc_index()
                 s.leveling, s.risk = None, None  # a new seller changes the comparison
         except UploadError as e:
