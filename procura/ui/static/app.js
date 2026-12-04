@@ -470,6 +470,16 @@ function missing(form, name, msg) {
 }
 const progressLabel = (form) => (f) => setProgress(form, f, f < 1 ? `Uploading… ${Math.round(f * 100)}%` : "Reading and checking the document…");
 
+async function unlock(form) {
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true;
+  try {
+    S = await call("POST", "/api/unlock", { code: form.code.value });
+    toast("Unlocked. You can upload documents and run live checks.");
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; tab = "upload"; render();
+}
+
 async function submitUpload(form) {
   if (form.id === "fProject" && !(await leaveRun())) return;
   if (busy || !linksValid(form)) return;

@@ -59,3 +59,14 @@ def test_no_code_means_open_like_before(tmp_path, monkeypatch):
     c = TestClient(build_app(PROJECT, uploads_root=tmp_path))
     assert c.get("/api/state").json()["locked"] is False
     assert _upload(c).status_code == 200
+
+
+def test_every_form_handler_in_the_page_script_exists():
+    # A submit handler that calls a function the script no longer defines fails silently in the
+    # browser (the access-code form once did exactly this), so check each one is defined.
+    import re
+    js = (ROOT / "procura" / "ui" / "static" / "app.js").read_text(encoding="utf-8")
+    called = set(re.findall(r"ev\.preventDefault\(\);\s*(\w+)\(", js))
+    assert "unlock" in called
+    missing = [f for f in called if not re.search(rf"function\s+{f}\s*\(", js)]
+    assert not missing, f"handlers call undefined functions: {missing}"
