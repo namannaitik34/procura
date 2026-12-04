@@ -42,7 +42,17 @@ from ..schemas import (
     Source,
     VendorLevel,
 )
-from ..units import money_in_text, parse_money, parse_week_range
+from contextvars import ContextVar
+
+from ..units import SYMBOLS, guess_decimal, money_currency, money_in_text, parse_money, parse_week_range
+
+_SYM: ContextVar[str] = ContextVar("currency_symbol", default="$")
+
+
+def _m(x: float, signed: bool = False) -> str:
+    """An amount with the bids' currency symbol: $1,074,000 / €1,074,000 / ₹10,74,000 is shown as ₹1,074,000."""
+    s = _SYM.get()
+    return f"{'+' if signed and x >= 0 else '-' if x < 0 else ''}{s}{abs(x):,.0f}"
 
 SPECIALIST = "bid_leveling"
 SHORT_VALIDITY_DAYS = 45
@@ -106,7 +116,10 @@ Read ONE bid and report what it covers against the leveling checklist.
 
 Rules:
 - Every `quote` must be copied character-for-character from the bid; code verifies it. Use null if there is none.
-- `amount_text` must be written exactly as in the bid (e.g. "$39,000"). Never compute or estimate amounts.
+- `amount_text` must be written exactly as in the bid, with its currency and number format (e.g. "$39,000",
+  "39.000 €", "39 000 грн", "₹ 3,90,000"). Never compute, convert or estimate amounts.
+- The bid may be in any language. Quotes stay in the bid's ORIGINAL language, character for character; never
+  translate them. `description`, `note` and `text` fields may be written in English.
 - scope: exactly one entry per checklist scope_id.
     included      - bid explicitly includes it (priced or "included")
     excluded      - bid explicitly excludes it or says "not included"
@@ -139,18 +152,20 @@ def _src(doc: Document, cite: _Cite, docs: dict[str, Document]) -> Source | None
     return s
 
 
-def _verified_amount(doc: Document, m: _Money, docs: dict[str, Document]) -> tuple[float | None, Source | None]:
+def _verified_amount(doc: Document, m: _Money, docs: dict[str, Document],
+                     decimal: str | None = None) -> tuple[float | None, Source | None]:
     """Amount counts only if the quote is verified AND the amount appears in the quote, or on the same
     document line as the quote (price lists with dot leaders, where the model quotes just the label).
     In the same-line case the citation is widened to the whole line so the amount is visible."""
     s = _src(doc, m, docs)
-    amt = parse_money(m.amount_text)
+    decimal = decimal or guess_decimal(" ".join(doc.pages))
+    amt = parse_money(m.amount_text, decimal)
     if s is None or not s.verified or amt is None:
         return None, s
-    if money_in_text(amt, s.quote):
+    if money_in_text(amt, s.quote, decimal=decimal):
         return amt, s
     line = line_containing(doc, s.page, s.quote)
-    if line and money_in_text(amt, line):
+    if line and money_in_text(amt, line, decimal=decimal):
         return amt, s.model_copy(update={"quote": line})
     return None, s
 
@@ -168,14 +183,16 @@ class _Read(BaseModel):
     raw: Any
     sources: list[Source]
     unverified: list[str]
+    currency: Optional[str] = None
 
 
 def _verify_read(vendor_id: str, doc: Document, r: _BidRead) -> _Read:
     docs = {doc.doc_id: doc}
     unverified: list[str] = []
     sources: list[Source] = []
+    dec = guess_decimal(" ".join(doc.pages))
 
-    base, base_src = _verified_amount(doc, r.base_total, docs)
+    base, base_src = _verified_amount(doc, r.base_total, docs, dec)
     if base_src:
         sources.append(base_src)
     if base is None:
@@ -186,11 +203,11 @@ def _verify_read(vendor_id: str, doc: Document, r: _BidRead) -> _Read:
     scope_price: dict[str, float] = {}
     scope_price_src: dict[str, Source] = {}
     for li in r.line_items:
-        amt, s = _verified_amount(doc, li, docs)
+        amt, s = _verified_amount(doc, li, docs, dec)
         if s:
             sources.append(s)
         if amt is None:
-            if li.amount_text and parse_money(li.amount_text) is not None:
+            if li.amount_text and parse_money(li.amount_text, dec) is not None:
                 unverified.append(f"line '{li.description}' amount '{li.amount_text}' not verified")
             continue
         items_sum += amt
@@ -202,6 +219,8 @@ def _verify_read(vendor_id: str, doc: Document, r: _BidRead) -> _Read:
         vendor_id=vendor_id, vendor_name=r.vendor_name, base=base, base_src=base_src,
         items_sum=items_sum if n_items else None, scope_price=scope_price,
         scope_price_src=scope_price_src, raw=r, sources=sources, unverified=unverified,
+        currency=money_currency(r.base_total.amount_text)
+        or next((money_currency(li.amount_text) for li in r.line_items if money_currency(li.amount_text)), None),
     )
 
 
@@ -210,7 +229,7 @@ def _plug(scope: ScopeItem, vendor_id: str, reads: list[_Read]) -> tuple[float, 
               if rd.vendor_id != vendor_id and scope.scope_id in rd.scope_price]
     if others:
         val = float(statistics.median(v for v, _ in others))
-        basis = "median of other bidders' prices: " + ", ".join(f"{rd.vendor_name} ${v:,.0f}" for v, rd in others)
+        basis = "median of other bidders' prices: " + ", ".join(f"{rd.vendor_name} {_m(v)}" for v, rd in others)
         return val, PlugMethod.OTHER_BIDDERS, basis, [rd.scope_price_src[scope.scope_id] for _, rd in others]
     if scope.allowance_usd is not None:
         return float(scope.allowance_usd), PlugMethod.ALLOWANCE, \
@@ -271,6 +290,11 @@ def level_bids(
         return Envelope(specialist=SPECIALIST, result={"error": str(e)}, confidence=0.0, needs_human=True,
                         human_review_reasons=[str(e)], meta=_meta(llm, t0, mark))
 
+    # one currency for the whole comparison: the bids' own. No exchange rates are ever assumed.
+    currencies = sorted({rd.currency for rd in reads if rd.currency})
+    currency = currencies[0] if len(currencies) == 1 else ("USD" if not currencies else "MIXED")
+    _SYM.set(SYMBOLS.get(currency, "" if currency == "MIXED" else currency + " "))
+
     doc_by_vendor = {v: d for v, d in bids}
     vendors: list[VendorLevel] = []
     review: list[str] = []
@@ -292,15 +316,15 @@ def level_bids(
             diff = rd.items_sum - rd.base
             risks.append(CommercialRisk(
                 kind="arithmetic_error", severity="high",
-                description=f"Line items add up to ${rd.items_sum:,.0f} but the stated total is ${rd.base:,.0f} "
-                            f"(difference ${diff:+,.0f}). Confirm with the bidder before award.",
+                description=f"Line items add up to {_m(rd.items_sum)} but the stated total is {_m(rd.base)} "
+                            f"(difference {_m(diff, True)}). Confirm with the bidder before award.",
                 sources=[s for s in [rd.base_src] if s]))
             if diff > 0:
                 adjustments.append(Adjustment(
                     kind="arithmetic", amount_usd=diff, description="Carry the higher line-item sum",
                     basis="conservative: leveled on the sum of priced lines, pending bidder confirmation",
                     sources=[s for s in [rd.base_src] if s]))
-            review.append(f"{rd.vendor_name}: bid arithmetic does not add up (${diff:+,.0f})")
+            review.append(f"{rd.vendor_name}: bid arithmetic does not add up ({_m(diff, True)})")
 
         # ---- scope lines ----
         scope_reads = {s.scope_id: s for s in r.scope}
@@ -448,8 +472,8 @@ def level_bids(
     reasons: list[str] = []
     if rec:
         reasons.append(f"{rec.vendor_name} has the lowest leveled total of the technically acceptable bids: "
-                       f"${rec.adjusted_total_usd:,.0f} (base ${rec.base_bid_usd:,.0f} + "
-                       f"${rec.adjusted_total_usd - rec.base_bid_usd:,.0f} adjustments).")
+                       f"{_m(rec.adjusted_total_usd)} (base {_m(rec.base_bid_usd)} + "
+                       f"{_m(rec.adjusted_total_usd - rec.base_bid_usd)} adjustments).")
         if rec.eligibility_reason == "compliance not checked":
             reasons.append("WARNING: technical compliance was not checked for this bidder. Run "
                            "check_submittal_compliance and re-level before award.")
@@ -460,8 +484,8 @@ def level_bids(
             reasons.append("Unpriced items to settle before award: " + "; ".join(rec.unpriced_gaps) + ".")
         if runner:
             spread = runner.adjusted_total_usd - rec.adjusted_total_usd
-            reasons.append(f"Runner-up {runner.vendor_name} at ${runner.adjusted_total_usd:,.0f} "
-                           f"(+${spread:,.0f}, {runner.award_eligibility}).")
+            reasons.append(f"Runner-up {runner.vendor_name} at {_m(runner.adjusted_total_usd)} "
+                           f"({_m(spread, True)}, {runner.award_eligibility}).")
         if rec.lead_time_weeks:
             reasons.append(f"Quoted lead time {rec.lead_time_weeks[0]:g}-{rec.lead_time_weeks[1]:g} weeks; "
                            "check against the need-by date with the delivery-risk specialist.")
@@ -473,10 +497,16 @@ def level_bids(
                 (x.base_bid_usd for x in vendors if x.base_bid_usd is not None), default=None) else ""
             reasons.append(f"{v.vendor_name} excluded{low}: {v.eligibility_reason}.")
 
+    if currency == "MIXED":
+        warn = (f"Bids are in different currencies ({', '.join(currencies)}). Amounts are NOT converted; convert them "
+                "to one currency at an agreed rate before this comparison means anything.")
+        reasons.insert(0, warn)
+        review.append(warn)
     report = BidLevelingReport(
         package=package, vendors=ranked, recommended_vendor_id=rec.vendor_id if rec else None,
         runner_up_vendor_id=runner.vendor_id if runner else None, award_reasons=reasons,
         spread_usd=(runner.adjusted_total_usd - rec.adjusted_total_usd) if rec and runner else None,
+        currency=currency,
     )
 
     review.insert(0, "Award recommendations commit money; an estimator must sign off.")
@@ -488,6 +518,55 @@ def level_bids(
         specialist=SPECIALIST, result=report.model_dump(mode="json"), sources=all_sources,
         confidence=round(conf, 2), needs_human=True, human_review_reasons=review, meta=_meta(llm, t0, mark),
     )
+
+
+# ---------------------------------------------------------------------------
+# Scope checklist built from the spec, when the buyer did not upload one
+# ---------------------------------------------------------------------------
+
+
+class _ChecklistLine(BaseModel):
+    description: str = Field(description="Short English name, with catalogue number and quantity when the row has them")
+    page: int
+    quote: str = Field(description="The row or sentence copied VERBATIM from the spec")
+    allowance_text: Optional[str] = Field(default=None, description="A price the spec itself states for this line, "
+                                                                     "as written; null when it states none")
+
+
+class _ChecklistRead(BaseModel):
+    items: list[_ChecklistLine]
+
+
+CHECKLIST_SYSTEM = """You are a senior estimator. From this procurement specification, list what every bid must price,
+so that bids can be compared line by line.
+- One entry per line of the goods or works list (for example each row of a parts table, with its quantity), in order.
+- Add separate entries only for other things the spec says must be included in the price (delivery to site,
+  installation, training, documentation), when it says so.
+- `quote` is copied character-for-character from the spec, in its original language (code verifies it); `page` is the
+  <page n> it is on. `description` is a short English name.
+- Never invent items or prices. `allowance_text` only when the spec itself states a price for that line."""
+
+
+def checklist_from_spec(spec: Document, llm: LLM) -> tuple[list[ScopeItem], list[Source], list[str]]:
+    """(items, their sources in the spec, dropped lines). Every item must quote the spec; invented ones are dropped."""
+    out = llm.parse(system=CHECKLIST_SYSTEM, user=spec.render(max_chars=400_000), schema=_ChecklistRead,
+                    task="build_checklist")
+    docs = {spec.doc_id: spec}
+    dec = guess_decimal(" ".join(spec.pages))
+    items: list[ScopeItem] = []
+    sources: list[Source] = []
+    dropped: list[str] = []
+    for it in out.items:
+        s, _ = ground_source(Source(doc_id=spec.doc_id, page=it.page, quote=it.quote), docs)
+        if not s.verified:
+            dropped.append(f"'{it.description}': quote not found in the spec; dropped")
+            continue
+        allowance = parse_money(it.allowance_text, dec) if it.allowance_text else None
+        items.append(ScopeItem(scope_id=f"S{len(items) + 1}", description=it.description[:200],
+                               allowance_usd=allowance,
+                               allowance_source=f"price stated in the spec, p.{s.page}" if allowance else None))
+        sources.append(s)
+    return items, sources, dropped
 
 
 def _meta(llm: LLM, t0: float, mark=None) -> RunMeta:

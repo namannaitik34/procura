@@ -1,0 +1,791 @@
+{
+  "specialist": "vendor_prequalification",
+  "version": "0.1.0",
+  "result": {
+    "vendor_id": "vendor_b_calder",
+    "vendor": "Calder Power Systems",
+    "as_of": "2026-11-26",
+    "required_through": "2027-12-31",
+    "bid_total_usd": 1100400.0,
+    "findings": [
+      {
+        "criterion": {
+          "crit_id": "Q-LIC-1",
+          "category": "licensing",
+          "text": "Business registration or licence in force",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LIC-1",
+            "row": null,
+            "url": null,
+            "quote": "Business registration or licence in force",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "CPS-22-5813, active",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Calder Power Systems LLC, business licence no. CPS-22-5813, active.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The questionnaire states that business licence CPS-22-5813 is active. No expiry date is given.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-1",
+          "category": "insurance",
+          "text": "General liability insurance, each occurrence",
+          "kind": "money",
+          "operator": ">=",
+          "value": "2,000,000 USD",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-1",
+            "row": null,
+            "url": null,
+            "quote": "General liability insurance, each occurrence",
+            "verified": true
+          }
+        },
+        "status": "fails",
+        "stated_value": "$1,000,000",
+        "required_value": "2,000,000 USD",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "General liability: $1,000,000 each occurrence, $2,000,000 aggregate.",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Each occurrence $1,000,000 / Aggregate $2,000,000",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "General liability each-occurrence cover is $1,000,000, below the required $2,000,000. Only the aggregate reaches $2,000,000. Check: stated 1,000,000 >= required 2,000,000 -> fail.",
+        "needs_human": true
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-2",
+          "category": "insurance",
+          "text": "Insurance stays in force through delivery and warranty start",
+          "kind": "date",
+          "operator": ">=",
+          "value": "{required_through}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-2",
+            "row": null,
+            "url": null,
+            "quote": "Insurance stays in force through delivery and warranty start",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "2028-05-31",
+        "required_value": "2027-12-31",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Commercial general liability | 06/01/2026 to 05/31/2028",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation | 06/01/2026 to 05/31/2028",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The certificate shows the policies expire 2028-05-31, which is after the required 2027-12-31. Check: in force until 2028-05-31, covering 2027-12-31.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-3",
+          "category": "insurance",
+          "text": "Workers' compensation / employer's liability cover",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-3",
+            "row": null,
+            "url": null,
+            "quote": "Workers' compensation / employer's liability cover",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "statutory limits",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation: statutory limits, policy WC-55-1902.",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation | 06/01/2026 to 05/31/2028 | Statutory",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Workers' compensation cover at statutory limits is evidenced in both the questionnaire and the certificate.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-BND-1",
+          "category": "bonding",
+          "text": "Single-project bonding capacity covers the bid",
+          "kind": "money",
+          "operator": ">=",
+          "value": "{bid_total}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-BND-1",
+            "row": null,
+            "url": null,
+            "quote": "Single-project bonding capacity covers the bid",
+            "verified": true
+          }
+        },
+        "status": "fails",
+        "stated_value": "$750,000",
+        "required_value": "1,100,400.00",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Bonding capacity: $750,000 single project, $2,000,000 aggregate (Harbor Surety).",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Single-project bonding capacity of $750,000 is below the required $1,100,400.00. Check: stated 750,000 >= required 1,100,400 -> fail.",
+        "needs_human": true
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-1",
+          "category": "safety",
+          "text": "Experience modification rate (EMR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "1.0",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-1",
+            "row": null,
+            "url": null,
+            "quote": "Experience modification rate (EMR), latest year",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "stated_value": "0.86 vs 1.24",
+        "required_value": "1.0",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Experience modification rate (EMR): 0.86",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "the experience modification rate effective 2026 is 1.24",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "The questionnaire states an EMR of 0.86, but the insurance carrier's letter states 1.24 for 2026, which exceeds the 1.0 limit. The conflict must be resolved. The documents disagree: 0.86 (prequal_vendor_b_calder p.1) vs 1.24 (prequal_vendor_b_calder p.2). A person must find out which is right. At least one of the stated figures fails the criterion.",
+        "needs_human": true
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-2",
+          "category": "safety",
+          "text": "Total recordable incident rate (TRIR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "3.0",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-2",
+            "row": null,
+            "url": null,
+            "quote": "Total recordable incident rate (TRIR), latest year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "2.8",
+        "required_value": "3.0",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Total recordable incident rate (TRIR), 2026: 2.8",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 2026 TRIR of 2.8 is within the 3.0 maximum. Check: stated 2.8 <= required 3 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-1",
+          "category": "experience",
+          "text": "Years in business",
+          "kind": "duration",
+          "operator": ">=",
+          "value": "5 years",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-1",
+            "row": null,
+            "url": null,
+            "quote": "Years in business",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "7 years",
+        "required_value": "5 years",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Founded 2019. Years in business: 7 years.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Seven years in business exceeds the 5-year minimum. Check: submitted 7 years (365.25) >= required 5 years (260.893) -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-2",
+          "category": "experience",
+          "text": "Similar projects completed in the last 5 years",
+          "kind": "number",
+          "operator": ">=",
+          "value": "3",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-2",
+            "row": null,
+            "url": null,
+            "quote": "Similar projects completed in the last 5 years",
+            "verified": true
+          }
+        },
+        "status": "fails",
+        "stated_value": "2 projects",
+        "required_value": "3",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Similar projects completed in the last 5 years: 2 projects.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Only 2 similar projects were completed, below the required 3. Check: stated 2 >= required 3 -> fail.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-FIN-1",
+          "category": "financial",
+          "text": "Audited or reviewed financial statements, latest fiscal year",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-FIN-1",
+            "row": null,
+            "url": null,
+            "quote": "Audited or reviewed financial statements, latest fiscal year",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "stated_value": "available upon request",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Financial statements: available upon request.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "Financial statements were not provided, and the vendor does not state whether they are audited or reviewed. They must be requested.",
+        "needs_human": true
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-LEG-1",
+          "category": "legal",
+          "text": "Signed declaration: not debarred, suspended or sanctioned",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LEG-1",
+            "row": null,
+            "url": null,
+            "quote": "Signed declaration: not debarred, suspended or sanctioned",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Signed 2026-11-12",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_b_calder",
+            "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Declaration: Calder Power Systems LLC is not debarred, suspended or sanctioned. Signed: R. Calder, Managing Member, 2026-11-12.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A signed declaration of non-debarment, non-suspension and no sanctions is provided.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "meets": 6,
+      "fails": 3,
+      "missing": 0,
+      "expires_early": 0,
+      "needs_review": 2
+    },
+    "decision": "not_prequalified",
+    "decision_reasons": [
+      "Fails 2 required criteria: General liability insurance, each occurrence, Single-project bonding capacity covers the bid.",
+      "A person must resolve: Experience modification rate (EMR), latest year.",
+      "Minor (not required for award): Similar projects completed in the last 5 years, Audited or reviewed financial statements, latest fiscal year."
+    ],
+    "document_requests": [
+      "Calder Power Systems: explain the conflicting figures for 'Experience modification rate (EMR), latest year' (0.86 (prequal_vendor_b_calder p.1) vs 1.24 (prequal_vendor_b_calder p.2)) and send the source document."
+    ],
+    "award_check": null
+  },
+  "sources": [
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LIC-1",
+      "row": null,
+      "url": null,
+      "quote": "Business registration or licence in force",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-1",
+      "row": null,
+      "url": null,
+      "quote": "General liability insurance, each occurrence",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-2",
+      "row": null,
+      "url": null,
+      "quote": "Insurance stays in force through delivery and warranty start",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-3",
+      "row": null,
+      "url": null,
+      "quote": "Workers' compensation / employer's liability cover",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-BND-1",
+      "row": null,
+      "url": null,
+      "quote": "Single-project bonding capacity covers the bid",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-1",
+      "row": null,
+      "url": null,
+      "quote": "Experience modification rate (EMR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-2",
+      "row": null,
+      "url": null,
+      "quote": "Total recordable incident rate (TRIR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-1",
+      "row": null,
+      "url": null,
+      "quote": "Years in business",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-2",
+      "row": null,
+      "url": null,
+      "quote": "Similar projects completed in the last 5 years",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-FIN-1",
+      "row": null,
+      "url": null,
+      "quote": "Audited or reviewed financial statements, latest fiscal year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LEG-1",
+      "row": null,
+      "url": null,
+      "quote": "Signed declaration: not debarred, suspended or sanctioned",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Calder Power Systems LLC, business licence no. CPS-22-5813, active.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "General liability: $1,000,000 each occurrence, $2,000,000 aggregate.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Each occurrence $1,000,000 / Aggregate $2,000,000",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Commercial general liability | 06/01/2026 to 05/31/2028",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation | 06/01/2026 to 05/31/2028",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation: statutory limits, policy WC-55-1902.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation | 06/01/2026 to 05/31/2028 | Statutory",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Bonding capacity: $750,000 single project, $2,000,000 aggregate (Harbor Surety).",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Experience modification rate (EMR): 0.86",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "the experience modification rate effective 2026 is 1.24",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Total recordable incident rate (TRIR), 2026: 2.8",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Founded 2019. Years in business: 7 years.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Similar projects completed in the last 5 years: 2 projects.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Financial statements: available upon request.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_b_calder",
+      "doc_title": "Calder Power Systems - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Declaration: Calder Power Systems LLC is not debarred, suspended or sanctioned. Signed: R. Calder, Managing Member, 2026-11-12.",
+      "verified": true
+    }
+  ],
+  "confidence": 0.8,
+  "needs_human": true,
+  "human_review_reasons": [
+    "Q-INS-1 (General liability insurance, each occurrence): fails, confidence 0.92",
+    "Q-BND-1 (Single-project bonding capacity covers the bid): fails, confidence 0.92",
+    "Q-SAF-1 (Experience modification rate (EMR), latest year): needs_review, confidence 0.4",
+    "Q-FIN-1 (Audited or reviewed financial statements, latest fiscal year): needs_review, confidence 0.4",
+    "Decision 'not_prequalified' affects who can be awarded; a person signs it off."
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 2506,
+    "output_tokens": 2452,
+    "cost_usd": 0.0591,
+    "latency_s": 18.87,
+    "llm_calls": 1,
+    "started_at": "2026-12-04T18:42:02.379960+00:00"
+  },
+  "run_id": "20261204T184202Z-9b747b"
+}

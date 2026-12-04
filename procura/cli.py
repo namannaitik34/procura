@@ -41,6 +41,15 @@ def main(argv: list[str] | None = None) -> int:
     dr.add_argument("--leveling-tag", help="equipment tag the leveled package is for, e.g. MSB-1")
     dr.add_argument("--buffer-days", type=int, default=14)
 
+    pq = sub.add_parser("prequal", help="pre-qualify one seller from its company papers")
+    pq.add_argument("--doc", action="append", required=True, help="questionnaire, insurance certificate, ...")
+    pq.add_argument("--vendor-id", required=True)
+    pq.add_argument("--vendor", default="")
+    pq.add_argument("--criteria", help="criteria JSON (default: data/reference/prequal_criteria.json)")
+    pq.add_argument("--as-of")
+    pq.add_argument("--required-through", help="ISO date insurance must stay in force until")
+    pq.add_argument("--leveling", help="level_bids Envelope JSON, for the bonding check and the award check")
+
     a = p.parse_args(argv)
     if a.cmd == "leadtime":
         out = api.run_lead_time(a.log, a.tag, a.as_of)
@@ -50,6 +59,12 @@ def main(argv: list[str] | None = None) -> int:
             with open(a.leveling, encoding="utf-8") as f:
                 lev = json.load(f)
         out = api.run_delivery_risk(a.schedule, a.log, a.as_of, lev, a.leveling_tag, a.buffer_days)
+    elif a.cmd == "prequal":
+        lev = None
+        if a.leveling:
+            with open(a.leveling, encoding="utf-8") as f:
+                lev = json.load(f)
+        out = api.run_prequalification(a.doc, a.vendor_id, a.vendor, a.criteria, a.as_of, a.required_through, lev)
     elif a.cmd == "compliance":
         out = api.run_compliance(a.spec, a.submittal, a.vendor, a.package)
     elif a.cmd == "level":

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from procura import api  # noqa: E402
-from procura.llm import ClaudeLLM  # noqa: E402
+from procura.llm import AnthropicLLM  # noqa: E402
 
 
 def main() -> int:
@@ -28,7 +28,7 @@ def main() -> int:
     gold = json.loads(Path(a.gold).read_text(encoding="utf-8"))
     p = lambda rel: str(ROOT / rel)  # noqa: E731
 
-    llm = ClaudeLLM()
+    llm = AnthropicLLM()
     reqs = api.run_extract_requirements(p(gold["spec"]), llm=llm)["result"]["requirements"]
     compliance = {}
     for vid, g in gold["vendors"].items():

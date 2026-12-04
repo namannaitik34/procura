@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from procura import api  # noqa: E402
-from procura.llm import ClaudeLLM  # noqa: E402
+from procura.llm import AnthropicLLM  # noqa: E402
 
 SEVERITY = ["deviates", "missing", "needs_review", "complies"]
 PROBLEM = {"deviates", "missing"}
@@ -48,7 +48,7 @@ def main() -> int:
     spec = str(ROOT / gold["spec"])
     sub_dir = Path(spec).parents[1] / "submittals"
 
-    llm = ClaudeLLM()
+    llm = AnthropicLLM()
     reqs = api.run_extract_requirements(spec, llm=llm)["result"]["requirements"]
 
     tot = dict(n=0, correct=0, gold_prob=0, caught=0, flagged=0, flagged_ok=0, false_approve=0,

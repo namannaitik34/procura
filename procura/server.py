@@ -1,6 +1,6 @@
 """MCP server: exposes each Procura specialist as a tool Amber can call.
 
-Run:  procura-mcp            (stdio, for Claude Desktop / any MCP client)
+Run:  procura-mcp            (stdio, for Amber or any MCP client)
       procura-mcp --http     (streamable HTTP)
 """
 
@@ -75,6 +75,26 @@ def level_bids(
     package: str = "",
 ) -> dict[str, Any]:
     return api.run_level_bids(bids, checklist_path, compliance, package)
+
+
+@server.tool(
+    title="Pre-qualify vendor",
+    description=(
+        "Check whether a seller can be awarded at all, from its company papers (questionnaire, insurance "
+        "certificate, bonding letter, safety record, licences, declarations). Default criteria: licence, general "
+        "liability >= $2M, insurance in force through `required_through`, workers' comp, bonding capacity >= the "
+        "seller's leveled bid, EMR <= 1.0, TRIR, years in business, similar projects, financials, debarment "
+        "declaration; pass criteria_path to use your own JSON. Code checks every quote, amount and expiry date, and "
+        "flags documents that disagree with each other. Returns prequalified / conditional / not_prequalified / "
+        "needs_review, the documents to request from the seller, and (with a level_bids Envelope as `leveling`) "
+        "whether the recommended award can stand."
+    ),
+)
+def prequalify_vendor(document_paths: list[str], vendor_id: str, vendor: str = "", criteria_path: str | None = None,
+                      as_of: str | None = None, required_through: str | None = None,
+                      leveling: dict[str, Any] | None = None) -> dict[str, Any]:
+    return api.run_prequalification(document_paths, vendor_id, vendor, criteria_path, as_of, required_through,
+                                    leveling)
 
 
 @server.tool(

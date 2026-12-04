@@ -17,7 +17,9 @@ import uuid
 from datetime import date
 from pathlib import Path
 
-from ..ingest import load_document
+from ..ingest import decode_text, load_document
+from ..tables import read_csv
+from ..units import _NUM, guess_decimal, to_float
 
 REPO = Path(__file__).resolve().parents[2]
 MAX_BYTES = 20 * 1024 * 1024
@@ -69,9 +71,25 @@ def check_document(path: Path, label: str) -> None:
         raise UploadError(f"{label}: almost no text found. If it is a scanned PDF, run OCR on it first.")
 
 
+_GENERIC_WORDS = {"bidder", "seller", "vendor", "supplier", "company", "llc", "ltd", "limited", "inc", "gmbh", "corp",
+                  "group", "the", "and", "tov", "тов", "ооо", "фоп", "private", "entrepreneur", "individual", "power",
+                  "systems", "electric", "energy", "technical", "service", "centre", "center"}
+
+
+def name_mismatch(name: str, doc) -> str | None:
+    """A warning when none of the distinctive words of the typed seller name appear on the document's first page,
+    e.g. 'Bidder 3 — AVTOSHYNY-PROZORO LLC' typed for a file that starts 'Bidder 4 — YEZAPCHASTYNY LLC'."""
+    first = (doc.pages[0] if doc.pages else "")[:4000].casefold()
+    words = [w for w in re.findall(r"[^\W\d_]{4,}", name.casefold()) if w not in _GENERIC_WORDS]
+    if not words or any(w in first for w in words):
+        return None
+    return (f"The document does not mention '{name}'. It starts with '{doc.title[:90]}'. Check the right file was "
+            f"uploaded, or rename the seller.")
+
+
 def check_table(path: Path, needed: set[str], label: str) -> None:
     try:
-        head = next(csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig"))), [])
+        head, _ = read_csv(path)  # any encoding; comma, semicolon or tab separated
     except Exception as e:  # noqa: BLE001
         path.unlink(missing_ok=True)
         raise UploadError(f"{label}: could not read it as CSV ({e}).") from e
@@ -83,18 +101,29 @@ def check_table(path: Path, needed: set[str], label: str) -> None:
 
 
 def _money(text: str) -> float | None:
-    digits = re.sub(r"[^0-9.]", "", text or "")
+    """An allowance as written: '20000', '20,000', '20.000 €', '20 000 грн', '$20,000.50'."""
+    m = re.search(_NUM, text or "")
+    if not m:
+        return None
     try:
-        return float(digits) if digits else None
+        return to_float(m.group(0), guess_decimal(text), money=True)
     except ValueError:
         return None
+
+
+# column names a scope checklist CSV may use, in the main construction-market languages
+_DESC_COLS = ("description", "item", "scope", "beschreibung", "leistung", "position", "désignation", "designation",
+              "descripción", "descripcion", "descrizione", "opis", "omschrijving", "описание", "наименование",
+              "опис", "найменування")
+_ALLOW_COLS = ("allowance_usd", "allowance", "budget", "betrag", "montant", "importe", "importo", "kwota", "bedrag",
+               "сумма", "бюджет", "сума")
 
 
 def checklist_items(data: bytes, filename: str) -> list[dict]:
     """Scope checklist from what an estimator actually has: the JSON format, a CSV with a description column
     (allowance optional), or plain text with one item per line ("Freight to site | 20000")."""
     ext = Path(filename).suffix.lower()
-    text = data.decode("utf-8-sig", errors="replace")
+    text = decode_text(data)
     items: list[dict] = []
     if ext == ".json":
         try:
@@ -109,13 +138,15 @@ def checklist_items(data: bytes, filename: str) -> list[dict]:
                 items.append({"scope_id": it.get("scope_id"), "description": str(it["description"]),
                               "allowance_usd": it.get("allowance_usd")})
     elif ext == ".csv":
-        rows = list(csv.DictReader(io.StringIO(text)))
+        first = text.splitlines()[0] if text.strip() else ""
+        delim = max([",", ";", "\t"], key=first.count) if first else ","
+        rows = list(csv.DictReader(io.StringIO(text), delimiter=delim))
         for r in rows:
             r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
-            desc = r.get("description") or r.get("item") or r.get("scope")
+            desc = next((r[c] for c in _DESC_COLS if r.get(c)), "")
             if desc:
-                items.append({"scope_id": r.get("scope_id") or None, "description": desc,
-                              "allowance_usd": _money(r.get("allowance_usd") or r.get("allowance") or "")})
+                items.append({"scope_id": r.get("scope_id") or r.get("id") or None, "description": desc,
+                              "allowance_usd": _money(next((r[c] for c in _ALLOW_COLS if r.get(c)), ""))})
         if rows and not items:
             raise UploadError("Scope checklist: the CSV needs a 'description' column.")
     else:
@@ -155,8 +186,8 @@ class UploadStore:
                        checklist: tuple[bytes, str] | None = None, schedule: tuple[bytes, str] | None = None,
                        log: tuple[bytes, str] | None = None, equipment_tag: str = "") -> dict:
         name, package = name.strip()[:120], package.strip()[:160]
-        if not name:
-            raise UploadError("Project name is required.")
+        if not name:  # a blank name takes the spec's file name
+            name = " ".join(re.sub(r"[_\-]+", " ", Path(spec[1] or "").stem).split())[:120] or "Untitled project"
         if bool(schedule) != bool(log):
             raise UploadError("Delivery risk needs both the schedule and the procurement log, or neither.")
         pid = f"{slug(name, 'project', 16)}_{uuid.uuid4().hex[:6]}"
@@ -186,36 +217,157 @@ class UploadStore:
         return project
 
     def add_vendor(self, project: dict, *, name: str, submittal: tuple[bytes, str],
-                   bid: tuple[bytes, str] | None = None) -> dict:
+                   bid: tuple[bytes, str] | None = None, bid_is_submittal: bool = False,
+                   prequal: tuple[bytes, str] | None = None) -> dict:
+        """Add a seller. A blank name takes the document's own title. bid_is_submittal: the submittal file also holds
+        the price offer (common in public tenders), so it is used as the bid too. The result carries `warning` when
+        the typed name does not appear in the document, so a mixed-up file is noticed at upload time."""
         if project.get("source") != "upload":
             raise UploadError("Create your own project first; the demo project's sellers are fixed.")
-        name = name.strip()[:120]
-        if not name:
-            raise UploadError("Seller name is required.")
+        name = " ".join(name.split())[:120]
         if len(project["vendors"]) >= 6:
             raise UploadError("Up to 6 sellers per project.")
+        if name and any(v["name"].casefold() == name.casefold() for v in project["vendors"]):
+            raise UploadError(f"A seller called '{name}' is already in this project. Use a different name, or remove "
+                              "the other one first.")
+        d = self.base / project["project_id"]
+        incoming = save_file(*submittal, d / "_incoming", DOC_TYPES, f"{name or 'Seller'} submittal")
+        try:
+            check_document(incoming, f"{name or 'Seller'} submittal")
+            doc = load_document(incoming)
+        except Exception:
+            incoming.unlink(missing_ok=True)
+            raise
+        doc_title = doc.title.strip()[:160]
+        if not name:
+            name = doc_title[:120] or "Seller"
+            if any(v["name"].casefold() == name.casefold() for v in project["vendors"]):
+                incoming.unlink(missing_ok=True)
+                raise UploadError(f"A seller called '{name}' is already in this project. Type a different name.")
         base = slug(name, "seller")
         taken = {v["vendor_id"] for v in project["vendors"]}
         vid, n = base, 2
         while vid in taken:
             vid, n = f"{base}_{n}", n + 1
-        d = self.base / project["project_id"]
-        saved: list[Path] = []
+        sp = incoming.rename(d / f"{vid}_sub{incoming.suffix}")
+        saved: list[Path] = [sp]
         try:
-            sp = save_file(*submittal, d / f"{vid}_sub", DOC_TYPES, f"{name} submittal")
-            saved.append(sp)
-            check_document(sp, f"{name} submittal")
-            v = {"vendor_id": vid, "name": name, "submittal": self._rel(sp)}
+            v = {"vendor_id": vid, "name": name, "submittal": self._rel(sp), "doc_title": doc_title}
             if bid:
                 bp = save_file(*bid, d / f"{vid}_bid", DOC_TYPES, f"{name} bid")
                 saved.append(bp)
                 check_document(bp, f"{name} bid")
                 v["bid"] = self._rel(bp)
+            elif bid_is_submittal:
+                v["bid"] = v["submittal"]
+            if prequal:
+                qp = save_file(*prequal, d / f"{vid}_company", DOC_TYPES, f"{name} company papers")
+                saved.append(qp)
+                check_document(qp, f"{name} company papers")
+                v["prequal"] = self._rel(qp)
         except Exception:
             for p in saved:
                 p.unlink(missing_ok=True)
             raise
+        warning = name_mismatch(name, doc)
+        if warning:
+            v["name_warning"] = warning
         project["vendors"].append(v)
+        self.save(project)
+        return v
+
+    def list_projects(self) -> list[dict]:
+        """Uploaded projects on this computer, newest first, so one can be reopened after a restart."""
+        out = []
+        for pj in self.base.glob("*/project.json") if self.base.exists() else []:
+            try:
+                p = json.loads(pj.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            out.append({"project_id": p.get("project_id", pj.parent.name), "name": p.get("name", pj.parent.name),
+                        "package": p.get("package", ""), "sellers": len(p.get("vendors", [])),
+                        "saved": pj.stat().st_mtime})
+        return sorted(out, key=lambda x: x["saved"], reverse=True)
+
+    def open_project(self, project_id: str) -> dict:
+        if not re.fullmatch(r"[a-z0-9_]{1,60}", project_id or ""):
+            raise UploadError("Unknown project.")
+        pj = self.base / project_id / "project.json"
+        if not pj.is_file():
+            raise UploadError("Unknown project.")
+        project = json.loads(pj.read_text(encoding="utf-8"))
+        for v in project.get("vendors", []):  # projects uploaded before the name check get it now
+            if "doc_title" not in v:
+                try:
+                    doc = load_document(REPO / v["submittal"])
+                except Exception:  # noqa: BLE001 - a missing file shows up when it is opened
+                    continue
+                v["doc_title"] = doc.title.strip()[:160]
+                w = name_mismatch(v["name"], doc)
+                if w:
+                    v["name_warning"] = w
+        self.save(project)
+        return project
+
+    def rename_vendor(self, project: dict, vendor_id: str, name: str) -> dict:
+        v = next((x for x in project["vendors"] if x["vendor_id"] == vendor_id), None)
+        if v is None or project.get("source") != "upload":
+            raise UploadError("Unknown seller.")
+        name = " ".join(name.split())[:120]
+        if not name:
+            raise UploadError("Type a name.")
+        if any(x is not v and x["name"].casefold() == name.casefold() for x in project["vendors"]):
+            raise UploadError(f"A seller called '{name}' is already in this project.")
+        v["name"] = name
+        doc = load_document(REPO / v["submittal"])
+        w = name_mismatch(name, doc)
+        if w:
+            v["name_warning"] = w
+        else:
+            v.pop("name_warning", None)
+        self.save(project)
+        return v
+
+    def set_vendor_bid(self, project: dict, vendor_id: str, mode: str, bid: tuple[bytes, str] | None = None) -> dict:
+        """Change a seller's price offer after upload: 'same' (the submittal holds the prices), 'file' (a separate
+        bid document) or 'none'."""
+        return self._set_vendor_doc(project, vendor_id, "bid", mode, bid, "bid", "price offer")
+
+    def set_vendor_prequal(self, project: dict, vendor_id: str, mode: str,
+                           papers: tuple[bytes, str] | None = None) -> dict:
+        """A seller's company papers for pre-qualification (questionnaire, insurance certificate, bonding letter,
+        safety record): 'file', 'same' (the submittal already holds them, as in many public tenders) or 'none'."""
+        return self._set_vendor_doc(project, vendor_id, "prequal", mode, papers, "company", "company papers")
+
+    def _set_vendor_doc(self, project: dict, vendor_id: str, key: str, mode: str, upload: tuple[bytes, str] | None,
+                        stem: str, label: str) -> dict:
+        v = next((x for x in project["vendors"] if x["vendor_id"] == vendor_id), None)
+        if v is None or project.get("source") != "upload":
+            raise UploadError("Unknown seller.")
+        if mode not in {"same", "file", "none"}:
+            raise UploadError(f"Unknown {label} option.")
+        if mode == "file" and not upload:
+            raise UploadError(f"Choose the {label} file, or paste a link.")
+        old = v.get(key) if v.get(key) and v.get(key) != v["submittal"] else None
+        if mode == "file":
+            d = self.base / project["project_id"]
+            bp = save_file(*upload, d / f"{vendor_id}_{stem}_new", DOC_TYPES, f"{v['name']} {label}")
+            try:
+                check_document(bp, f"{v['name']} {label}")
+            except Exception:
+                bp.unlink(missing_ok=True)
+                raise
+            if old:
+                (REPO / old).unlink(missing_ok=True)
+            final = bp.rename(d / f"{vendor_id}_{stem}{bp.suffix}")
+            v[key] = self._rel(final)
+        else:
+            if old:
+                (REPO / old).unlink(missing_ok=True)
+            if mode == "same":
+                v[key] = v["submittal"]
+            else:
+                v.pop(key, None)
         self.save(project)
         return v
 
@@ -223,8 +375,8 @@ class UploadStore:
         v = next((x for x in project["vendors"] if x["vendor_id"] == vendor_id), None)
         if v is None or project.get("source") != "upload":
             raise UploadError("Unknown seller.")
-        for key in ("submittal", "bid"):
-            if v.get(key):
+        for key in ("submittal", "bid", "prequal"):
+            if v.get(key) and (key == "submittal" or v[key] != v["submittal"]):
                 (REPO / v[key]).unlink(missing_ok=True)  # absolute paths stay absolute under "/"
         project["vendors"].remove(v)
         self.save(project)

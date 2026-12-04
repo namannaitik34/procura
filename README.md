@@ -3,7 +3,7 @@
 Kaya Amber hackathon, **Track 03: Vertical Agents** (Student division).
 
 **Live demo: https://procura-17wy.onrender.com**. The recorded run opens instantly at
-[/app#demo](https://procura-17wy.onrender.com/app#demo). Uploads and live Claude runs need the access code from the
+[/app#demo](https://procura-17wy.onrender.com/app#demo). Uploads and live runs need the access code from the
 team. The free host sleeps when idle, so the first visit can take about a minute.
 
 Procura is a suite of specialist agents that a general agent such as Amber can call over **MCP**.
@@ -19,8 +19,10 @@ score, and hands off to a human when it isn't sure.
 | 2 | **Bid leveling** | ✅ built | bids + scope checklist + compliance reports → common-scope line-up, hidden exclusions, arithmetic check, priced gaps, adjusted totals, award recommendation with reasons |
 | 3 | **Lead-time prediction** | ✅ built | procurement-log item + history → P10/P50/P90 arrival dates, every driver and assumption cited |
 | 4 | **Schedule & delivery risk** | ✅ built | schedule + procurement log + bid leveling → ranked risks, P(late), slip beyond float, what-if actions |
+| 5 | **Vendor pre-qualification** | ✅ built | seller's company papers + criteria (+ bid leveling) → per-criterion meets / fails / missing / expires too soon / needs review, a prequalified / conditional / not prequalified decision, the documents to request, and whether the recommended award can stand |
 
-Specialists chain: compliance deviations feed bid leveling, the awarded vendor's lead time feeds the risk agent.
+Specialists chain: compliance deviations feed bid leveling; the leveled bids feed pre-qualification (bonding is
+checked against each seller's own leveled bid) and the awarded vendor's lead time feeds the risk agent.
 
 ## How it avoids making things up
 
@@ -99,6 +101,82 @@ Project Alpha result (as of 2026-11-26):
 So the cheapest fix for the switchboard is free (move the submittal), not the $110,500 bidder. The agent puts that
 trade-off in front of a person, with every input cited.
 
+## How vendor pre-qualification works
+
+Before a contract is awarded, the buyer checks the seller itself: is its insurance big enough and still in force,
+can its surety bond this job, is its safety record acceptable, is it licensed and not debarred. Procura reads the
+seller's company papers (questionnaire, insurance certificate, bonding letter, carrier's safety letter, declarations)
+and checks them against a criteria file, by default [data/reference/prequal_criteria.json](data/reference/prequal_criteria.json).
+
+- **The model reads; code decides.** The model lists every statement that answers a criterion, quoting it. Code
+  verifies each quote in the document, then compares the amounts, numbers and years with the requirement itself. When
+  the model says "meets" for a $1,000,000 liability limit against $2,000,000, the code's "fails" is used and the
+  disagreement is written down.
+- **Expiry dates are read from the quote.** A certificate's expiry date must be written in the quoted text (several
+  date formats are read), and it is compared with the date the cover must last (`prequal_required_through` in the
+  project, else a year from today). A model that misreads the date is caught.
+- **Documents that disagree go to a person.** If the questionnaire says EMR 0.86 and the insurance carrier's letter
+  says 1.24, the finding is *needs review* whatever the model concluded, and Procura drafts the question to send.
+- **Bonding against the actual bid.** With a bid-leveling result, the bonding criterion uses each seller's own leveled
+  total. Without one, it is not guessed: a person decides.
+- **Award check.** When the leveling result's recommended seller is not fully pre-qualified, the first hand-off reason
+  says the award cannot be made yet, and what to ask the seller for. Requests are drafts: a person approves them.
+
+In the demo project each seller has company papers with traps: Calder's liability cover and bonding are too small
+and its two safety documents disagree; Westmark, the recommended award, has an insurance certificate that lapses
+before delivery, so the award is *conditional* on a renewed certificate. In your own project, add each seller's
+papers on its card in the Documents tab ("Company papers": a separate file, or "in the submittal" when the bid
+already holds them).
+
+The recorded demo includes this step (Claude Opus 5.5, 2026-12-05): Northbridge *prequalified*, Calder *not
+prequalified*, Westmark *conditional*, with every quote verified. `record_prequal.ps1` records it again with your key.
+
+## Documents in other languages
+
+Specs, submittals, bids and tables can be in **German, Russian, Ukrainian, French, Spanish, Italian, Polish, Dutch**
+(and other languages the model reads), not only English.
+
+- **Quotes stay in the original language**, character for character, and are verified against the document as before.
+  They are the proof, so they are never translated.
+- **Results in two languages.** When the spec is not in English, each requirement also gets an English translation,
+  and each explanation is written in the spec's language as well as English. The app has a **Results in: Deutsch |
+  English** switch (statuses and verdicts are translated too).
+- **Numbers the way each country writes them:** `65.000 A` and `63,5 kA` (German), `65 000 A` (French, Russian),
+  `1.250,5 kVA`, `12,50,000` (India). The decimal mark is detected per document, so `65,000 A` in an English document
+  still means sixty-five thousand.
+- **Units in Cyrillic:** `А`, `В`, `кА`, `кВ`, `кВ·А`, `кВт`, `Гц`, `мм`, `°С`, `дБА`.
+- **Lead times, warranties and periods** in all of those languages ("40–44 Wochen nach Freigabe", "16-20 недель с
+  даты заказа", "12 тижнів", "14 à 16 semaines", "5 Jahre", "24 месяца"), including when the vendor's clock starts.
+- **Currencies:** $, €, £, ₹/Rs, ₴/грн, ₽/руб, CHF, zł, Kč, kr, with "тыс.", "млн", "Mio." multipliers. Bid leveling
+  works in the bids' own currency and shows its symbol. **Bids in different currencies are never converted**: the
+  award is flagged for a person to convert at an agreed rate.
+- **Files:** text in UTF-8, UTF-16 or older Windows code pages (Cyrillic cp1251, Western cp1252); CSVs separated by
+  commas or semicolons (European Excel); dates as `2026-12-15`, `15.12.2026` or `15/12/2026`; checklist columns in
+  those languages (Beschreibung, описание, montant, сумма...).
+
+Not yet measured: the accuracy numbers above are from English projects. Buyer-added requirements are explained in
+English only, and bid-leveling and delivery-risk reasons are written in English.
+
+## Real tenders: what the app handles for you
+
+These came from running a real public tender (vehicle spare parts, four bidders, in Ukrainian):
+
+- **"Or equivalent".** When the spec allows equivalents (a general clause or one on the line), a different
+  brand or part number is not counted as a deviation. It is marked *needs review*, so a person confirms the
+  equivalence. Without that clause, a substitute still deviates. This is enforced in code, so every seller is
+  treated the same way.
+- **Seller names are checked.** If the name you type does not appear on the document's first page, the app
+  warns you and shows what the document says. Leave the name blank to use the document's own title. Two sellers
+  cannot share a name, and **Rename** fixes a name later.
+- **One PDF can be the submittal and the price offer.** Tick "This file also contains the price offer" when
+  you upload a seller. If you upload no scope checklist, bid leveling builds one from the spec. Each line is
+  quoted from the spec, and any line the model cannot quote is dropped.
+- **Bidder eligibility is optional.** By default only technical requirements are checked. Tick "Also check
+  bidder eligibility" on the project form to add qualification documents, licences and registrations. These
+  are tagged *eligibility* and can be filtered.
+- **Reopen a recent project.** Uploaded projects are saved to disk. After a restart, open one from the
+  Documents tab. Results from earlier runs are not kept, so run the project again.
+
 ## Output format (shared by every specialist)
 
 ```json
@@ -150,7 +228,7 @@ It opens http://127.0.0.1:8765. Paste an API key at the hidden prompt to enable 
 
 - **Load recorded run** replays the real Claude Opus 5.5 run from 2026-11-26 (`demo/snapshot/`). It's instant, free and
   needs no key, which makes it good for recording the video.
-- **Run live with Claude** re-runs the whole chain (3 compliance checks, bid leveling, delivery risk) with live
+- **Run live** re-runs the whole chain (3 compliance checks, bid leveling, delivery risk) with live
   progress: about 7 model calls, ~$0.66 and 3-4 minutes.
 
 Tabs:
@@ -165,8 +243,14 @@ Tabs:
    straight away instead of failing in a paid run. Files are saved under `uploads/<project>/` on this computer, with
    names chosen by the server. The checklist can be plain text, one item per line (`Freight to site | 20000`), a CSV with
    `description` and `allowance_usd` columns, or the JSON format in `data/project_alpha/bids/`. Then press
-   **Run live with Claude**. **Back to the demo project** returns to the recorded run.
-1. **Spec compliance**: requirement × vendor matrix. Click any status to see the spec quote, the submittal quote, the
+   **Run live**. **Back to the demo project** returns to the recorded run.
+1. **Spec compliance**: headline numbers, one card per seller with a status bar, and **Your own requirements**:
+   the buyer can add checks the spec doesn't mention (e.g. "Warranty at least 5 years", optionally a must-have).
+   They get ids B-1, B-2… and are labelled "Added by the buyer" instead of citing a spec page; the seller's side is
+   still quoted and verified, and numbers are still re-checked with units. Only the new requirements are sent to the
+   model, so existing results are kept. A failed must-have makes a seller ineligible in bid leveling, which shows a
+   "re-run bid leveling" notice when compliance changed after it ran.
+   The matrix itself:: requirement × vendor matrix. Click any status to see the spec quote, the submittal quote, the
    numeric check and the confidence. Click a source to open the document with the exact quote highlighted.
 2. **Bid leveling**: recommended award with reasons, a base-bid vs leveled-total chart, and every adjustment and risk
    with its source.
@@ -186,7 +270,7 @@ The server binds to 127.0.0.1 only and serves only the documents of the current 
 | Variable | What it is |
 |---|---|
 | `ANTHROPIC_API_KEY` | the key live runs use. Also set a monthly spend limit in the Anthropic Console. |
-| `PROCURA_ACCESS_CODE` | a code you give the judges. Uploads and live Claude runs need it. The home page, the recorded demo and the document viewer stay public. |
+| `PROCURA_ACCESS_CODE` | a code you give the judges. Uploads and live runs need it. The home page, the recorded demo and the document viewer stay public. |
 
 Each browser gets its own session, so visitors never see each other's uploads or runs. Wrong codes are throttled.
 On Render's free plan the service sleeps after 15 idle minutes and takes about a minute to wake: open the link
@@ -221,6 +305,12 @@ python -m procura.cli leadtime --log data/project_alpha/procurement_log.csv --ta
 python -m procura.cli risk --schedule data/project_alpha/schedule.csv --log data/project_alpha/procurement_log.csv --as-of 2026-11-26
 ```
 
+Pre-qualify a seller from its company papers (add `--leveling` to check bonding against its leveled bid):
+
+```powershell
+python -m procura.cli prequal --doc data/project_alpha/prequal/prequal_vendor_c_westmark.md --vendor-id vendor_c_westmark --vendor "Westmark Switchgear Co." --as-of 2026-11-26 --required-through 2027-12-31 --leveling demo/snapshot/leveling.json
+```
+
 Or run the whole chain (compliance for every vendor, then leveling, then a check against gold answers):
 
 ```powershell
@@ -233,7 +323,7 @@ Run as an MCP server (stdio):
 python -m procura.server
 ```
 
-Claude Desktop / any MCP client config:
+MCP client config (Amber or any MCP client):
 
 ```json
 {
@@ -248,8 +338,8 @@ Claude Desktop / any MCP client config:
 }
 ```
 
-MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `predict_lead_time`,
-`assess_delivery_risk`.
+MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `prequalify_vendor`,
+`predict_lead_time`, `assess_delivery_risk`.
 
 Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
 output to `runs/<run_id>.json`.
@@ -352,6 +442,7 @@ Raw outputs: `eval/results/beta_run1_frozen_*.txt` and `eval/results/beta_run2_p
 | Calls per vendor | compliance: 1 (+1 per spec for extraction, reused across vendors); leveling: 1 per bid |
 | Compliance, 3 vendors (4 calls) | **$0.45, 138 s** total LLM time, about $0.15 / 45 s per vendor (measured 2026-11-26) |
 | Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
+| Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
 
 Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10.
@@ -368,14 +459,15 @@ procura/
   ingest.py         PDF / Markdown → page-tagged documents
   grounding.py      verbatim-quote verification (anti-hallucination)
   units.py          unit normalization + numeric comparison
-  llm.py            Claude structured-output wrapper, usage + cost tracking
+  llm.py            model structured-output wrapper, usage + cost tracking
   specialists/      one module per specialist
   api.py            entry points shared by CLI and MCP
   server.py         MCP server
   runlog.py         append-only action log
   ui/               demo web UI (server.py, uploads.py + static/ page, no build step)
 demo/               project definition + recorded real-model run for replay
-data/project_alpha/ synthetic spec + 3 vendor submittals
+data/project_alpha/ synthetic spec + 3 vendor submittals, bids and company papers (prequal/)
+data/reference/     lead-time history, approval cycles, default pre-qualification criteria
 eval/               gold labels + eval runner
 tests/              offline tests
 ```

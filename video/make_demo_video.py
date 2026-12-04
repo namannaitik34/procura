@@ -174,7 +174,7 @@ def record(base: str) -> Path:
         s.cap("Every answer is proven", "Each finding quotes the <b>exact page</b> it read. Code then checks the quote "
               "exists and re-checks the number: 50 kA vs 65 kA fails.", 6.5)
         s.scroll_to("#how", 40)
-        s.cap("How it works", "Upload the spec and the bids → Claude reads and quotes → <b>code verifies</b> → "
+        s.cap("How it works", "Upload the spec and the bids → the model reads and quotes → <b>code verifies</b> → "
               "a person decides.", 5.5)
         s.scroll_to("#why", 40)
         s.cap("Why it stands out", "The model never grades itself. Confidence comes from the evidence, and weak "
@@ -274,7 +274,7 @@ def record(base: str) -> Path:
         s.wait(0.6)
         s.top()
         s.move("#btnLive")
-        s.cap("One click to run", "<b>Run live with Claude</b>: about 3 minutes and $0.62 for three sellers. "
+        s.cap("One click to run", "<b>Run live</b>: about 3 minutes and $0.62 for three sellers. "
               "On this held-out project: <b>100% accuracy, 0 false approvals</b>.", 7)
         s.cap("", "")
 

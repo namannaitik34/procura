@@ -32,7 +32,21 @@ from ..schemas import (
     RunMeta,
     Source,
 )
-from ..units import compare, parse_quantities
+from ..units import compare, guess_decimal, parse_quantities
+
+LANG_NAMES = {"de": "German", "ru": "Russian", "uk": "Ukrainian", "fr": "French", "es": "Spanish", "it": "Italian",
+              "pl": "Polish", "nl": "Dutch", "pt": "Portuguese", "cs": "Czech", "ro": "Romanian", "tr": "Turkish",
+              "sv": "Swedish", "da": "Danish", "no": "Norwegian", "fi": "Finnish", "hu": "Hungarian", "el": "Greek",
+              "ar": "Arabic", "hi": "Hindi", "zh": "Chinese", "ja": "Japanese", "ko": "Korean"}
+
+
+def results_language(requirements) -> str | None:
+    """The spec's language when it is not English: results are then given in it as well as in English."""
+    for r in requirements:
+        lang = (r.language or "").lower() if r.origin == "spec" else ""
+        if lang:
+            return None if lang.startswith("en") else lang
+    return None
 
 SPECIALIST = "spec_compliance"
 
@@ -49,9 +63,18 @@ class _ExtractedReq(BaseModel):
     operator: Literal[">=", "<=", "==", "in", "present", "text"]
     value: Optional[str] = Field(description="Required value with its unit as written, or null")
     critical: bool
+    attribute_local: Optional[str] = Field(default=None, description="The attribute in the spec's own language; "
+                                                                     "null if the spec is in English")
+    text_en: Optional[str] = Field(default=None, description="Faithful English translation of `quote`; null if the "
+                                                             "spec is in English")
+    allows_equivalent: bool = Field(default=False, description="True when the spec lets bidders offer an equivalent "
+                                    "of the product, brand or catalogue number this requirement names")
+    group: Literal["technical", "eligibility"] = Field(default="technical", description="'eligibility' only for "
+                                                       "requirements about the bidder itself")
 
 
 class _Extraction(BaseModel):
+    language: str = Field(default="en", description="ISO 639-1 code of the spec's language, e.g. en, de, ru, uk, fr")
     requirements: list[_ExtractedReq]
 
 
@@ -62,7 +85,12 @@ class _Eval(BaseModel):
     evidence_doc_id: Optional[str]
     evidence_page: Optional[int]
     evidence_quote: Optional[str] = Field(description="VERBATIM text from the submittal, or null if missing")
-    explanation: str
+    substitute_offered: bool = Field(default=False, description="True when the seller offers a different product, "
+                                     "brand, model or catalogue number than the one the requirement names (an "
+                                     "analogue / equivalent), rather than stating a value that fails it")
+    explanation: str = Field(description="Why, in English")
+    explanation_local: Optional[str] = Field(default=None, description="The same explanation in the language "
+                                             "requested in the prompt; null when no other language is requested")
 
 
 class _Evaluation(BaseModel):
@@ -80,7 +108,18 @@ Rules:
 - operator: '>=' minimum, '<=' maximum, '==' exact value, 'in' one of a list, 'present' a feature/document must be
   provided, 'text' other qualitative requirement.
 - critical = true for anything affecting safety, electrical ratings, code listing, physical fit, or seismic.
-- Skip general references, field work done by other trades, and installation-only requirements."""
+- Skip general references, field work done by other trades, and installation-only requirements.
+- allows_equivalent = true when the spec lets bidders offer an equivalent of the product, brand, model or catalogue
+  number the requirement names: "or equivalent", "or equal", "oder gleichwertig", "или эквивалент", "або еквівалент",
+  "аналог". When the spec states this as a GENERAL rule (e.g. "the words 'or equivalent' apply"), set it on every
+  requirement that names a product, brand, model or catalogue number.
+
+Language: the spec may be written in any language (German, Russian, Ukrainian, French, Spanish, Polish...).
+- `quote` stays in the ORIGINAL language, character for character. Never translate a quote.
+- `value` exactly as written (keep the original decimal comma, units and spacing).
+- `attribute` is a short English name. When the spec is not in English, also give `attribute_local` (the same name in
+  the spec's language) and `text_en` (a faithful English translation of the quote); otherwise leave both null.
+- `language`: the ISO 639-1 code of the spec's language."""
 
 EVAL_SYSTEM = """You are a senior electrical engineer checking a supplier submittal against specification requirements.
 For EACH requirement given, find what the submittal says and classify it:
@@ -95,7 +134,15 @@ Rules:
   If you cannot quote supporting text, use status 'missing' or 'needs_review' and evidence_quote null.
 - submitted_value: the value as the submittal states it, including the unit.
 - Never assume a feature is included because it is common. Absence of evidence is 'missing'.
-- Return one evaluation per req_id, in the order given."""
+- Return one evaluation per req_id, in the order given.
+- substitute_offered = true when the seller offers a different product, brand, model or catalogue number than the
+  one named (an analogue or equivalent), as opposed to stating a value that fails the requirement.
+
+Language: the submittal may be in any language, and not necessarily the spec's.
+- `evidence_quote` stays in the submittal's ORIGINAL language, character for character. Never translate it.
+- `submitted_value` exactly as written (keep the decimal comma and units).
+- `explanation` is always in English. If the prompt asks for another results language, also write the same
+  explanation in that language in `explanation_local`; otherwise leave it null."""
 
 
 # ---------------------------------------------------------------------------
@@ -112,20 +159,35 @@ CONF = {
 HUMAN_THRESHOLD = 0.6
 
 
-def _value_in_quote(value: str | None, quote: str | None) -> bool:
+def _value_in_quote(value: str | None, quote: str | None, decimal: str | None = None) -> bool:
     """The submitted value must actually appear in the quoted evidence."""
     if not value or not quote:
         return False
     if normalize(value) in normalize(quote):
         return True
-    vq = parse_quantities(value)
-    qq = parse_quantities(quote)
+    vq = parse_quantities(value, decimal)
+    qq = parse_quantities(quote, decimal)
     return any(abs(a.value - b.value) < 1e-6 and a.dimension == b.dimension for a in vq for b in qq)
 
 
-def extract_requirements(spec: Document, llm: LLM) -> tuple[list[Requirement], list[str]]:
-    out = llm.parse(system=EXTRACT_SYSTEM, user=spec.render(max_chars=400_000), schema=_Extraction,
+ELIGIBILITY_ADDON = """
+
+Also extract BIDDER ELIGIBILITY requirements, with group = 'eligibility': documents and statements about the bidder
+itself that the bid must contain, such as registration or licence documents, qualification and experience (similar
+contracts), financial standing, tax certificates, signed declarations or confirmation statements, sanctions and
+country-of-origin statements, authorised signatory. Use operator 'present' for a document that must be provided.
+Every other requirement has group = 'technical'."""
+TECHNICAL_ONLY = """
+
+Set group = 'technical' on every requirement; bidder eligibility documents are out of scope for this run."""
+
+
+def extract_requirements(spec: Document, llm: LLM,
+                         include_eligibility: bool = False) -> tuple[list[Requirement], list[str]]:
+    system = EXTRACT_SYSTEM + (ELIGIBILITY_ADDON if include_eligibility else TECHNICAL_ONLY)
+    out = llm.parse(system=system, user=spec.render(max_chars=400_000), schema=_Extraction,
                     task="extract_requirements")
+    lang = (out.language or "en").lower()[:5]
     reqs: list[Requirement] = []
     rejected: list[str] = []
     counters: dict[str, int] = {}
@@ -138,14 +200,19 @@ def extract_requirements(spec: Document, llm: LLM) -> tuple[list[Requirement], l
         reqs.append(Requirement(
             req_id=f"R-{r.section}-{counters[r.section]}",
             section=r.section, text=r.quote, attribute=r.attribute, operator=r.operator,
-            value=r.value, critical=r.critical,
+            value=r.value, critical=r.critical, language=lang,
+            attribute_local=r.attribute_local if lang != "en" else None,
+            text_en=r.text_en if lang != "en" else None,
+            allows_equivalent=r.allows_equivalent,
+            group=r.group if include_eligibility else "technical",
             source=Source(doc_id=spec.doc_id, doc_title=spec.title, page=g.page, section=r.section,
                           quote=r.quote, verified=True),
         ))
     return reqs, rejected
 
 
-def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document]) -> ComplianceFinding:
+def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document],
+              dec_spec: str | None = None, dec_sub: str | None = None) -> ComplianceFinding:
     if ev is None:
         return ComplianceFinding(
             requirement=req, status=ComplianceStatus.NEEDS_REVIEW, confidence=0.2,
@@ -182,13 +249,15 @@ def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document]) -> 
         level = EvidenceLevel.TEXTUAL
         # The value-in-quote rule guards numbers (a misread "50 kA" must not slip through). Text values
         # such as "ICC-ES AC156, Ip = 1.5" are often reworded by the model; the verified quote is the evidence.
-        if req.operator in {">=", "<=", "=="} and ev.submitted_value and parse_quantities(ev.submitted_value):
-            if not _value_in_quote(ev.submitted_value, ev.evidence_quote):
+        if req.operator in {">=", "<=", "=="} and ev.submitted_value and parse_quantities(ev.submitted_value, dec_sub):
+            if not _value_in_quote(ev.submitted_value, ev.evidence_quote, dec_sub):
                 notes.append(f"Submitted value '{ev.submitted_value}' does not appear in the quoted evidence.")
                 level = EvidenceLevel.INFERRED
                 status = ComplianceStatus.NEEDS_REVIEW
             else:
-                cmp = compare(req.value, req.operator, ev.submitted_value)
+                dec_req = guess_decimal(req.value) or (dec_spec if req.origin == "spec" else None)
+                cmp = compare(req.value, req.operator, ev.submitted_value,
+                              decimal_required=dec_req, decimal_submitted=dec_sub)
                 if cmp.ok is None:
                     notes.append(f"Numeric check skipped: {cmp.detail}.")
                 else:
@@ -203,6 +272,14 @@ def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document]) -> 
                         same_text = normalize(req.value or "") in normalize(ev.submitted_value)
                         level = EvidenceLevel.EXACT if same_text else EvidenceLevel.NORMALIZED
 
+    # "Or equivalent": a substitute product is not a deviation by itself when the spec allows equivalents. Decided by
+    # code, so every seller is treated the same way (the model's verdict on this varied between sellers).
+    if req.allows_equivalent and ev.substitute_offered and status == ComplianceStatus.DEVIATES:
+        status = ComplianceStatus.NEEDS_REVIEW
+        level = EvidenceLevel.TEXTUAL if verified else EvidenceLevel.INFERRED
+        notes.append("An equivalent product is offered and the spec allows equivalents ('or equivalent'), so this "
+                     "is not counted as a deviation; a person must confirm the equivalence.")
+
     conf = CONF[level]
     if status == ComplianceStatus.NEEDS_REVIEW:
         conf = min(conf, 0.4)
@@ -211,7 +288,7 @@ def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document]) -> 
     return ComplianceFinding(
         requirement=req, status=status, submitted_value=ev.submitted_value, evidence=evidence,
         evidence_level=level, confidence=round(conf, 2), explanation=" ".join(notes),
-        needs_human=needs_human,
+        explanation_local=ev.explanation_local or None, needs_human=needs_human,
     )
 
 
@@ -237,6 +314,7 @@ def check_compliance(
     vendor: str,
     package: str = "",
     requirements: list[Requirement] | None = None,
+    include_eligibility: bool = False,
 ) -> Envelope:
     """Check one vendor's submittal documents against a spec section.
 
@@ -251,15 +329,19 @@ def check_compliance(
     try:
         rejected: list[str] = []
         if requirements is None:
-            requirements, rejected = extract_requirements(spec, llm)
+            requirements, rejected = extract_requirements(spec, llm, include_eligibility)
         reasons += rejected
 
         req_lines = "\n".join(
-            f'- req_id={r.req_id} | {r.section} | operator {r.operator} | value {r.value!r} | "{r.text}"'
+            f'- req_id={r.req_id} | {r.section} | operator {r.operator} | value {r.value!r}'
+            f'{" | equivalents allowed" if r.allows_equivalent else ""} | "{r.text}"'
             for r in requirements
         )
+        local = results_language(requirements)
+        ask = (f"Results language: also write each explanation in {LANG_NAMES.get(local, local)} "
+               f"(explanation_local).\n\n" if local else "Results language: English only.\n\n")
         user = (
-            "<requirements>\n" + req_lines + "\n</requirements>\n\n<submittal>\n"
+            ask + "<requirements>\n" + req_lines + "\n</requirements>\n\n<submittal>\n"
             + "\n".join(d.render(max_chars=400_000) for d in submittals) + "\n</submittal>"
         )
         evals = llm.parse(system=EVAL_SYSTEM, user=user, schema=_Evaluation, task=f"evaluate_{vendor}")
@@ -268,7 +350,9 @@ def check_compliance(
                         human_review_reasons=[str(e)], meta=_meta(llm, t0, mark))
 
     by_id = {e.req_id: e for e in evals.evaluations}
-    findings = [_finalize(r, by_id.get(r.req_id), docs) for r in requirements]
+    dec_spec = guess_decimal(" ".join(spec.pages))
+    dec_sub = guess_decimal(" ".join(p for d in submittals for p in d.pages))
+    findings = [_finalize(r, by_id.get(r.req_id), docs, dec_spec, dec_sub) for r in requirements]
     rec, crit_bad = _recommend(findings)
 
     summary: dict[str, int] = {s.value: 0 for s in ComplianceStatus}
@@ -278,7 +362,7 @@ def check_compliance(
     report = ComplianceReport(
         package=package or spec.title, vendor=vendor, spec_doc_id=spec.doc_id,
         submittal_doc_ids=[d.doc_id for d in submittals], findings=findings, summary=summary,
-        critical_deviations=crit_bad, recommendation=rec,
+        critical_deviations=crit_bad, recommendation=rec, language=results_language(requirements),
     )
 
     for f in findings:
@@ -296,6 +380,72 @@ def check_compliance(
         confidence=round(conf, 2), needs_human=bool(reasons), human_review_reasons=reasons,
         meta=_meta(llm, t0, mark),
     )
+
+
+# ---------------------------------------------------------------------------
+# Buyer-added requirements: checks the buyer types in, beyond the spec document
+# ---------------------------------------------------------------------------
+
+BUYER_DOC_ID = "buyer_requirements"
+
+
+def buyer_requirement(n: int, *, attribute: str, text: str, operator: str, value: str | None,
+                      critical: bool, added_at: str) -> Requirement:
+    """A requirement the buyer typed in. It has no spec page to cite, so its source says who added it and when;
+    the seller's side is still quoted and verified exactly like a spec requirement."""
+    section = f"Buyer {n}"
+    return Requirement(
+        req_id=f"B-{n}", section=section, text=text, attribute=attribute, operator=operator,
+        value=value or None, critical=critical, origin="buyer", added_at=added_at,
+        source=Source(doc_id=BUYER_DOC_ID, doc_title="Added by the buyer", section=section, quote=text,
+                      verified=True),
+    )
+
+
+def rebuild(env: dict, findings: list[ComplianceFinding]) -> dict:
+    """Recompute summary, recommendation, confidence and hand-off reasons of a compliance Envelope (as JSON)
+    after its findings changed. Keeps everything else (requirements_used, run_id, meta)."""
+    out = dict(env)
+    res = dict(env["result"])
+    rec, crit_bad = _recommend(findings)
+    summary: dict[str, int] = {s.value: 0 for s in ComplianceStatus}
+    for f in findings:
+        summary[f.status.value] += 1
+    res.update(findings=[f.model_dump(mode="json") for f in findings], summary=summary,
+               critical_deviations=crit_bad, recommendation=rec)
+    reasons = [r for r in env.get("human_review_reasons", []) if "requirement quote not found" in r]
+    reasons += [f"{f.requirement.req_id} ({f.requirement.attribute}): {f.status.value}, confidence {f.confidence}"
+                for f in findings if f.needs_human]
+    if rec in ("revise_and_resubmit", "reject"):
+        reasons.append(f"Recommendation '{rec}' returns a submittal to the vendor; needs engineer sign-off.")
+    out.update(result=res, human_review_reasons=reasons, needs_human=bool(reasons),
+               sources=[f.requirement.source.model_dump(mode="json") for f in findings]
+               + [s.model_dump(mode="json") for f in findings for s in f.evidence],
+               confidence=round(sum(f.confidence for f in findings) / len(findings), 2) if findings else 0.0)
+    return out
+
+
+def merge_findings(env: dict, extra: dict) -> dict:
+    """Add the findings of a smaller run (e.g. only the new buyer requirements) into an existing Envelope.
+    A finding for the same req_id is replaced. Tokens, cost, time and calls are added up."""
+    old = [ComplianceFinding.model_validate(f) for f in env["result"]["findings"]]
+    new = [ComplianceFinding.model_validate(f) for f in extra["result"]["findings"]]
+    ids = {f.requirement.req_id for f in new}
+    out = rebuild(env, [f for f in old if f.requirement.req_id not in ids] + new)
+    meta = dict(env.get("meta", {}))
+    for k in ("input_tokens", "output_tokens", "llm_calls"):
+        meta[k] = int(meta.get(k, 0) or 0) + int(extra.get("meta", {}).get(k, 0) or 0)
+    for k in ("cost_usd", "latency_s"):
+        meta[k] = round(float(meta.get(k, 0) or 0) + float(extra.get("meta", {}).get(k, 0) or 0), 4)
+    out["meta"] = meta
+    return out
+
+
+def drop_findings(env: dict, req_ids: set[str]) -> dict:
+    """Remove findings (e.g. a buyer requirement that was deleted) and recompute the Envelope."""
+    keep = [ComplianceFinding.model_validate(f) for f in env["result"]["findings"]
+            if f["requirement"]["req_id"] not in req_ids]
+    return rebuild(env, keep)
 
 
 def _meta(llm: LLM, t0: float, mark=None) -> RunMeta:

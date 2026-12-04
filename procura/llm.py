@@ -60,7 +60,7 @@ class LLM(Protocol):
     def parse(self, *, system: str, user: str, schema: type[T], task: str) -> T: ...
 
 
-class ClaudeLLM:
+class AnthropicLLM:
     def __init__(self, model: str | None = None, effort: str | None = None, max_tokens: int = 32000):
         import anthropic
 
@@ -106,4 +106,4 @@ class ClaudeLLM:
 
 
 def default_llm() -> LLM:
-    return ClaudeLLM()
+    return AnthropicLLM()

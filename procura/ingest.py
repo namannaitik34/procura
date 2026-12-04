@@ -72,6 +72,24 @@ def _title_from_text(text: str, fallback: str) -> str:
     return fallback
 
 
+def decode_text(data: bytes) -> str:
+    """Text files in any language: UTF-8 (with or without BOM), UTF-16, or the older Windows code pages that
+    Cyrillic (cp1251) and Western European (cp1252) files are still often saved in."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
+    # Russian/Ukrainian text is mostly Cyrillic letters; German/French text read the same way gets only a few
+    # (its ü, ß, é land on Cyrillic code points), so compare against ALL letters, not just the non-ASCII ones.
+    cyr = data.decode("cp1251", errors="replace")
+    letters = [c for c in cyr if c.isalpha()]
+    if letters and sum("Ѐ" <= c <= "ӿ" for c in letters) / len(letters) > 0.4:
+        return cyr
+    return data.decode("cp1252", errors="replace")
+
+
 def load_document(path: str | Path, doc_id: str | None = None) -> Document:
     p = Path(path)
     if not p.exists():
@@ -89,7 +107,7 @@ def load_document(path: str | Path, doc_id: str | None = None) -> Document:
             )
         title = _title_from_text(pages[0], p.stem)
     elif suffix in {".md", ".txt"}:
-        text = p.read_text(encoding="utf-8")
+        text = decode_text(p.read_bytes())
         pages = _split_text_pages(text)
         title = _title_from_text(text, p.stem)
     else:

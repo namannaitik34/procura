@@ -6,37 +6,48 @@
   <title>Procura · procurement specialists</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=11">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>/* theme before first paint: the saved choice, else the system's */
+    (function () { var t = null; try { t = localStorage.getItem("procura-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); })();</script>
+  <link rel="stylesheet" href="/static/styles.css?v=29">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" title="Back to the Procura home page">
-      <span class="logo" aria-hidden="true">◆</span>
-      <div>
-        <div class="brand-name">Procura</div>
-        <div class="brand-sub">Procurement specialists for Amber</div>
+<div class="shell">
+  <header class="topnav" aria-label="Procura navigation">
+    <div class="tn-row">
+      <a class="brand" href="/" title="Procura home page">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div><div class="brand-name">Procura</div><div class="brand-sub">Specialists for Amber</div></div>
+      </a>
+      <nav class="steps" id="steps" aria-label="Sections">
+        <button data-tab="upload" class="step"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span class="lbl">Documents</span></button>
+        <span class="tn-sep" aria-hidden="true"></span>
+        <button data-tab="compliance" class="step active"><span class="n">1</span><span class="lbl">Spec compliance</span></button>
+        <button data-tab="leveling" class="step"><span class="n">2</span><span class="lbl">Bid leveling</span></button>
+        <button data-tab="prequal" class="step"><span class="n">3</span><span class="lbl">Pre-qualification</span></button>
+        <button data-tab="risk" class="step"><span class="n">4</span><span class="lbl">Delivery risk</span></button>
+        <span class="tn-sep" aria-hidden="true"></span>
+        <button data-tab="trail" class="step"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span class="lbl">Audit trail</span></button>
+      </nav>
+      <div class="tn-right">
+        <div class="proj" id="project"></div>
+        <span class="mode-chip" id="modeChip"></span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="btn ghost" id="btnReplay">Load recorded run</button>
+        <button class="btn primary" id="btnLive">Run live</button>
       </div>
-    </a>
-    <div class="project" id="project"></div>
-    <div class="run-controls">
-      <span class="mode-chip" id="modeChip"></span>
-      <button class="btn" id="btnReplay">Load recorded run</button>
-      <button class="btn primary" id="btnLive">Run live with Claude</button>
     </div>
   </header>
 
-  <nav class="steps" id="steps" aria-label="Specialists">
-    <button data-tab="upload" class="step"><span class="n">↑</span>Documents</button>
-    <button data-tab="compliance" class="step active"><span class="n">1</span>Spec compliance</button>
-    <button data-tab="leveling" class="step"><span class="n">2</span>Bid leveling</button>
-    <button data-tab="risk" class="step"><span class="n">3</span>Delivery risk</button>
-    <button data-tab="trail" class="step"><span class="n">4</span>Audit trail</button>
-  </nav>
-
-  <div class="progress" id="progress" hidden></div>
-
-  <main id="main"></main>
+  <div class="workspace">
+    <header class="pagehead" id="pagehead"></header>
+    <div class="progress" id="progress" hidden></div>
+    <main id="main"></main>
+  </div>
+</div>
 
   <aside class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head">
@@ -49,6 +60,18 @@
   <div class="scrim" id="scrim" hidden></div>
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
-  <script src="/static/app.js?v=11"></script>
+  <script src="/static/app.js?v=29"></script>
+  <script>/* theme switch: remembered on this browser; follows the system until it is used */
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("themeBtn");
+    function label() { var d = root.dataset.theme === "dark"; btn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); btn.title = btn.getAttribute("aria-label"); }
+    function apply(t) { root.dataset.theme = t; label(); if (window.onThemeChange) window.onThemeChange(t); }
+    btn.addEventListener("click", function () { var t = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("procura-theme", t); } catch (e) {} apply(t); });
+    matchMedia("(prefers-color-scheme: light)").addEventListener("change", function (e) {
+      var saved = null; try { saved = localStorage.getItem("procura-theme"); } catch (x) {}
+      if (!saved) apply(e.matches ? "light" : "dark"); });
+    label();
+  })();</script>
+
 </body>
 </html>

@@ -35,7 +35,7 @@ def test_engineer_creates_project_then_sellers_add_documents(client, tmp_path):
     assert r.status_code == 200, r.text
     s = r.json()
     assert s["source"] == "upload" and s["mode"] == "empty" and s["project"]["vendors"] == []
-    assert s["can"] == {"replay": False, "compliance": False, "leveling": False, "risk": False}
+    assert s["can"] == {"replay": False, "compliance": False, "leveling": False, "risk": False, "prequal": False}
     assert (tmp_path / "uploads" / s["project"]["project_id"] / "project.json").exists()
 
     s = client.post("/api/upload/vendor", data={"name": "Harrowgate Power"},
@@ -65,7 +65,7 @@ def test_live_compliance_uses_uploaded_files(client, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     seen = {}
 
-    def fake_run(spec, subs, vendor, package, reqs):
+    def fake_run(spec, subs, vendor, package, reqs, llm=None, include_eligibility=False):
         seen.update(spec=spec, subs=subs, vendor=vendor, package=package)
         return {"result": {"findings": []}, "meta": {}}
 

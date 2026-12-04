@@ -33,12 +33,17 @@ SUBMIT_AFTER_PO_WEEKS = 2.0  # first submittal goes in 2 weeks after PO (assumpt
 DEFAULT_CYCLE_WEEKS = (3.0, 5.0, 10.0)  # triangular low/mode/high when no cycle history
 MIN_CATEGORY_N = 3
 
-CATEGORIES = {
-    "switchboard": r"switchboard|switchgear",
-    "generator": r"generator|genset",
-    "transformer": r"transformer",
-    "chiller": r"chiller",
-    "ups": r"\bups\b|uninterruptible",
+CATEGORIES = {  # English, German, French, Spanish, Italian, Polish, Dutch, Russian, Ukrainian
+    "switchboard": r"switchboard|switchgear|schaltanlage|hauptverteil|niederspannungsverteil|tableau (général|basse)|"
+                   r"cuadro (general|eléctrico)|quadro (generale|elettrico)|rozdzielnic|schakelinstallatie|"
+                   r"распредел\w* (щит|устройств)|\bгрщ\b|\bнку\b|розподіл\w* (щит|пристр)|\bгрщ\b",
+    "generator": r"generator|genset|stromaggregat|groupe électrogène|grupo electrógeno|gruppo elettrogeno|"
+                 r"agregat prądotwórczy|aggregaat|генератор|дизель-?генератор|\bдгу\b|\bдес\b",
+    "transformer": r"transformer|transformator|transformateur|transformador|trasformatore|трансформатор",
+    "chiller": r"chiller|kältemaschine|kaltwassersatz|groupe froid|enfriadora|refrigeratore|agregat chłodniczy|"
+               r"холодильн\w* машин|чиллер|холодильн\w* установ",
+    "ups": r"\bups\b|uninterruptible|\busv\b|onduleur|\bsai\b|\bups\b|zasilacz awaryjny|\bибп\b|\bдбж\b|"
+           r"бесперебойн|безперебійн",
 }
 
 
@@ -49,11 +54,18 @@ def categorize(description: str) -> Optional[str]:
     return None
 
 
+# When does the vendor's clock start? "after approved drawings" vs "after receipt of order", in the main languages.
+_APPROVAL = (r"approv|release|drawings|freigabe|genehmig|zeichnung|approbation|validation des plans|aprobaci|"
+             r"approvazion|zatwierdz|akceptacj|goedkeur|одобрен|утвержд|согласован|чертеж|затвердж|погоджен|креслен")
+_ORDER = (r"(receipt of|after|from)\s+(the\s+)?(order|po\b|purchase order)|\baro\b|auftrag|bestellung|"
+          r"commande|pedido|ordine|zamówieni|bestelling|opdracht|заказ|договор|замовлен|контракт")
+
+
 def clock_basis(quote_text: str) -> str:
     t = (quote_text or "").lower()
-    if re.search(r"approv|release|drawings", t):
+    if re.search(_APPROVAL, t):
         return "approval"
-    if re.search(r"(receipt of|after|from)\s+(the\s+)?(order|po\b|purchase order)|\bARO\b", t, re.I):
+    if re.search(_ORDER, t, re.I):
         return "order"
     return "unknown"
 

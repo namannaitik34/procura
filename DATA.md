@@ -19,12 +19,17 @@ No confidential client data is used. Everything in `data/` was written by the te
 | `schedule.csv` | Install activities with equipment tags, start dates and total float | Written by the team. Trap: ATS written "ATS 1" and has no procurement record. |
 | `procurement_log.csv` | PO and submittal status per tag, with quoted lead times | Written by the team; vendors are fictional IDs. Traps: transformer submittal "revise_resubmit" (clock not started), switchboard PO not placed, PDU-3 with no schedule activity and no history category. |
 
+| `prequal/prequal_vendor_a_northbridge.md` | Company papers that pass every criterion | Written by the team. **Fictional** vendor, insurer and surety. The EMR appears in two documents that agree. |
+| `prequal/prequal_vendor_b_calder.md` | Company papers that fail | Written by the team. Traps: $1,000,000 liability limit (needs $2,000,000), $750,000 bonding against a $1.1M leveled bid, questionnaire EMR 0.86 vs carrier letter 1.24, 2 similar projects, financials "available upon request". |
+| `prequal/prequal_vendor_c_westmark.md` | Company papers of the recommended award | Written by the team. Traps: insurance certificate lapses 03/31/2027, before the cover must last (2027-12-31); no TRIR stated. |
+
 ## Reference tables (`data/reference/`)
 
 | File | What it is |
 |---|---|
 | `lead_time_history.csv` | Past orders: category, quoted weeks, actual weeks |
 | `submittal_cycles.csv` | Weeks from submittal to approval, by category |
+| `prequal_criteria.json` | Default supplier pre-qualification criteria (licence, insurance limits and dates, bonding vs bid, EMR, TRIR, experience, financials, debarment). Typical industry thresholds chosen by the team; copy and edit per project. |
 
 **Both are SYNTHETIC samples made by the team** to show the method. Every row says so in its `source` column. The
 forecasts are only as good as this history. Before using it for real, replace it with the company's own past POs

@@ -20,13 +20,15 @@ def run_compliance(
     package: str = "",
     requirements: list[dict] | None = None,
     llm: LLM | None = None,
+    include_eligibility: bool = False,
 ) -> dict[str, Any]:
     llm = llm or default_llm()
     m = llm.usage.mark()
     spec = load_document(spec_path)
     subs = [load_document(p) for p in submittal_paths]
     reqs = [Requirement.model_validate(r) for r in requirements] if requirements else None
-    env: Envelope = compliance.check_compliance(spec, subs, llm, vendor=vendor, package=package, requirements=reqs)
+    env: Envelope = compliance.check_compliance(spec, subs, llm, vendor=vendor, package=package, requirements=reqs,
+                                                include_eligibility=include_eligibility)
     out = env.model_dump(mode="json")
     out["run_id"] = record(
         compliance.SPECIALIST,
@@ -57,6 +59,35 @@ def run_level_bids(
         {"bids": bids, "checklist": checklist_path, "compliance_vendors": sorted((compliance or {}).keys())},
         out, llm.usage.since(m).log,
     )
+    return out
+
+
+def run_build_checklist(spec_path: str, out_path: str, package: str = "", llm: LLM | None = None) -> dict[str, Any]:
+    """Build the bid-leveling scope checklist from the spec's own item list (when the buyer uploaded none) and save
+    it as JSON at out_path. Every item quotes the spec; the code drops any item whose quote it cannot find."""
+    import json
+    import time
+
+    from .specialists import bid_leveling
+
+    llm = llm or default_llm()
+    m = llm.usage.mark()
+    t0 = time.perf_counter()
+    spec = load_document(spec_path)
+    items, sources, dropped = bid_leveling.checklist_from_spec(spec, llm)
+    Path(out_path).write_text(json.dumps({
+        "package": package or spec.title,
+        "_about": "Built automatically from the spec by Procura. Every item quotes the spec (see sources).",
+        "items": [i.model_dump() for i in items],
+        "sources": [s.model_dump(mode="json") for s in sources],
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    u = llm.usage.since(m)
+    out = {"specialist": "scope_checklist", "result": {"items": len(items), "dropped": dropped, "path": out_path},
+           "sources": [s.model_dump(mode="json") for s in sources], "confidence": 1.0 if not dropped else 0.8,
+           "needs_human": bool(dropped), "human_review_reasons": dropped,
+           "meta": {"model": u.model, "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
+                    "cost_usd": u.cost_usd, "latency_s": round(time.perf_counter() - t0, 2), "llm_calls": u.calls}}
+    out["run_id"] = record("scope_checklist", {"spec": spec_path, "out": out_path}, out, u.log)
     return out
 
 
@@ -146,4 +177,34 @@ def run_extract_requirements(spec_path: str, llm: LLM | None = None) -> dict[str
     )
     out = env.model_dump(mode="json")
     out["run_id"] = record("spec_requirements", {"spec": spec_path}, out, llm.usage.since(m).log)
+    return out
+
+
+PREQUAL_CRITERIA = REFERENCE_DIR / "prequal_criteria.json"
+
+
+def run_prequalification(
+    document_paths: list[str],
+    vendor_id: str,
+    vendor: str = "",
+    criteria_path: str | None = None,
+    as_of: str | None = None,
+    required_through: str | None = None,
+    leveling: dict | None = None,
+    llm: LLM | None = None,
+) -> dict[str, Any]:
+    """Pre-qualify one seller from its company papers. criteria_path defaults to the standard criteria; leveling
+    (a level_bids Envelope) adds the bonding-vs-bid check and says whether the recommended award can stand."""
+    from .specialists import prequalification as pq
+
+    llm = llm or default_llm()
+    m = llm.usage.mark()
+    _, criteria = pq.load_criteria(criteria_path or PREQUAL_CRITERIA)
+    docs = [load_document(p) for p in document_paths]
+    env = pq.prequalify(docs, criteria, llm, vendor_id=vendor_id, vendor=vendor or vendor_id, as_of=_as_of(as_of),
+                        required_through_date=required_through, leveling=leveling)
+    out = env.model_dump(mode="json")
+    out["run_id"] = record(pq.SPECIALIST, {"documents": document_paths, "vendor_id": vendor_id,
+                                           "criteria": str(criteria_path or PREQUAL_CRITERIA), "as_of": as_of,
+                                           "with_leveling": leveling is not None}, out, llm.usage.since(m).log)
     return out

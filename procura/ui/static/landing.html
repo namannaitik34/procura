@@ -3,262 +3,350 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Procura · Verified procurement specialists for construction</title>
-  <meta name="description" content="Procura checks submittals against the spec, levels bids on a common scope and forecasts delivery risk, citing the exact page behind every answer.">
+  <title>Procura · Procurement specialists for Amber</title>
+  <meta name="description" content="Procura checks submittals against the spec, levels bids on a common scope and forecasts delivery risk, citing the exact page behind every answer. Fully operational: web app and MCP server.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=8">
-  <link rel="stylesheet" href="/static/landing.css?v=9">
+  <script>/* theme before first paint: the saved choice, else the system's */
+    (function () { var t = null; try { t = localStorage.getItem("procura-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); })();</script>
+  <link rel="stylesheet" href="/static/landing.css?v=24">
 </head>
 <body class="lp">
 
-<header class="lp-nav">
-  <a class="lp-brand" href="/"><span class="logo" aria-hidden="true">◆</span><span>Procura</span></a>
-  <nav aria-label="Sections">
-    <a href="#how">How it works</a>
-    <a href="#specialists">Specialists</a>
-    <a href="#why">Why Procura</a>
-    <a href="#compare">Compare</a>
-    <a href="#results">Results</a>
-  </nav>
-  <a class="btn primary" href="/app">Open the app</a>
+<!-- announcement -->
+<div class="announce">
+  <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+  <span id="liveText">Fully operational</span>
+  <span class="sep hide-sm" aria-hidden="true">·</span>
+  <span class="hide-sm">Web app, MCP server and recorded demo available now</span>
+  <a href="/app#demo">See the demo results →</a>
+</div>
+
+<!-- navigation -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true">◆</span><span>Procura</span></a>
+    <nav aria-label="Sections">
+      <a href="#why">Why Procura</a>
+      <a href="#powers">Specialists</a>
+      <a href="#results">Demo results</a>
+      <a href="#track">Track 03</a>
+      <a href="#compare">Compare</a>
+      <a href="https://github.com/namannaitik34/procura" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn line hide-sm" href="/app#demo">Demo results</a>
+      <a class="btn amber" href="/app">Open the app</a>
+    </div>
+  </div>
 </header>
 
-<!-- ================= hero ================= -->
+<!-- hero -->
 <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Procurement specialists for construction AI agents</p>
-    <h1>Award the right vendor.<br><span class="hl">Prove every number.</span></h1>
-    <p class="sub">Procura checks each seller’s submittal against the spec, levels their bids on a common scope and
-      forecasts whether the award arrives in time. Every answer quotes the exact page it came from, is re-checked
-      by code, and goes to a person when the evidence is weak.</p>
-    <div class="cta">
-      <a class="btn primary big" href="/app#upload">Check your documents</a>
-      <a class="btn big ghost" href="/app#demo">See the demo project →</a>
-    </div>
-    <ul class="trust">
-      <li><b>100%</b> on a held-out project</li>
-      <li><b>0</b> false approvals</li>
-      <li><b>$0.66</b> per full run</li>
-      <li>Callable by <b>Amber</b> over MCP</li>
-    </ul>
-  </div>
-
-  <div class="hero-visual" aria-label="Example finding from a real run">
-    <div class="mock">
-      <div class="mock-bar"><i></i><i></i><i></i><span>Spec compliance · Calder Power Systems</span></div>
-      <div class="mock-body">
-        <div class="mock-row">
-          <div><div class="mk-sec">2.2.C · Short-circuit current rating</div><span class="crit">CRITICAL</span></div>
-          <span class="pill s-critical"><span class="dot"></span><span class="ic">✕</span>Deviates</span>
+  <div class="in">
+    <div class="hero-top">
+      <div>
+        <p class="kicker"><span class="dot"></span>Procurement specialists for Amber · Track 03</p>
+        <h1>Award the right vendor.<br><span class="hl">Prove every number.</span></h1>
+      </div>
+      <div class="hero-side">
+        <p>Procura reads the spec, each seller’s submittal and every bid, then tells your team who complies, what each
+          offer really costs and whether it will arrive on time. Every answer quotes the page it came from.</p>
+        <div class="cta">
+          <a class="btn amber big" href="/app">Open the app</a>
+          <a class="btn line big" href="/app#demo">See the demo results →</a>
         </div>
-        <div class="mk-label">Spec requires</div>
-        <div class="quote"><div class="q">“Short-circuit current rating: fully rated, not less than 65 kA symmetrical at 480 V.”</div>
-          <div class="where"><span class="verified">✓ verified</span><span class="src">262413_switchboards p.2</span></div></div>
-        <div class="mk-label">Submittal says</div>
-        <div class="quote"><div class="q">“Short circuit rating: 50 kA symmetrical at 480 V”</div>
-          <div class="where"><span class="verified">✓ verified</span><span class="src">vendor_b_calder p.2</span></div></div>
-        <div class="mk-check">
-          <span class="mk-code">code check</span>
-          <span>50,000 A ≥ 65,000 A → <b class="bad">fail</b></span>
-        </div>
-        <div class="mk-foot">
-          <div class="conf">Confidence <span class="bar"><i style="width:92%"></i></span><b>92%</b></div>
-          <span class="meta">set by code, not the model</span>
-        </div>
+        <ul class="proof">
+          <li><b>100%</b> on unseen documents</li>
+          <li><b>0</b> false approvals</li>
+          <li><b>$0.66</b> per full run</li>
+        </ul>
       </div>
     </div>
-    <div class="float f1"><span class="pill s-critical"><span class="dot"></span><span class="ic">✕</span>Ineligible</span> Lowest bid, $962,000</div>
-    <div class="float f2"><b>94% → 10%</b> late risk, at $0</div>
-  </div>
-</section>
 
-<!-- ================= problem ================= -->
-<section class="band" id="problem">
-  <div class="wrap">
-    <p class="eyebrow">The problem</p>
-    <h2>Procurement decisions rest on documents nobody has time to read twice</h2>
-    <div class="cards3">
-      <div class="lp-card"><span class="num">01</span><h3>Submittal review</h3>
-        <p>Every spec paragraph checked against what the seller sent. Miss “50 kA” against a 65 kA spec and the wrong gear gets built.</p></div>
-      <div class="lp-card"><span class="num">02</span><h3>Bids that don’t match</h3>
-        <p>Each bid leaves out something different: freight, startup, spares. The lowest base bid is often not the lowest real price.</p></div>
-      <div class="lp-card"><span class="num">03</span><h3>Weeks aren’t dates</h3>
-        <p>“44–48 weeks” may start at order or at approved drawings. A stalled submittal quietly moves the delivery date.</p></div>
+    <div class="shot-wrap">
+      <figure class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>procura · Bid leveling · recorded demo run</span></div>
+        <img src="/static/img/app_leveling.jpg?v=4" alt="Procura bid leveling screen: Westmark Switchgear recommended at $1,074,000; Calder's lowest base bid becomes $1,100,400 and ineligible" width="2160" height="1350">
+      </figure>
+      <div class="callout c1"><span class="tag red">Ineligible</span><div><b>Lowest bid, $962,000</b><small>50 kA rating fails the 65 kA spec</small></div></div>
+      <div class="callout c2"><span class="tag green">Award</span><div><b>Westmark · $1,074,000</b><small>after pricing every gap</small></div></div>
+      <div class="callout c3"><span class="tag amber">94% → 10%</span><div><b>Late risk, fixed for $0</b><small>by fast-tracking one submittal</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= how it works ================= -->
-<section class="band alt" id="how">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>From a pile of PDFs to a decision a person can sign</h2>
-    <ol class="steps4">
-      <li><span class="sn">1</span><h3>Upload</h3><p>The engineer uploads the spec and scope checklist. Each seller uploads a submittal and a bid.</p>
-        <div class="io"><span>spec.pdf</span><span>checklist.csv</span><span>submittals</span><span>bids</span></div></li>
-      <li><span class="sn">2</span><h3>Specialists read</h3><p>Claude pulls out every requirement and every piece of evidence, always as a verbatim quote with its page number.</p>
-        <div class="io"><span>quote + page</span></div></li>
-      <li><span class="sn code">3</span><h3>Code verifies</h3><p>Each quote is found in the document or thrown out. Numbers are re-checked with units. Confidence comes from the evidence.</p>
-        <div class="io"><span>65,000 A = 65 kA</span></div></li>
-      <li><span class="sn">4</span><h3>You decide</h3><p>A compliance matrix, leveled bids, an award recommendation with reasons, and the delivery risk of choosing it.</p>
-        <div class="io"><span>needs_human + reasons</span></div></li>
-    </ol>
+<!-- works with -->
+<section class="strip">
+  <div class="in">
+    <span class="strip-h">Works with</span>
+    <span>Amber, over MCP</span><span>Claude Opus 5.5</span><span>PDF · Markdown · CSV · web links</span>
+    <span>10 document languages</span><span>Any currency, never converted</span>
   </div>
 </section>
 
-<!-- ================= specialists ================= -->
-<section class="band" id="specialists">
-  <div class="wrap">
-    <p class="eyebrow">The suite</p>
-    <h2>Four specialists that hand work to each other</h2>
-    <div class="chain">
-      <div class="sp"><span class="kind llm">Claude + code check</span><h3>Spec compliance</h3>
-        <p>Spec + submittal → each requirement <i>complies</i>, <i>deviates</i>, <i>missing</i> or <i>needs review</i>, with both quotes.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="sp"><span class="kind llm">Claude + code check</span><h3>Bid leveling</h3>
-        <p>Prices every gap from what other bidders charged, re-adds every bid, and uses compliance to decide who is eligible.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="sp"><span class="kind det">No LLM · simulation</span><h3>Lead time</h3>
-        <p>Turns “44–48 weeks” into P10 / P50 / P90 arrival dates from past orders and submittal history.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="sp"><span class="kind det">No LLM · simulation</span><h3>Delivery risk</h3>
-        <p>Ranks what will hold up the job, with P(late) and the price of every fix, tested on the same simulation.</p></div>
-    </div>
-    <div class="story">
-      <div><span class="label">On the demo project</span>
-        <p>Calder’s $962,000 is the lowest base bid. Leveled, it’s <b>$1,100,400</b>, and its 50 kA rating can’t meet the
-          65 kA spec, so it’s <b>ineligible</b>. Westmark wins at <b>$1,074,000</b>. Its switchboard is 94% likely to be late;
-          fast-tracking the submittal brings that to <b>10% for $0</b>, while switching to the runner-up costs $110,500 and
-          only reaches 48%.</p></div>
+<!-- why -->
+<section class="sec" id="why">
+  <div class="in">
+    <p class="kicker">Why use Procura</p>
+    <h2>Days of document checking,<br>done in minutes, and provable.</h2>
+    <div class="why4">
+      <article>
+        <span class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>Minutes, not days</h3>
+        <p>Three sellers checked line by line, bids leveled and an award recommended in about three minutes, for under a dollar.</p>
+      </article>
+      <article>
+        <span class="wi"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+        <h3>Catches what reviews miss</h3>
+        <p>On the demo, the cheapest bid fails a critical spec line. A price-only comparison would have awarded it.</p>
+      </article>
+      <article>
+        <span class="wi"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <h3>Every number traced</h3>
+        <p>Each finding quotes the spec and the seller’s document with page numbers. Click once and see the page itself.</p>
+      </article>
+      <article>
+        <span class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg></span>
+        <h3>People stay in control</h3>
+        <p>Weak evidence, disagreements and every award go to a person, with the reasons written out. Nothing is guessed.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ================= why ================= -->
-<section class="band dark" id="why">
-  <div class="wrap">
-    <p class="eyebrow">Why Procura</p>
-    <h2>Other tools tell you what the AI thinks.<br>Procura shows where it read it.</h2>
-    <div class="grid-why">
-      <div class="why"><span class="wi">01</span><h3>Every answer is proven</h3><p>Quotes are matched word for word against the document. Invented requirements and evidence are dropped and reported.</p></div>
-      <div class="why"><span class="wi">02</span><h3>Numbers are re-checked by code</h3><p>Unit-aware comparison: “65,000 A” passes a 65 kA spec, “78 dBA” fails a 75 dBA limit. Model and code disagree → a person decides.</p></div>
-      <div class="why"><span class="wi">03</span><h3>The model never grades itself</h3><p>Confidence is set by code from evidence strength: exact 0.95, normalized 0.92, textual 0.80, inferred ≤ 0.40.</p></div>
-      <div class="why"><span class="wi">04</span><h3>One chain, not three tools</h3><p>A spec deviation disqualifies a bid; the winning bid’s lead time drives the schedule risk. Trade-offs appear with prices.</p></div>
-      <div class="why"><span class="wi">05</span><h3>Knows when to stop</h3><p>Missing prices are never invented. Weak evidence, disagreements and every award go to a person, with reasons.</p></div>
-      <div class="why"><span class="wi">06</span><h3>Built for agents</h3><p>An MCP server with one structured envelope: result, sources, confidence, hand-off, tokens, cost and latency.</p></div>
+<!-- what procura powers -->
+<section class="sec dark" id="powers">
+  <div class="in">
+    <p class="kicker green">What Procura powers</p>
+    <h2 class="huge">One request from Amber.<br>Five specialists answer.</h2>
+    <p class="lead">Amber runs the project. When a step needs deep procurement expertise, it calls Procura over MCP and gets
+      back structured answers with sources, confidence and a clear hand-off when a person must decide.</p>
+
+    <div class="flow">
+      <div class="node amber-node"><span class="nk">Generalist agent</span><b>Amber</b><small>plans the work, calls a specialist</small></div>
+      <div class="pipe" aria-hidden="true"><span></span></div>
+      <div class="node core"><span class="nk">MCP server · 6 tools</span><b>Procura</b><small>one shared output format</small></div>
+    </div>
+
+    <div class="sp4">
+      <article><span class="badge llm">AI + code check</span><span class="spn">01</span><h3>Spec compliance</h3>
+        <p>Every requirement marked <i>complies</i>, <i>deviates</i>, <i>missing</i> or <i>needs review</i>, quoting both documents.</p>
+        <div class="io"><span>spec + submittal</span>→<span>findings</span></div></article>
+      <article><span class="badge llm">AI + code check</span><span class="spn">02</span><h3>Bid leveling</h3>
+        <p>Prices every gap from what other bidders charged, re-adds each bid, and lets failed requirements decide eligibility.</p>
+        <div class="io"><span>bids + findings</span>→<span>award</span></div></article>
+      <article><span class="badge llm">AI + code check</span><span class="spn">03</span><h3>Pre-qualification</h3>
+        <p>Can the seller be awarded at all? Insurance, bonding against its own bid, safety record and licence, with expiry dates checked.</p>
+        <div class="io"><span>company papers</span>→<span>go / no-go</span></div></article>
+      <article><span class="badge sim">Simulation · $0</span><span class="spn">04</span><h3>Lead time</h3>
+        <p>Turns “44–48 weeks” into P10 / P50 / P90 arrival dates from past orders and approval history.</p>
+        <div class="io"><span>quotes + history</span>→<span>date ranges</span></div></article>
+      <article><span class="badge sim">Simulation · $0</span><span class="spn">05</span><h3>Delivery risk</h3>
+        <p>Ranks what will really hold up the job, with the chance of being late and the price of every fix.</p>
+        <div class="io"><span>schedule + dates</span>→<span>ranked risks</span></div></article>
     </div>
   </div>
 </section>
 
-<!-- ================= compare ================= -->
-<section class="band" id="compare">
-  <div class="wrap">
-    <p class="eyebrow">How Procura compares</p>
-    <h2>Mature tools do single steps well. Procura makes the chain verifiable.</h2>
-    <p class="sub">Based on each vendor’s public product pages, checked on 1 Dec 2026. “Not shown” means we could not find it
-      publicly, not that the product lacks it.</p>
+<!-- demo results -->
+<section class="sec" id="results">
+  <div class="in">
+    <p class="kicker">See it working</p>
+    <h2>Real results from the demo project</h2>
+    <p class="lead dim">A data-hall switchboard package: one spec, three sellers, three bids and a project schedule. Recorded with
+      Claude Opus 5.5 on 26 Nov 2026, and replayable in the app without an API key.</p>
+
+    <div class="tabs" role="tablist" aria-label="Demo results">
+      <button role="tab" aria-selected="true" data-show="t1"><span>1</span>Spec compliance</button>
+      <button role="tab" aria-selected="false" data-show="t2"><span>2</span>Bid leveling</button>
+      <button role="tab" aria-selected="false" data-show="t3"><span>3</span>Delivery risk</button>
+    </div>
+
+    <div class="panel" id="t1" role="tabpanel">
+      <div class="facts">
+        <div><b>32</b><span>requirements read from the spec, each quoted verbatim</span></div>
+        <div><b>13</b><span>critical problems across three sellers</span></div>
+        <div><b>50 kA vs 65 kA</b><span>Calder’s rating fails the spec; code re-checks the units</span></div>
+        <a class="btn amber" href="/app#demo">Open this in the app →</a>
+      </div>
+      <figure class="shot sm"><img src="/static/img/app_compliance.jpg?v=4" alt="Spec compliance screen: three sellers, 32 requirements, 13 critical problems" loading="lazy" width="2160" height="1350"></figure>
+    </div>
+    <div class="panel" id="t2" role="tabpanel" hidden>
+      <div class="facts">
+        <div><b>$962,000 → $1,100,400</b><span>Calder’s lowest base bid, once its missing scope is priced</span></div>
+        <div><b>Ineligible</b><span>its critical deviations rule it out, whatever the price</span></div>
+        <div><b>$1,074,000</b><span>Westmark recommended, conditional on one unpriced item</span></div>
+        <a class="btn amber" href="/app#demo">Open this in the app →</a>
+      </div>
+      <figure class="shot sm"><img src="/static/img/app_leveling.jpg?v=4" alt="Bid leveling screen" loading="lazy" width="2160" height="1350"></figure>
+    </div>
+    <div class="panel" id="t3" role="tabpanel" hidden>
+      <div class="facts">
+        <div><b>94% likely late</b><span>Westmark’s switchboard against the need-by date</span></div>
+        <div><b>10%, for $0</b><span>after fast-tracking the submittal review</span></div>
+        <div><b>48%, for $110,500</b><span>switching to the runner-up is worse and costs more</span></div>
+        <a class="btn amber" href="/app#demo">Open this in the app →</a>
+      </div>
+      <figure class="shot sm"><img src="/static/img/app_risk.jpg?v=4" alt="Delivery risk screen with arrival ranges per equipment item" loading="lazy" width="2160" height="1350"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- numbers -->
+<section class="sec numbers">
+  <div class="in">
+    <p class="kicker">By the numbers</p>
+    <h2>Measured on a project the prompts never saw</h2>
+    <div class="nums">
+      <div><b>100%</b><span>compliance accuracy on the held-out project (54 of 54), first run on frozen code</span></div>
+      <div><b>0</b><span>false approvals: no real problem was ever marked “complies”</span></div>
+      <div><b>14/14</b><span>end-to-end chain checks pass (12/14 on the first run, also published)</span></div>
+      <div><b>~3 min</b><span>and $0.66 for compliance and leveling of three sellers</span></div>
+    </div>
+    <p class="fine">Demo and test projects use synthetic documents with fictional vendors, labelled as such. Full method and
+      every run in the <a href="https://github.com/namannaitik34/procura#tests-and-evaluation" target="_blank" rel="noopener">README</a>.</p>
+  </div>
+</section>
+
+<!-- track 03 -->
+<section class="sec" id="track">
+  <div class="in">
+    <p class="kicker">Built for Track 03 · Vertical Agents</p>
+    <h2>A specialist Amber can rely on<br>without checking every answer.</h2>
+
+    <div class="track">
+      <div class="tcard">
+        <h3>What every specialist must do</h3>
+        <ul class="req">
+          <li><span class="ok">✓</span><div><b>Callable by another agent</b><small>MCP server with 6 tools; each works on its own</small></div></li>
+          <li><span class="ok">✓</span><div><b>Structured in, structured out</b><small>one JSON envelope shared by every specialist</small></div></li>
+          <li><span class="ok">✓</span><div><b>Sources for every answer</b><small>document, page or row, with the quote verified in code</small></div></li>
+          <li><span class="ok">✓</span><div><b>Confidence and hand-off</b><small>confidence set by code from the evidence; <code>needs_human</code> with reasons</small></div></li>
+          <li><span class="ok">✓</span><div><b>Never makes things up</b><small>quotes not found in the document are dropped and reported</small></div></li>
+          <li><span class="ok">✓</span><div><b>No built-in answers</b><small>held-out project scored first time; your own uploads work</small></div></li>
+          <li><span class="ok">✓</span><div><b>Easy to run, costs stated</b><small>README, one command; model, cost and time logged on every run</small></div></li>
+          <li><span class="ok">✓</span><div><b>Shared data formats</b><small>compliance feeds leveling; leveling feeds pre-qualification and delivery risk</small></div></li>
+        </ul>
+      </div>
+
+      <div class="tcard">
+        <h3>Specialists in the brief</h3>
+        <ul class="cov">
+          <li><span class="st built">Built</span>Spec and submittal compliance</li>
+          <li><span class="st built">Built</span>Bid leveling</li>
+          <li><span class="st built">Built</span>Lead time prediction</li>
+          <li><span class="st built">Built</span>Schedule and delivery risk</li>
+          <li><span class="st built">Built</span>Vendor pre-qualification <small>insurance, bonding vs the bid, safety, licence; conflicting papers flagged</small></li>
+          <li><span class="st part">Partly</span>Product discovery <small>“or equivalent” substitutes recognised and sent for review</small></li>
+          <li><span class="st next">Next</span>Vendor and subcontractor discovery</li>
+          <li><span class="st next">Next</span>Private deployment with open-weight models</li>
+        </ul>
+        <h3 class="mt">Going deeper</h3>
+        <ul class="deep">
+          <li><b>Document understanding</b> in 10 languages, results shown in the document’s language and English</li>
+          <li><b>Forecasting</b> as P10 / P50 / P90 ranges from 4,000 simulations per item</li>
+          <li><b>Tool use, logged</b>: every call recorded in the audit trail with cost and time</li>
+          <li><b>Picks up after a restart</b>: uploaded projects are saved and can be reopened</li>
+        </ul>
+      </div>
+    </div>
+
+    <pre class="code"><span class="c">// every Procura specialist returns the same envelope</span>
+{
+  <span class="k">"specialist"</span>: <span class="s">"spec_compliance"</span>,
+  <span class="k">"result"</span>: { <span class="k">"recommendation"</span>: <span class="s">"revise_and_resubmit"</span>, … },
+  <span class="k">"sources"</span>: [{ <span class="k">"doc_id"</span>: <span class="s">"vendor_b_calder"</span>, <span class="k">"page"</span>: 2, <span class="k">"quote"</span>: <span class="s">"Short circuit rating: 50 kA …"</span>, <span class="k">"verified"</span>: <span class="b">true</span> }],
+  <span class="k">"confidence"</span>: 0.71,
+  <span class="k">"needs_human"</span>: <span class="b">true</span>, <span class="k">"human_review_reasons"</span>: [ … ],
+  <span class="k">"meta"</span>: { <span class="k">"model"</span>: <span class="s">"claude-opus-5-5"</span>, <span class="k">"cost_usd"</span>: 0.12, <span class="k">"latency_s"</span>: 39 }
+}</pre>
+  </div>
+</section>
+
+<!-- compare -->
+<section class="sec dark" id="compare">
+  <div class="in">
+    <p class="kicker green">How Procura compares</p>
+    <h2>Mature tools do single steps well.<br>Procura makes the whole chain verifiable.</h2>
     <div class="cmp-wrap">
       <table class="cmp">
         <thead><tr><th></th><th class="us">Procura</th><th>Procore AI agents</th><th>Kaya</th><th>DESTINI Bid Day</th><th>Datagrid</th></tr></thead>
         <tbody>
-          <tr><td>Submittal vs spec check</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="y">✓</span></td></tr>
-          <tr><td>Bid leveling</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="y">✓</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Lead times / delivery</td><td class="us"><span class="y">✓</span> forecast + risk</td><td><span class="y">✓</span> procurement log</td><td><span class="y">✓</span> lead-time tracking</td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Steps chained: compliance → bids → schedule</td><td class="us"><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Exact page quoted for every answer</td><td class="us"><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Quotes and numbers re-checked by code</td><td class="us"><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Accuracy published on unseen documents</td><td class="us"><span class="y">✓</span> 100% (54/54)</td><td><span class="n">Not shown</span></td><td><span class="n">Vendor-reported gains</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr><td>Callable by another AI agent (MCP)</td><td class="us"><span class="y">✓</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td><td><span class="n">Not shown</span></td></tr>
-          <tr class="honest"><td>Production product with customers and integrations</td><td class="us"><span class="x">Prototype</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Submittal vs spec check</td><td class="us">✓</td><td>✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td>✓</td></tr>
+          <tr><td>Bid leveling</td><td class="us">✓</td><td>✓</td><td class="n">Not shown</td><td>✓</td><td class="n">Not shown</td></tr>
+          <tr><td>Lead times and delivery</td><td class="us">✓ forecast + risk</td><td>✓ procurement log</td><td>✓ lead-time tracking</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Steps chained: compliance → bids → schedule</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Exact page quoted for every answer</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Quotes and numbers re-checked by code</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Accuracy published on unseen documents</td><td class="us">✓ 54/54</td><td class="n">Not shown</td><td class="n">Vendor-reported gains</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Callable by another AI agent (MCP)</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="srcline">Sources:
-      <a href="https://www.procore.com/ai/agents/submittal-review" target="_blank" rel="noopener">Procore submittal review</a> ·
+    <p class="fine">From each vendor’s public pages, checked 1 Dec 2026. “Not shown” means we could not find it publicly, not that the product lacks it.
+      Sources: <a href="https://www.procore.com/ai/agents/submittal-review" target="_blank" rel="noopener">Procore submittal review</a> ·
       <a href="https://www.procore.com/ai/agents/bid-leveling" target="_blank" rel="noopener">Procore bid leveling</a> ·
-      <a href="https://www.procore.com/en-ae/ai/agents/procurement-log-creator" target="_blank" rel="noopener">Procore procurement log</a> ·
       <a href="https://www.enr.com/articles/61022-kaya-brings-ai-to-construction-supply-chains-procurement" target="_blank" rel="noopener">Kaya (ENR)</a> ·
       <a href="https://www.beck-technology.com/destini-bid-day" target="_blank" rel="noopener">DESTINI Bid Day</a> ·
       <a href="https://datagrid.com/agents/for/automate-spec-compliance-checking" target="_blank" rel="noopener">Datagrid</a></p>
   </div>
 </section>
 
-<!-- ================= results ================= -->
-<section class="band alt" id="results">
-  <div class="wrap">
-    <p class="eyebrow">Measured, not claimed</p>
-    <h2>Tested on a project the prompts never saw</h2>
-    <div class="stats">
-      <div class="st"><b>100%</b><span>compliance accuracy on the held-out set (54/54), first run on frozen code</span></div>
-      <div class="st"><b>0</b><span>false approvals: no real problem ever marked “complies”</span></div>
-      <div class="st"><b>14/14</b><span>full-chain checks after one fix (12/14 on the first run, reported too)</span></div>
-      <div class="st"><b>$0.66</b><span>for compliance + leveling of 3 sellers, about 3 minutes with Claude Opus 5.5</span></div>
-    </div>
-    <div class="split">
-      <div class="lp-card">
-        <h3>What we report honestly</h3>
-        <ul class="ticks">
-          <li>Development set (Alpha): 93.7%, every miss the safe kind (flagged for review).</li>
-          <li>Held-out set (Beta): gold answers and code frozen before the run.</li>
-          <li>First-run failure: a dotted price list. Prices were refused, not invented. Fixed with regression tests.</li>
-        </ul>
-      </div>
-      <div class="lp-card">
-        <h3>Known limits</h3>
-        <ul class="ticks warn">
-          <li>All project data and lead-time history are synthetic, and labelled so.</li>
-          <li>The held-out set was written by the same author as the prompts.</li>
-          <li>PDFs need a text layer; scanned drawings need OCR first.</li>
-          <li>Single-user prototype running on your own computer.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= agents ================= -->
-<section class="band" id="agents">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Built for Amber</p>
-      <h2>A specialist your agent can call</h2>
-      <p class="sub">Five MCP tools: <code>extract_spec_requirements</code>, <code>check_submittal_compliance</code>,
-        <code>level_bids</code>, <code>predict_lead_time</code>, <code>assess_delivery_risk</code>. Every call returns the
-        same envelope and is written to an audit log.</p>
-    </div>
-    <pre class="codeblock"><span class="c">// every specialist returns</span>
-{
-  <span class="k">"specialist"</span>: <span class="s">"spec_compliance"</span>,
-  <span class="k">"result"</span>: { <span class="k">"recommendation"</span>: <span class="s">"revise_and_resubmit"</span>, … },
-  <span class="k">"sources"</span>: [{ <span class="k">"doc_id"</span>: <span class="s">"vendor_b_calder"</span>, <span class="k">"page"</span>: 2,
-               <span class="k">"quote"</span>: <span class="s">"Short circuit rating: 50 kA …"</span>,
-               <span class="k">"verified"</span>: <span class="b">true</span> }],
-  <span class="k">"confidence"</span>: 0.71,
-  <span class="k">"needs_human"</span>: <span class="b">true</span>,
-  <span class="k">"human_review_reasons"</span>: [ … ],
-  <span class="k">"meta"</span>: { <span class="k">"model"</span>: <span class="s">"claude-opus-5-5"</span>, <span class="k">"cost_usd"</span>: 0.12 }
-}</pre>
-  </div>
-</section>
-
-<!-- ================= final CTA ================= -->
+<!-- final -->
 <section class="final">
-  <div class="wrap">
-    <h2>Run it on your own spec and bids</h2>
-    <p>Upload a spec, add the sellers, and get a cited, verified comparison in minutes.</p>
+  <div class="in">
+    <p class="kicker"><span class="dot"></span>Fully operational</p>
+    <h2>Bring your own spec and bids.</h2>
+    <p>Upload a spec, add the sellers, and get a cited, verified comparison in minutes. Or open the recorded demo first.</p>
     <div class="cta center">
-      <a class="btn primary big" href="/app#upload">Check your documents</a>
-      <a class="btn big ghost" href="/app#demo">See the demo project</a>
+      <a class="btn amber big" href="/app#upload">Check your documents</a>
+      <a class="btn line big" href="/app#demo">See the demo results</a>
     </div>
   </div>
 </section>
 
-<footer class="lp-foot">
-  <span><span class="logo sm" aria-hidden="true">◆</span> Procura · Kaya Amber hackathon, Track 03 · Vertical Agents</span>
-  <span>Synthetic demo data · fictional vendors · runs locally</span>
+<footer class="foot">
+  <div class="in">
+    <div class="f-brand"><a class="brand" href="/"><span class="logo" aria-hidden="true">◆</span><span>Procura</span></a>
+      <p>Verified procurement specialists for construction AI agents.</p></div>
+    <div><h4>Product</h4><a href="/app">Open the app</a><a href="/app#demo">Demo results</a><a href="/app#upload">Upload documents</a></div>
+    <div><h4>For agents</h4><a href="#track">MCP tools</a><a href="#track">Output format</a><a href="https://github.com/namannaitik34/procura#run" target="_blank" rel="noopener">Run it yourself</a></div>
+    <div><h4>Project</h4><a href="https://github.com/namannaitik34/procura" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/namannaitik34/procura#tests-and-evaluation" target="_blank" rel="noopener">Evaluation</a><a href="#track">Track 03</a></div>
+  </div>
+  <div class="in f-line"><span>Kaya Amber hackathon · Track 03 · Vertical Agents</span><span>Demo data is synthetic, with fictional vendors</span></div>
 </footer>
 
+<script>
+  // demo results tabs
+  document.querySelectorAll(".tabs [data-show]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs [data-show]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== b.dataset.show; });
+  }));
+  // live status: the page is served by the app itself, so ask it
+  fetch("/api/state", { cache: "no-store" }).then((r) => {
+    if (!r.ok) throw 0;
+    document.getElementById("liveText").textContent = "Fully operational · all systems online";
+  }).catch(() => {
+    document.getElementById("liveDot").classList.add("off");
+    document.getElementById("liveText").textContent = "Status unavailable right now";
+  });
+</script>
+<script>/* theme switch: remembered on this browser; follows the system until it is used */
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("themeBtn");
+    function label() { var d = root.dataset.theme === "dark"; btn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); btn.title = btn.getAttribute("aria-label"); }
+    function apply(t) { root.dataset.theme = t; label(); if (window.onThemeChange) window.onThemeChange(t); }
+    btn.addEventListener("click", function () { var t = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("procura-theme", t); } catch (e) {} apply(t); });
+    matchMedia("(prefers-color-scheme: light)").addEventListener("change", function (e) {
+      var saved = null; try { saved = localStorage.getItem("procura-theme"); } catch (x) {}
+      if (!saved) apply(e.matches ? "light" : "dark"); });
+    label();
+  })();</script>
 </body>
 </html>

@@ -1,0 +1,688 @@
+{
+  "specialist": "vendor_prequalification",
+  "version": "0.1.0",
+  "result": {
+    "vendor_id": "vendor_c_westmark",
+    "vendor": "Westmark Switchgear Co.",
+    "as_of": "2026-11-26",
+    "required_through": "2027-12-31",
+    "bid_total_usd": 1074000.0,
+    "findings": [
+      {
+        "criterion": {
+          "crit_id": "Q-LIC-1",
+          "category": "licensing",
+          "text": "Business registration or licence in force",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LIC-1",
+            "row": null,
+            "url": null,
+            "quote": "Business registration or licence in force",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "WSG-883104, valid",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Contractor licence no. WSG-883104, valid.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The supplier declares contractor licence WSG-883104 as valid. No expiry date is given.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-1",
+          "category": "insurance",
+          "text": "General liability insurance, each occurrence",
+          "kind": "money",
+          "operator": ">=",
+          "value": "2,000,000 USD",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-1",
+            "row": null,
+            "url": null,
+            "quote": "General liability insurance, each occurrence",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "$2,000,000",
+        "required_value": "2,000,000 USD",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Each occurrence $2,000,000 / General aggregate $4,000,000",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "General liability is $2,000,000 each occurrence, which meets the $2,000,000 minimum. Check: stated 2,000,000 >= required 2,000,000 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-2",
+          "category": "insurance",
+          "text": "Insurance stays in force through delivery and warranty start",
+          "kind": "date",
+          "operator": ">=",
+          "value": "{required_through}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-2",
+            "row": null,
+            "url": null,
+            "quote": "Insurance stays in force through delivery and warranty start",
+            "verified": true
+          }
+        },
+        "status": "expires_early",
+        "stated_value": "2027-03-31",
+        "required_value": "2027-12-31",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Commercial general liability | 04/01/2026 to 03/31/2027",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The general liability policy expires on 2027-03-31, before the required 2027-12-31. Renewal evidence would be needed. Check: expires 2027-03-31, before it must stay in force (2027-12-31). A renewed certificate is needed before award.",
+        "needs_human": true
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-3",
+          "category": "insurance",
+          "text": "Workers' compensation / employer's liability cover",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-3",
+            "row": null,
+            "url": null,
+            "quote": "Workers' compensation / employer's liability cover",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Statutory / $1,000,000 each accident",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation and employers liability | 04/01/2026 to 03/31/2027 | Statutory / $1,000,000 each accident",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Workers' compensation (statutory) and employer's liability ($1,000,000 each accident) cover is in force until 2027-03-31.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-BND-1",
+          "category": "bonding",
+          "text": "Single-project bonding capacity covers the bid",
+          "kind": "money",
+          "operator": ">=",
+          "value": "{bid_total}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-BND-1",
+            "row": null,
+            "url": null,
+            "quote": "Single-project bonding capacity covers the bid",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "$1,500,000",
+        "required_value": "1,074,000.00",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Pioneer Surety Corp. confirms single project bonding capacity for Westmark Switchgear Co., Inc. of $1,500,000, with an aggregate program of $6,000,000.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The surety confirms single-project bonding capacity of $1,500,000, which exceeds the required 1,074,000.00. Check: stated 1,500,000 >= required 1,074,000 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-1",
+          "category": "safety",
+          "text": "Experience modification rate (EMR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "1.0",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-1",
+            "row": null,
+            "url": null,
+            "quote": "Experience modification rate (EMR), latest year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "0.91",
+        "required_value": "1.0",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "EMR (2026): 0.91.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 2026 EMR is 0.91, which is within the 1.0 maximum. It is stated only in the questionnaire, with no carrier letter to confirm it. Check: stated 0.91 <= required 1 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-2",
+          "category": "safety",
+          "text": "Total recordable incident rate (TRIR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "3.0",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-2",
+            "row": null,
+            "url": null,
+            "quote": "Total recordable incident rate (TRIR), latest year",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "stated_value": null,
+        "required_value": "3.0",
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "No TRIR figure is given anywhere in the documents.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-1",
+          "category": "experience",
+          "text": "Years in business",
+          "kind": "duration",
+          "operator": ">=",
+          "value": "5 years",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-1",
+            "row": null,
+            "url": null,
+            "quote": "Years in business",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "22 years",
+        "required_value": "5 years",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Established 2004 (22 years in business).",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The company has 22 years in business, which exceeds the 5-year minimum. Check: submitted 22 years (1147.93) >= required 5 years (260.893) -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-2",
+          "category": "experience",
+          "text": "Similar projects completed in the last 5 years",
+          "kind": "number",
+          "operator": ">=",
+          "value": "3",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-2",
+            "row": null,
+            "url": null,
+            "quote": "Similar projects completed in the last 5 years",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "4 projects",
+        "required_value": "3",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Similar 4000 A switchboard projects in the last five years: 4, listed in the attached reference sheet.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Four similar projects in the last five years meets the minimum of 3. The reference sheet itself is not included in the package. Check: stated 4 >= required 3 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-FIN-1",
+          "category": "financial",
+          "text": "Audited or reviewed financial statements, latest fiscal year",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-FIN-1",
+            "row": null,
+            "url": null,
+            "quote": "Audited or reviewed financial statements, latest fiscal year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Reviewed financial statements, fiscal year 2025",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Reviewed financial statements for fiscal year 2025 are enclosed.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Reviewed financial statements for FY2025 are stated to be enclosed.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-LEG-1",
+          "category": "legal",
+          "text": "Signed declaration: not debarred, suspended or sanctioned",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LEG-1",
+            "row": null,
+            "url": null,
+            "quote": "Signed declaration: not debarred, suspended or sanctioned",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Signed declaration, T. Morales, 2026-11-14",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_c_westmark",
+            "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Westmark Switchgear Co., Inc. declares that it is not debarred, suspended or sanctioned by any public authority. Signed: T. Morales, President, 2026-11-14.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A declaration of non-debarment, signed by the President, is provided.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "meets": 9,
+      "fails": 0,
+      "missing": 1,
+      "expires_early": 1,
+      "needs_review": 0
+    },
+    "decision": "conditional",
+    "decision_reasons": [
+      "Missing, or lapses too soon: Insurance stays in force through delivery and warranty start.",
+      "Minor (not required for award): Total recordable incident rate (TRIR), latest year."
+    ],
+    "document_requests": [
+      "Westmark Switchgear Co.: send a renewed certificate for 'Insurance stays in force through delivery and warranty start' in force through 2027-12-31 (the current one runs to 2027-03-31).",
+      "Westmark Switchgear Co.: provide evidence of 'Total recordable incident rate (TRIR), latest year' (required: <= 3.0)."
+    ],
+    "award_check": "The recommended award to Westmark Switchgear Co. cannot be made yet: pre-qualification is conditional. Missing, or lapses too soon: Insurance stays in force through delivery and warranty start."
+  },
+  "sources": [
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LIC-1",
+      "row": null,
+      "url": null,
+      "quote": "Business registration or licence in force",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-1",
+      "row": null,
+      "url": null,
+      "quote": "General liability insurance, each occurrence",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-2",
+      "row": null,
+      "url": null,
+      "quote": "Insurance stays in force through delivery and warranty start",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-3",
+      "row": null,
+      "url": null,
+      "quote": "Workers' compensation / employer's liability cover",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-BND-1",
+      "row": null,
+      "url": null,
+      "quote": "Single-project bonding capacity covers the bid",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-1",
+      "row": null,
+      "url": null,
+      "quote": "Experience modification rate (EMR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-2",
+      "row": null,
+      "url": null,
+      "quote": "Total recordable incident rate (TRIR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-1",
+      "row": null,
+      "url": null,
+      "quote": "Years in business",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-2",
+      "row": null,
+      "url": null,
+      "quote": "Similar projects completed in the last 5 years",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-FIN-1",
+      "row": null,
+      "url": null,
+      "quote": "Audited or reviewed financial statements, latest fiscal year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LEG-1",
+      "row": null,
+      "url": null,
+      "quote": "Signed declaration: not debarred, suspended or sanctioned",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Contractor licence no. WSG-883104, valid.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Each occurrence $2,000,000 / General aggregate $4,000,000",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Commercial general liability | 04/01/2026 to 03/31/2027",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation and employers liability | 04/01/2026 to 03/31/2027 | Statutory / $1,000,000 each accident",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Pioneer Surety Corp. confirms single project bonding capacity for Westmark Switchgear Co., Inc. of $1,500,000, with an aggregate program of $6,000,000.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "EMR (2026): 0.91.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Established 2004 (22 years in business).",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Similar 4000 A switchboard projects in the last five years: 4, listed in the attached reference sheet.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Reviewed financial statements for fiscal year 2025 are enclosed.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_c_westmark",
+      "doc_title": "Westmark Switchgear Co. - Supplier Pre-qualification Package (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Westmark Switchgear Co., Inc. declares that it is not debarred, suspended or sanctioned by any public authority. Signed: T. Morales, President, 2026-11-14.",
+      "verified": true
+    }
+  ],
+  "confidence": 0.86,
+  "needs_human": true,
+  "human_review_reasons": [
+    "The recommended award to Westmark Switchgear Co. cannot be made yet: pre-qualification is conditional. Missing, or lapses too soon: Insurance stays in force through delivery and warranty start.",
+    "Q-INS-2 (Insurance stays in force through delivery and warranty start): expires_early, confidence 0.95",
+    "Decision 'conditional' affects who can be awarded; a person signs it off."
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 2515,
+    "output_tokens": 2040,
+    "cost_usd": 0.0509,
+    "latency_s": 15.97,
+    "llm_calls": 1,
+    "started_at": "2026-12-04T18:42:18.354992+00:00"
+  },
+  "run_id": "20261204T184218Z-837a38"
+}

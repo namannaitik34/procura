@@ -8,7 +8,7 @@ param([ValidateSet("alpha", "beta")][string]$Set = "alpha")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
-# Some host apps (for example the Claude desktop app's terminal) set ANTHROPIC_BASE_URL to their own proxy,
+# Some host apps set ANTHROPIC_BASE_URL to their own proxy,
 # which rejects a normal API key with 401 "Invalid bearer token". Talk to the Anthropic API directly.
 if ($env:ANTHROPIC_BASE_URL) {
     Write-Host "Ignoring ANTHROPIC_BASE_URL set by the host shell; using the Anthropic API directly." -ForegroundColor Yellow
@@ -27,7 +27,7 @@ $k = $env:ANTHROPIC_API_KEY.Trim().Trim('"').Trim("'")
 $env:ANTHROPIC_API_KEY = $k
 $kind = if ($k.StartsWith("sk-ant-api") -or $k.StartsWith("sk-ant-usr")) { "ok" }
         elseif ($k.StartsWith("apikey_")) { "That is the key's ID from the Console list, not the key itself." }
-        elseif ($k.StartsWith("sk-ant-oat")) { "That is an OAuth token (for example from Claude Code), not an API key." }
+        elseif ($k.StartsWith("sk-ant-oat")) { "That is an OAuth token, not an API key." }
         elseif ($k.StartsWith("sk-ant-admin")) { "That is an Admin API key; it cannot call models." }
         else { "That does not look like an Anthropic API key." }
 $prefix = @("sk-ant-api", "sk-ant-usr", "sk-ant-oat", "sk-ant-admin", "apikey_") | Where-Object { $k.StartsWith($_) } | Select-Object -First 1

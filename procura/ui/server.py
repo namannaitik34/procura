@@ -12,7 +12,7 @@ project, and each seller their submittal and bid. Uploads are saved under upload
 
 Hosting safely:
   * Each browser gets its own session (a cookie), so one visitor's uploads and runs are never shown to another.
-  * If PROCURA_ACCESS_CODE is set, uploads and live Claude runs need that code; the home page, the recorded demo and
+  * If PROCURA_ACCESS_CODE is set, uploads and live model runs need that code; the home page, the recorded demo and
     the document viewer stay public. Without it (the local default) everything is open.
   * Serves only the documents listed in the visitor's current project.
 """
@@ -40,6 +40,8 @@ from starlette.staticfiles import StaticFiles
 
 from .. import api
 from ..ingest import load_document
+from ..specialists import compliance as comp
+from ..tables import read_csv
 from .links import fetch_link
 from .uploads import MAX_BYTES, UploadError, UploadStore
 
@@ -66,15 +68,35 @@ class Session:
         self.compliance: dict[str, dict] = {}
         self.leveling: dict | None = None
         self.risk: dict | None = None
+        self.prequal: dict[str, dict] = {}  # vendor_id -> pre-qualification Envelope
         self.requirements: dict | None = None  # shared requirement-extraction run, when recorded
+        self.leveling_stale = False  # compliance changed after bid leveling ran
         self.docs = self._doc_index()
+
+    # ---- buyer-added requirements ----
+    @property
+    def buyer_reqs(self) -> list[dict]:
+        return self.project.setdefault("buyer_requirements", [])
+
+    def pending_buyer(self) -> dict[str, list[str]]:
+        """Per seller with results: buyer requirements not checked yet."""
+        want = [r["req_id"] for r in self.buyer_reqs]
+        out = {}
+        for vid, env in self.compliance.items():
+            have = {f["requirement"]["req_id"] for f in env.get("result", {}).get("findings", [])}
+            missing = [r for r in want if r not in have]
+            if missing:
+                out[vid] = missing
+        return out
 
     def path(self, rel: str) -> str:
         return str(ROOT / rel)
 
     def _doc_index(self) -> dict[str, str]:
         p = self.project
-        rels = [p["spec"]] + [v[k] for v in p["vendors"] for k in ("submittal", "bid") if v.get(k)]
+        rels = [p["spec"]] + [v[k] for v in p["vendors"] for k in ("submittal", "bid", "prequal") if v.get(k)]
+        if any(v.get("prequal") for v in p["vendors"]):
+            rels.append(p.get("prequal_criteria") or "data/reference/prequal_criteria.json")
         rels += [p[k] for k in ("schedule", "procurement_log", "checklist") if p.get(k)]
         if p.get("schedule"):
             rels += ["data/reference/lead_time_history.csv", "data/reference/submittal_cycles.csv"]
@@ -86,13 +108,16 @@ class Session:
         return {
             "project": p, "mode": self.mode, "has_key": bool(os.getenv("ANTHROPIC_API_KEY")),
             "model": os.getenv("PROCURA_MODEL", "claude-opus-5-5"),
-            "compliance": self.compliance, "leveling": self.leveling, "risk": self.risk,
+            "compliance": self.compliance, "leveling": self.leveling, "risk": self.risk, "prequal": self.prequal,
             "requirements": self.requirements,
             "documents": sorted(self.docs),
             "source": p.get("source", "demo"),
             "locked": not self.unlocked,
+            "buyer_requirements": self.buyer_reqs, "pending_buyer": self.pending_buyer(),
+            "leveling_stale": self.leveling_stale,
             "can": {"replay": bool(p.get("snapshot")), "compliance": bool(p["vendors"]),
-                    "leveling": bool(p.get("checklist") and bids), "risk": bool(p.get("schedule"))},
+                    "leveling": bool(bids), "risk": bool(p.get("schedule")),
+                    "prequal": any(v.get("prequal") for v in p["vendors"])},
         }
 
     def run_risk(self) -> dict:
@@ -170,8 +195,8 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         async def handler(request: Request) -> Response:
             sid, s = sessions.get(request.cookies.get(COOKIE, ""))
             if guarded and not s.unlocked:
-                resp: Response = JSONResponse({"error": "Enter the access code to upload documents or run Claude "
-                                                        "live. The recorded demo is open to everyone.",
+                resp: Response = JSONResponse({"error": "Enter the access code to upload documents or run "
+                                                        "live checks. The recorded demo is open to everyone.",
                                                "locked": True}, status_code=403)
             else:
                 resp = await fn(request, s)
@@ -208,17 +233,20 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         rel = s.docs.get(doc_id)
         if rel is None:
             return JSONResponse({"error": f"unknown document '{doc_id}'"}, status_code=404)
-        if rel.endswith((".csv", ".json")):
-            text = (ROOT / rel).read_text(encoding="utf-8")
+        if rel.endswith(".csv"):
+            header, rows = read_csv(ROOT / rel)  # any encoding, comma or semicolon separated
             return JSONResponse({"doc_id": doc_id, "title": Path(rel).name, "kind": "table",
-                                 "pages": [text]})
+                                 "header": header, "rows": rows})
+        if rel.endswith(".json"):
+            text = json.dumps(json.loads((ROOT / rel).read_text(encoding="utf-8")), indent=2, ensure_ascii=False)
+            return JSONResponse({"doc_id": doc_id, "title": Path(rel).name, "kind": "text", "pages": [text]})
         d = load_document(ROOT / rel)
         return JSONResponse({"doc_id": doc_id, "title": d.title, "kind": "text", "pages": d.pages,
                              "source_url": s.project.get("links", {}).get(doc_id)})
 
     async def replay(_: Request, s: Session):
         if not s.project.get("snapshot"):
-            return JSONResponse({"error": "This project has no recorded run. Use Run live with Claude."},
+            return JSONResponse({"error": "This project has no recorded run. Use Run live."},
                                 status_code=400)
         snap = ROOT / s.project["snapshot"]["dir"]
         with s.lock:
@@ -228,6 +256,8 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.leveling = json.loads((snap / "leveling.json").read_text(encoding="utf-8"))
             req = snap / "requirements.json"
             s.requirements = json.loads(req.read_text(encoding="utf-8")) if req.exists() else None
+            s.prequal = {v["vendor_id"]: json.loads(f.read_text(encoding="utf-8")) for v in s.project["vendors"]
+                         if (f := snap / f"prequal_{v['vendor_id']}.json").exists()}
             s.mode = "replay"
             await run_in_threadpool(s.run_risk)
         return JSONResponse(s.state())
@@ -235,6 +265,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
     async def reset(_: Request, s: Session):
         with s.lock:
             s.compliance, s.leveling, s.risk, s.requirements, s.mode = {}, None, None, None, "live"
+            s.prequal = {}
         return JSONResponse(s.state())
 
     def _need_key():
@@ -250,13 +281,93 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         v = next((x for x in s.project["vendors"] if x["vendor_id"] == body.get("vendor_id")), None)
         if v is None:
             return JSONResponse({"error": "unknown vendor"}, status_code=400)
-        # Reuse the requirement list across vendors so every vendor is scored on the same list.
-        reqs = next((c["result"]["requirements_used"] for c in s.compliance.values()
+        # Reuse the spec requirement list across vendors so every vendor is scored on the same list,
+        # and add the buyer's own requirements as they stand now.
+        used = next((c["result"]["requirements_used"] for c in s.compliance.values()
                      if "requirements_used" in c.get("result", {})), None)
-        out = await run_in_threadpool(api.run_compliance, s.path(s.project["spec"]), [s.path(v["submittal"])],
-                                      v["vendor_id"], s.project["package"], reqs)
+        spec_reqs = [r for r in (used or []) if r.get("origin", "spec") == "spec"]
+        buyer = list(s.buyer_reqs)
+        reqs = spec_reqs + buyer if spec_reqs else None
+        spec_path, subs = s.path(s.project["spec"]), [s.path(v["submittal"])]
+        elig = bool(s.project.get("check_eligibility"))
+        started = s.project
+        out = await run_in_threadpool(api.run_compliance, spec_path, subs, v["vendor_id"], s.project["package"], reqs,
+                                      None, elig)
+        if reqs is None and buyer:  # first seller: the spec was just read; now check the buyer's additions too
+            extra = await run_in_threadpool(api.run_compliance, spec_path, subs, v["vendor_id"],
+                                            s.project["package"], buyer)
+            out = comp.merge_findings(out, extra)
+        if s.project is not started:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."}, status_code=409)
         out["result"]["requirements_used"] = [f["requirement"] for f in out["result"]["findings"]]
         s.compliance[v["vendor_id"]] = out
+        s.mode = "live"
+        return JSONResponse(s.state())
+
+    # ---------- buyer-added requirements ----------
+    OPERATORS = {">=", "<=", "==", "present", "text"}
+
+    def _save_project(s: Session):
+        if s.project.get("source") == "upload":
+            store.save(s.project)
+
+    async def add_requirement(request: Request, s: Session):
+        b = await request.json()
+        attribute = str(b.get("attribute", "")).strip()[:80]
+        text = " ".join(str(b.get("text", "")).split())[:400]
+        op = str(b.get("operator", "text"))
+        value = str(b.get("value", "") or "").strip()[:60] or None
+        if len(text) < 5:
+            return JSONResponse({"error": "Describe the requirement in a few words."}, status_code=400)
+        if op not in OPERATORS:
+            return JSONResponse({"error": "Unknown comparison."}, status_code=400)
+        if op in {">=", "<=", "=="} and not value:
+            return JSONResponse({"error": "Give the value to compare against, with its unit (e.g. 5 years)."},
+                                status_code=400)
+        with s.lock:
+            if len(s.buyer_reqs) >= 20:
+                return JSONResponse({"error": "Up to 20 buyer-added requirements per project."}, status_code=400)
+            n = max([int(r["req_id"].split("-")[1]) for r in s.buyer_reqs] or [0]) + 1
+            r = comp.buyer_requirement(n, attribute=attribute or text[:40], text=text, operator=op, value=value,
+                                       critical=bool(b.get("critical")),
+                                       added_at=time.strftime("%Y-%m-%d %H:%M"))
+            s.buyer_reqs.append(r.model_dump(mode="json"))
+            _save_project(s)
+        return JSONResponse(s.state())
+
+    async def remove_requirement(request: Request, s: Session):
+        rid = str((await request.json()).get("req_id", ""))
+        with s.lock:
+            if not any(r["req_id"] == rid for r in s.buyer_reqs):
+                return JSONResponse({"error": "Unknown requirement."}, status_code=400)
+            s.project["buyer_requirements"] = [r for r in s.buyer_reqs if r["req_id"] != rid]
+            for vid, env in list(s.compliance.items()):
+                if any(f["requirement"]["req_id"] == rid for f in env["result"]["findings"]):
+                    s.compliance[vid] = comp.drop_findings(env, {rid})
+                    s.leveling_stale = s.leveling is not None
+            _save_project(s)
+        return JSONResponse(s.state())
+
+    async def run_buyer_checks(request: Request, s: Session):
+        """Check only the buyer requirements a seller has not been checked against yet."""
+        if (err := _need_key()) is not None:
+            return err
+        vid = str((await request.json()).get("vendor_id", ""))
+        v = next((x for x in s.project["vendors"] if x["vendor_id"] == vid), None)
+        if v is None or vid not in s.compliance:
+            return JSONResponse({"error": "Run the compliance check for this seller first."}, status_code=400)
+        todo = set(s.pending_buyer().get(vid, []))
+        if not todo:
+            return JSONResponse(s.state())
+        reqs = [r for r in s.buyer_reqs if r["req_id"] in todo]
+        extra = await run_in_threadpool(api.run_compliance, s.path(s.project["spec"]), [s.path(v["submittal"])],
+                                        vid, s.project["package"], reqs)
+        if vid not in s.compliance:  # the project changed (or results were reset) meanwhile
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."}, status_code=409)
+        merged = comp.merge_findings(s.compliance[vid], extra)
+        merged["result"]["requirements_used"] = [f["requirement"] for f in merged["result"]["findings"]]
+        s.compliance[vid] = merged
+        s.leveling_stale = s.leveling is not None
         s.mode = "live"
         return JSONResponse(s.state())
 
@@ -265,11 +376,50 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             return err
         p = s.project
         bids = [{"vendor_id": v["vendor_id"], "bid_path": s.path(v["bid"])} for v in p["vendors"] if v.get("bid")]
-        if not bids or not p.get("checklist"):
-            return JSONResponse({"error": "Bid leveling needs the engineer's scope checklist and at least one "
-                                          "seller's bid."}, status_code=400)
-        s.leveling = await run_in_threadpool(api.run_level_bids, bids, s.path(p["checklist"]),
-                                             s.compliance or None, p["package"])
+        if not bids:
+            return JSONResponse({"error": "Bid leveling needs at least one seller's price offer: upload a bid, or tick "
+                                          "'this file also contains the price offer' when adding the seller."},
+                                status_code=400)
+        if not p.get("checklist"):
+            if p.get("source") != "upload":
+                return JSONResponse({"error": "This project has no scope checklist."}, status_code=400)
+            out_path = store.base / p["project_id"] / "scope_checklist.json"
+            built = await run_in_threadpool(api.run_build_checklist, s.path(p["spec"]), str(out_path), p["package"])
+            if not built["result"]["items"]:
+                return JSONResponse({"error": "No priced items could be found in the spec to compare bids on. Upload "
+                                              "a scope checklist instead."}, status_code=400)
+            with s.lock:
+                p["checklist"] = store._rel(out_path)
+                p["checklist_auto"] = built["result"]["items"]
+                store.save(p)
+                if s.project is p:
+                    s.docs = s._doc_index()
+        out = await run_in_threadpool(api.run_level_bids, bids, s.path(p["checklist"]),
+                                      s.compliance or None, p["package"])
+        if s.project is not p:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."}, status_code=409)
+        s.leveling = out
+        s.leveling_stale = False
+        s.mode = "live"
+        return JSONResponse(s.state())
+
+    async def run_prequal(request: Request, s: Session):
+        """Pre-qualify one seller from its company papers; uses the bid leveling result when there is one."""
+        if (err := _need_key()) is not None:
+            return err
+        vid = str((await request.json()).get("vendor_id", ""))
+        p = s.project
+        v = next((x for x in p["vendors"] if x["vendor_id"] == vid), None)
+        if v is None or not v.get("prequal"):
+            return JSONResponse({"error": "Add this seller's company papers first (Documents tab)."}, status_code=400)
+        crit = p.get("prequal_criteria")
+        out = await run_in_threadpool(api.run_prequalification, [s.path(v["prequal"])], vid, v["name"],
+                                      s.path(crit) if crit else None, p.get("as_of"),
+                                      p.get("prequal_required_through"), s.leveling)
+        if s.project is not p:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."},
+                                status_code=409)
+        s.prequal[vid] = out
         s.mode = "live"
         return JSONResponse(s.state())
 
@@ -307,6 +457,9 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         if links:
             project["links"] = links
             store.save(project)
+        if str(form.get("check_eligibility", "")).lower() in {"on", "true", "1", "yes"}:
+            project["check_eligibility"] = True
+            store.save(project)
         with s.lock:
             s.load(project)
         return JSONResponse(s.state())
@@ -322,9 +475,15 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
                 return JSONResponse({"error": "The seller's submittal is required: upload a file or paste a link."},
                                     status_code=400)
             bid, bid_url = await _file_or_link(form, "bid", f"{name} bid")
+            papers, papers_url = await _file_or_link(form, "prequal", f"{name} company papers")
+            same = str(form.get("use_as_bid", "")).lower() in {"on", "true", "1", "yes"}
             with s.lock:
-                v = store.add_vendor(s.project, name=str(form.get("name", "")), submittal=sub, bid=bid)
-                links = {Path(v[k]).stem: u for k, u in (("submittal", sub_url), ("bid", bid_url)) if u and v.get(k)}
+                v = store.add_vendor(s.project, name=str(form.get("name", "")), submittal=sub, bid=bid,
+                                     bid_is_submittal=same and bid is None, prequal=papers)
+                links = {Path(v[k]).stem: u for k, u in (("submittal", sub_url), ("bid", bid_url),
+                                                         ("prequal", papers_url)) if u and v.get(k)}
+                if papers is None and str(form.get("prequal_same", "")).lower() in {"on", "true", "1", "yes"}:
+                    v = store.set_vendor_prequal(s.project, v["vendor_id"], "same")
                 if links:
                     s.project.setdefault("links", {}).update(links)
                     store.save(s.project)
@@ -332,6 +491,63 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
                 s.leveling, s.risk = None, None  # a new seller changes the comparison
         except UploadError as e:
             return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse({**s.state(), "warning": v.get("name_warning")})
+
+    async def rename_vendor(request: Request, s: Session):
+        b = await request.json()
+        try:
+            with s.lock:
+                v = store.rename_vendor(s.project, str(b.get("vendor_id", "")), str(b.get("name", "")))
+                if s.leveling:
+                    s.leveling_stale = True  # names appear in the leveling report
+        except UploadError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse({**s.state(), "warning": v.get("name_warning")})
+
+    async def vendor_bid(request: Request, s: Session):
+        if _too_big(request):
+            return JSONResponse({"error": "Upload too large."}, status_code=413)
+        form = await request.form()
+        try:
+            bid, bid_url = await _file_or_link(form, "bid", "Price offer")
+            with s.lock:
+                vid = str(form.get("vendor_id", ""))
+                v = store.set_vendor_bid(s.project, vid, str(form.get("mode", "")), bid)
+                if bid_url and v.get("bid"):
+                    s.project.setdefault("links", {})[Path(v["bid"]).stem] = bid_url
+                    store.save(s.project)
+                s.docs = s._doc_index()
+                s.leveling = None  # the prices changed
+        except UploadError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse(s.state())
+
+    async def vendor_prequal(request: Request, s: Session):
+        if _too_big(request):
+            return JSONResponse({"error": "Upload too large."}, status_code=413)
+        form = await request.form()
+        try:
+            papers, url = await _file_or_link(form, "prequal", "Company papers")
+            with s.lock:
+                vid = str(form.get("vendor_id", ""))
+                v = store.set_vendor_prequal(s.project, vid, str(form.get("mode", "")), papers)
+                if url and v.get("prequal"):
+                    s.project.setdefault("links", {})[Path(v["prequal"]).stem] = url
+                    store.save(s.project)
+                s.docs = s._doc_index()
+                s.prequal.pop(vid, None)  # the papers changed
+        except UploadError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse(s.state())
+
+    async def project_options(request: Request, s: Session):
+        b = await request.json()
+        with s.lock:
+            if s.project.get("source") != "upload":
+                return JSONResponse({"error": "Create your own project first."}, status_code=400)
+            if "check_eligibility" in b:
+                s.project["check_eligibility"] = bool(b["check_eligibility"])
+            store.save(s.project)
         return JSONResponse(s.state())
 
     async def remove_vendor(request: Request, s: Session):
@@ -341,10 +557,23 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
                 vid = str(body.get("vendor_id", ""))
                 store.remove_vendor(s.project, vid)
                 s.compliance.pop(vid, None)
+                s.prequal.pop(vid, None)
                 s.docs = s._doc_index()
                 s.leveling, s.risk = None, None
         except UploadError as e:
             return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse(s.state())
+
+    async def list_projects(_: Request, s: Session):
+        return JSONResponse({"projects": store.list_projects() if s.unlocked else []})
+
+    async def open_project(request: Request, s: Session):
+        try:
+            project = store.open_project(str((await request.json()).get("project_id", "")))
+        except UploadError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        with s.lock:
+            s.load(project)
         return JSONResponse(s.state())
 
     async def use_demo(_: Request, s: Session):
@@ -364,10 +593,20 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         Route("/api/run/compliance", per_session(run_compliance, guarded=True), **post),
         Route("/api/run/leveling", per_session(run_leveling, guarded=True), **post),
         Route("/api/run/risk", per_session(run_risk), **post),
+        Route("/api/run/prequal", per_session(run_prequal, guarded=True), **post),
         Route("/api/upload/project", per_session(upload_project, guarded=True), **post),
         Route("/api/upload/vendor", per_session(upload_vendor, guarded=True), **post),
         Route("/api/upload/remove_vendor", per_session(remove_vendor, guarded=True), **post),
+        Route("/api/upload/rename_vendor", per_session(rename_vendor, guarded=True), **post),
+        Route("/api/upload/vendor_bid", per_session(vendor_bid, guarded=True), **post),
+        Route("/api/upload/vendor_prequal", per_session(vendor_prequal, guarded=True), **post),
+        Route("/api/upload/options", per_session(project_options, guarded=True), **post),
         Route("/api/project/demo", per_session(use_demo), **post),
+        Route("/api/projects", per_session(list_projects)),
+        Route("/api/project/open", per_session(open_project, guarded=True), **post),
+        Route("/api/requirements/add", per_session(add_requirement), **post),
+        Route("/api/requirements/remove", per_session(remove_requirement), **post),
+        Route("/api/run/buyer_checks", per_session(run_buyer_checks, guarded=True), **post),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])
 
@@ -383,7 +622,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     os.environ.setdefault("PROCURA_LOG_DIR", str(ROOT / "runs"))
     if a.host not in ("127.0.0.1", "localhost") and not os.getenv("PROCURA_ACCESS_CODE"):
-        print("WARNING: listening publicly with no PROCURA_ACCESS_CODE: anyone can upload and run Claude on your key.")
+        print("WARNING: listening publicly with no PROCURA_ACCESS_CODE: anyone can upload and run live checks on your key.")
     print(f"Procura UI on http://{a.host}:{a.port}  (key {'set' if os.getenv('ANTHROPIC_API_KEY') else 'not set: replay only'}"
           f", access code {'on' if os.getenv('PROCURA_ACCESS_CODE') else 'off'})")
     uvicorn.run(build_app(Path(a.project)), host=a.host, port=a.port, log_level="warning",

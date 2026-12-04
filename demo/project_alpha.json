@@ -8,18 +8,31 @@
   "schedule": "data/project_alpha/schedule.csv",
   "procurement_log": "data/project_alpha/procurement_log.csv",
   "vendors": [
-    {"vendor_id": "vendor_a_northbridge", "name": "Northbridge Electric Mfg.",
-     "submittal": "data/project_alpha/submittals/vendor_a_northbridge.md",
-     "bid": "data/project_alpha/bids/bid_vendor_a_northbridge.md"},
-    {"vendor_id": "vendor_b_calder", "name": "Calder Power Systems",
-     "submittal": "data/project_alpha/submittals/vendor_b_calder.md",
-     "bid": "data/project_alpha/bids/bid_vendor_b_calder.md"},
-    {"vendor_id": "vendor_c_westmark", "name": "Westmark Switchgear Co.",
-     "submittal": "data/project_alpha/submittals/vendor_c_westmark.md",
-     "bid": "data/project_alpha/bids/bid_vendor_c_westmark.md"}
+    {
+      "vendor_id": "vendor_a_northbridge",
+      "name": "Northbridge Electric Mfg.",
+      "submittal": "data/project_alpha/submittals/vendor_a_northbridge.md",
+      "bid": "data/project_alpha/bids/bid_vendor_a_northbridge.md",
+      "prequal": "data/project_alpha/prequal/prequal_vendor_a_northbridge.md"
+    },
+    {
+      "vendor_id": "vendor_b_calder",
+      "name": "Calder Power Systems",
+      "submittal": "data/project_alpha/submittals/vendor_b_calder.md",
+      "bid": "data/project_alpha/bids/bid_vendor_b_calder.md",
+      "prequal": "data/project_alpha/prequal/prequal_vendor_b_calder.md"
+    },
+    {
+      "vendor_id": "vendor_c_westmark",
+      "name": "Westmark Switchgear Co.",
+      "submittal": "data/project_alpha/submittals/vendor_c_westmark.md",
+      "bid": "data/project_alpha/bids/bid_vendor_c_westmark.md",
+      "prequal": "data/project_alpha/prequal/prequal_vendor_c_westmark.md"
+    }
   ],
   "snapshot": {
     "dir": "demo/snapshot",
     "label": "Recorded run - Claude Opus 5.5, 2026-11-26"
-  }
+  },
+  "prequal_required_through": "2027-12-31"
 }

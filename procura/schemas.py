@@ -104,6 +104,19 @@ class Requirement(BaseModel):
         default=False, description="True for safety, rating, code-listing or fit requirements"
     )
     source: Source
+    origin: Literal["spec", "buyer"] = Field(
+        default="spec", description="'spec' = pulled from the spec document; 'buyer' = typed in by the buyer"
+    )
+    added_at: Optional[str] = Field(default=None, description="When a buyer-added requirement was added (ISO)")
+    language: Optional[str] = Field(default=None, description="ISO 639-1 language of the spec text, e.g. 'de'")
+    attribute_local: Optional[str] = Field(default=None, description="The attribute in the spec's own language")
+    text_en: Optional[str] = Field(default=None, description="English translation of `text` (verbatim quote) when "
+                                                             "the spec is not in English")
+    allows_equivalent: bool = Field(default=False, description="The spec lets bidders offer an equivalent of the "
+                                                               "named product ('or equivalent', 'або еквівалент')")
+    group: Literal["technical", "eligibility"] = Field(
+        default="technical", description="'technical' = what is offered; 'eligibility' = who offers it (registration, "
+                                         "qualification, declarations)")
 
 
 class ComplianceStatus(str, Enum):
@@ -121,6 +134,8 @@ class ComplianceFinding(BaseModel):
     evidence_level: EvidenceLevel = EvidenceLevel.NONE
     confidence: float = Field(ge=0.0, le=1.0)
     explanation: str
+    explanation_local: Optional[str] = Field(default=None, description="The model's explanation in the documents' "
+                                                                       "language when they are not in English")
     needs_human: bool = False
 
 
@@ -137,6 +152,8 @@ class ComplianceReport(BaseModel):
         default_factory=list, description="req_ids of critical requirements that deviate or are missing"
     )
     recommendation: Literal["approve", "approve_as_noted", "revise_and_resubmit", "reject", "needs_review"]
+    language: Optional[str] = Field(default=None, description="Language results are also given in (the spec's), "
+                                                              "or null when everything is English")
 
 
 # --------------------------------------------------------------------------
@@ -226,6 +243,8 @@ class BidLevelingReport(BaseModel):
     runner_up_vendor_id: Optional[str] = None
     award_reasons: list[str]
     spread_usd: Optional[float] = Field(default=None, description="Adjusted total of runner-up minus recommended")
+    currency: str = Field(default="USD", description="ISO currency of every amount in this report (the bids' own; "
+                                                     "fields named *_usd hold amounts in this currency)")
 
 
 # --------------------------------------------------------------------------
@@ -284,3 +303,61 @@ class DeliveryRiskReport(BaseModel):
     items: list[DeliveryRiskItem]
     top_risks: list[str]
     unlinked_records: list[str]
+
+
+# --------------------------------------------------------------------------
+# Vendor pre-qualification
+# --------------------------------------------------------------------------
+
+
+class PrequalCriterion(BaseModel):
+    """One thing a seller must prove about itself before its bid can be awarded."""
+
+    crit_id: str = Field(description="Stable id, e.g. 'Q-INS-1'")
+    category: Literal["licensing", "insurance", "bonding", "safety", "financial", "experience", "legal"]
+    text: str = Field(description="The criterion in plain words")
+    kind: Literal["money", "number", "duration", "date", "present", "text"] = Field(
+        description="How the code checks it: money / number / duration compare values, date checks an expiry "
+                    "against `value` (ISO date), present = a document or statement must exist, text = judged")
+    operator: Literal[">=", "<=", "==", "present", "text"] = "present"
+    value: Optional[str] = Field(default=None, description="e.g. '2,000,000 USD', '1.0', '5 years', '2027-12-31'. "
+                                 "'{bid_total}' = the seller's leveled bid; '{required_through}' = the project's "
+                                 "date insurance must stay in force until")
+    critical: bool = False
+    source: Optional[Source] = None
+
+
+class PrequalStatus(str, Enum):
+    MEETS = "meets"
+    FAILS = "fails"
+    MISSING = "missing"
+    EXPIRES_EARLY = "expires_early"  # a certificate lapses before the date it must stay valid
+    NEEDS_REVIEW = "needs_review"
+
+
+class PrequalFinding(BaseModel):
+    criterion: PrequalCriterion
+    status: PrequalStatus
+    stated_value: Optional[str] = None
+    required_value: Optional[str] = Field(default=None, description="The value checked against, after placeholders")
+    evidence: list[Source] = Field(default_factory=list)
+    evidence_level: EvidenceLevel = EvidenceLevel.NONE
+    confidence: float = Field(ge=0.0, le=1.0)
+    explanation: str
+    needs_human: bool = False
+
+
+class PrequalReport(BaseModel):
+    vendor_id: str
+    vendor: str
+    as_of: str
+    required_through: Optional[str] = None
+    bid_total_usd: Optional[float] = Field(default=None, description="Leveled bid used for the bonding check")
+    findings: list[PrequalFinding]
+    summary: dict[str, int] = Field(default_factory=dict)
+    decision: Literal["prequalified", "conditional", "not_prequalified", "needs_review"]
+    decision_reasons: list[str] = Field(default_factory=list)
+    document_requests: list[str] = Field(default_factory=list, description="What to ask the seller for; a person "
+                                         "approves before anything is sent")
+    award_check: Optional[str] = Field(default=None, description="Set when a leveling result was given: whether "
+                                       "its recommended award can stand")

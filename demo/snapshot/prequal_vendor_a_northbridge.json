@@ -1,0 +1,801 @@
+{
+  "specialist": "vendor_prequalification",
+  "version": "0.1.0",
+  "result": {
+    "vendor_id": "vendor_a_northbridge",
+    "vendor": "Northbridge Electric Mfg.",
+    "as_of": "2026-11-26",
+    "required_through": "2027-12-31",
+    "bid_total_usd": 1184500.0,
+    "findings": [
+      {
+        "criterion": {
+          "crit_id": "Q-LIC-1",
+          "category": "licensing",
+          "text": "Business registration or licence in force",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LIC-1",
+            "row": null,
+            "url": null,
+            "quote": "Business registration or licence in force",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "NB-0047712, active and in good standing",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "State business registration no. NB-0047712, active and in good standing (certificate attached, page 3).",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The Secretary of State certifies that Northbridge Electric Manufacturing, Inc., registration no. NB-0047712, is active and in good standing as of 2026-10-30.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The questionnaire and the Secretary of State certificate both show registration NB-0047712 active and in good standing as of 2026-10-30.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-1",
+          "category": "insurance",
+          "text": "General liability insurance, each occurrence",
+          "kind": "money",
+          "operator": ">=",
+          "value": "2,000,000 USD",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-1",
+            "row": null,
+            "url": null,
+            "quote": "General liability insurance, each occurrence",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "$2,000,000",
+        "required_value": "2,000,000 USD",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Commercial general liability | 02/01/2026 to 01/31/2028 | Each occurrence $2,000,000 / General aggregate $4,000,000",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "General liability is $2,000,000 each occurrence, which meets the $2,000,000 minimum. Check: stated 2,000,000 >= required 2,000,000 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-2",
+          "category": "insurance",
+          "text": "Insurance stays in force through delivery and warranty start",
+          "kind": "date",
+          "operator": ">=",
+          "value": "{required_through}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-2",
+            "row": null,
+            "url": null,
+            "quote": "Insurance stays in force through delivery and warranty start",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "2028-01-31",
+        "required_value": "2027-12-31",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Commercial general liability | 02/01/2026 to 01/31/2028 | Each occurrence $2,000,000 / General aggregate $4,000,000",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation and employers liability | 02/01/2026 to 01/31/2028 | Statutory / $1,000,000 each accident",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "Both policies expire 2028-01-31, after the required 2027-12-31. Check: in force until 2028-01-31, covering 2027-12-31.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-INS-3",
+          "category": "insurance",
+          "text": "Workers' compensation / employer's liability cover",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-INS-3",
+            "row": null,
+            "url": null,
+            "quote": "Workers' compensation / employer's liability cover",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Statutory / $1,000,000 each accident",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Workers compensation and employers liability | 02/01/2026 to 01/31/2028 | Statutory / $1,000,000 each accident",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Workers' compensation (statutory) and employer's liability ($1,000,000 each accident) cover is in place.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-BND-1",
+          "category": "bonding",
+          "text": "Single-project bonding capacity covers the bid",
+          "kind": "money",
+          "operator": ">=",
+          "value": "{bid_total}",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-BND-1",
+            "row": null,
+            "url": null,
+            "quote": "Single-project bonding capacity covers the bid",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "$5,000,000",
+        "required_value": "1,184,500.00",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Keystone Surety Co. confirms bonding capacity for Northbridge Electric Manufacturing, Inc. of $5,000,000 single project and $15,000,000 aggregate.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Single-project bonding capacity of $5,000,000 exceeds the required 1,184,500.00. Check: stated 5,000,000 >= required 1,184,500 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-1",
+          "category": "safety",
+          "text": "Experience modification rate (EMR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "1.0",
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-1",
+            "row": null,
+            "url": null,
+            "quote": "Experience modification rate (EMR), latest year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "0.78",
+        "required_value": "1.0",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| 2026 | 0.78 | 1.7 |",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Our experience modification rate for 2026 is 0.78, confirmed by our carrier's letter on page 2.",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Granite Mutual confirms that the experience modification rate (EMR) for Northbridge Electric Manufacturing, Inc. for 2026 is 0.78.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 2026 EMR is 0.78 in both the questionnaire and the carrier letter, which is below the 1.0 maximum. Check: stated 0.78 <= required 1 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-SAF-2",
+          "category": "safety",
+          "text": "Total recordable incident rate (TRIR), latest year",
+          "kind": "number",
+          "operator": "<=",
+          "value": "3.0",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-SAF-2",
+            "row": null,
+            "url": null,
+            "quote": "Total recordable incident rate (TRIR), latest year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "1.7",
+        "required_value": "3.0",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "| 2026 | 0.78 | 1.7 |",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 2026 TRIR is 1.7, below the 3.0 maximum. Check: stated 1.7 <= required 3 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-1",
+          "category": "experience",
+          "text": "Years in business",
+          "kind": "duration",
+          "operator": ">=",
+          "value": "5 years",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-1",
+            "row": null,
+            "url": null,
+            "quote": "Years in business",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "31 years",
+        "required_value": "5 years",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Year established: 1995. Years in business: 31 years.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "At 31 years in business, the supplier exceeds the 5-year minimum. Check: submitted 31 years (1617.54) >= required 5 years (260.893) -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-EXP-2",
+          "category": "experience",
+          "text": "Similar projects completed in the last 5 years",
+          "kind": "number",
+          "operator": ">=",
+          "value": "3",
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-EXP-2",
+            "row": null,
+            "url": null,
+            "quote": "Similar projects completed in the last 5 years",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "6 projects",
+        "required_value": "3",
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Similar projects completed in the last 5 years: 6 projects (4000 A class switchboards for data centers and hospitals).",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "Six similar projects in the last 5 years exceeds the minimum of 3. Check: stated 6 >= required 3 -> pass.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-FIN-1",
+          "category": "financial",
+          "text": "Audited or reviewed financial statements, latest fiscal year",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-FIN-1",
+            "row": null,
+            "url": null,
+            "quote": "Audited or reviewed financial statements, latest fiscal year",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Audited, fiscal year 2025",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Audited financial statements for fiscal year 2025 (Baker Lowe LLP) are attached.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Audited statements by Baker Lowe LLP are declared for FY2025, the latest completed fiscal year. The statements themselves were not in the documents provided.",
+        "needs_human": false
+      },
+      {
+        "criterion": {
+          "crit_id": "Q-LEG-1",
+          "category": "legal",
+          "text": "Signed declaration: not debarred, suspended or sanctioned",
+          "kind": "present",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "prequal_criteria",
+            "doc_title": "Standard supplier pre-qualification",
+            "page": null,
+            "section": "Q-LEG-1",
+            "row": null,
+            "url": null,
+            "quote": "Signed declaration: not debarred, suspended or sanctioned",
+            "verified": true
+          }
+        },
+        "status": "meets",
+        "stated_value": "Not debarred, suspended or sanctioned; signed 2026-11-10",
+        "required_value": null,
+        "evidence": [
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The undersigned declares that Northbridge Electric Manufacturing, Inc. is not debarred, suspended or excluded from public contracting, and is not subject to any sanctions.",
+            "verified": true
+          },
+          {
+            "doc_id": "prequal_vendor_a_northbridge",
+            "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 3,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Signed: Dana Whitcombe, Vice President, Contracts, 2026-11-10",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A declaration signed by the VP Contracts on 2026-11-10 states the company is not debarred, suspended, excluded or sanctioned.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "meets": 11,
+      "fails": 0,
+      "missing": 0,
+      "expires_early": 0,
+      "needs_review": 0
+    },
+    "decision": "prequalified",
+    "decision_reasons": [
+      "Every required criterion is met, each backed by a verified quote."
+    ],
+    "document_requests": [],
+    "award_check": null
+  },
+  "sources": [
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LIC-1",
+      "row": null,
+      "url": null,
+      "quote": "Business registration or licence in force",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-1",
+      "row": null,
+      "url": null,
+      "quote": "General liability insurance, each occurrence",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-2",
+      "row": null,
+      "url": null,
+      "quote": "Insurance stays in force through delivery and warranty start",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-INS-3",
+      "row": null,
+      "url": null,
+      "quote": "Workers' compensation / employer's liability cover",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-BND-1",
+      "row": null,
+      "url": null,
+      "quote": "Single-project bonding capacity covers the bid",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-1",
+      "row": null,
+      "url": null,
+      "quote": "Experience modification rate (EMR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-SAF-2",
+      "row": null,
+      "url": null,
+      "quote": "Total recordable incident rate (TRIR), latest year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-1",
+      "row": null,
+      "url": null,
+      "quote": "Years in business",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-EXP-2",
+      "row": null,
+      "url": null,
+      "quote": "Similar projects completed in the last 5 years",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-FIN-1",
+      "row": null,
+      "url": null,
+      "quote": "Audited or reviewed financial statements, latest fiscal year",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_criteria",
+      "doc_title": "Standard supplier pre-qualification",
+      "page": null,
+      "section": "Q-LEG-1",
+      "row": null,
+      "url": null,
+      "quote": "Signed declaration: not debarred, suspended or sanctioned",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "State business registration no. NB-0047712, active and in good standing (certificate attached, page 3).",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The Secretary of State certifies that Northbridge Electric Manufacturing, Inc., registration no. NB-0047712, is active and in good standing as of 2026-10-30.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Commercial general liability | 02/01/2026 to 01/31/2028 | Each occurrence $2,000,000 / General aggregate $4,000,000",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Commercial general liability | 02/01/2026 to 01/31/2028 | Each occurrence $2,000,000 / General aggregate $4,000,000",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation and employers liability | 02/01/2026 to 01/31/2028 | Statutory / $1,000,000 each accident",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Workers compensation and employers liability | 02/01/2026 to 01/31/2028 | Statutory / $1,000,000 each accident",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Keystone Surety Co. confirms bonding capacity for Northbridge Electric Manufacturing, Inc. of $5,000,000 single project and $15,000,000 aggregate.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 2026 | 0.78 | 1.7 |",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Our experience modification rate for 2026 is 0.78, confirmed by our carrier's letter on page 2.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Granite Mutual confirms that the experience modification rate (EMR) for Northbridge Electric Manufacturing, Inc. for 2026 is 0.78.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 2026 | 0.78 | 1.7 |",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Year established: 1995. Years in business: 31 years.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Similar projects completed in the last 5 years: 6 projects (4000 A class switchboards for data centers and hospitals).",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Audited financial statements for fiscal year 2025 (Baker Lowe LLP) are attached.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The undersigned declares that Northbridge Electric Manufacturing, Inc. is not debarred, suspended or excluded from public contracting, and is not subject to any sanctions.",
+      "verified": true
+    },
+    {
+      "doc_id": "prequal_vendor_a_northbridge",
+      "doc_title": "Northbridge Electric Mfg. - Supplier Pre-qualification Questionnaire (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 3,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Signed: Dana Whitcombe, Vice President, Contracts, 2026-11-10",
+      "verified": true
+    }
+  ],
+  "confidence": 0.88,
+  "needs_human": false,
+  "human_review_reasons": [],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 2876,
+    "output_tokens": 2773,
+    "cost_usd": 0.067,
+    "latency_s": 21.2,
+    "llm_calls": 1,
+    "started_at": "2026-12-04T18:41:43.504782+00:00"
+  },
+  "run_id": "20261204T184143Z-9de4bd"
+}

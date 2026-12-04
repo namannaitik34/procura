@@ -1,0 +1,28 @@
+{
+  "name": "Standard supplier pre-qualification",
+  "_about": "Default criteria Procura checks a seller against before award. Copy and edit for a project: kind says how the code checks a criterion (money, number, duration, date, present, text). '{bid_total}' is the seller's own leveled bid; '{required_through}' is the date insurance must stay in force until (the project's, else one year from today).",
+  "items": [
+    {"crit_id": "Q-LIC-1", "category": "licensing", "critical": true, "kind": "present", "operator": "present",
+     "text": "Business registration or licence in force"},
+    {"crit_id": "Q-INS-1", "category": "insurance", "critical": true, "kind": "money", "operator": ">=",
+     "value": "2,000,000 USD", "text": "General liability insurance, each occurrence"},
+    {"crit_id": "Q-INS-2", "category": "insurance", "critical": true, "kind": "date", "operator": ">=",
+     "value": "{required_through}", "text": "Insurance stays in force through delivery and warranty start"},
+    {"crit_id": "Q-INS-3", "category": "insurance", "critical": true, "kind": "present", "operator": "present",
+     "text": "Workers' compensation / employer's liability cover"},
+    {"crit_id": "Q-BND-1", "category": "bonding", "critical": true, "kind": "money", "operator": ">=",
+     "value": "{bid_total}", "text": "Single-project bonding capacity covers the bid"},
+    {"crit_id": "Q-SAF-1", "category": "safety", "critical": true, "kind": "number", "operator": "<=",
+     "value": "1.0", "text": "Experience modification rate (EMR), latest year"},
+    {"crit_id": "Q-SAF-2", "category": "safety", "critical": false, "kind": "number", "operator": "<=",
+     "value": "3.0", "text": "Total recordable incident rate (TRIR), latest year"},
+    {"crit_id": "Q-EXP-1", "category": "experience", "critical": false, "kind": "duration", "operator": ">=",
+     "value": "5 years", "text": "Years in business"},
+    {"crit_id": "Q-EXP-2", "category": "experience", "critical": false, "kind": "number", "operator": ">=",
+     "value": "3", "text": "Similar projects completed in the last 5 years"},
+    {"crit_id": "Q-FIN-1", "category": "financial", "critical": false, "kind": "present", "operator": "present",
+     "text": "Audited or reviewed financial statements, latest fiscal year"},
+    {"crit_id": "Q-LEG-1", "category": "legal", "critical": true, "kind": "present", "operator": "present",
+     "text": "Signed declaration: not debarred, suspended or sanctioned"}
+  ]
+}
