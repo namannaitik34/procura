@@ -82,6 +82,11 @@ const STATUS = {
   expires_early: ["serious", "⏱", "Expires too soon"],
   prequalified: ["good", "✓", "Pre-qualified"],
   not_prequalified: ["critical", "✕", "Not pre-qualified"],
+  likely_equivalent: ["good", "✓", "Likely equivalent"],
+  unconfirmed: ["warning", "?", "Unconfirmed"],
+  falls_short: ["critical", "✕", "Falls short"],
+  fits: ["good", "✓", "Fits"],
+  check: ["warning", "?", "Check"],
 };
 const SEV_RISK = { high: "critical", medium: "serious", low: "neutral" };
 const CSS = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -147,6 +152,7 @@ const PAGES = {
   compliance: ["Spec compliance", "Every requirement checked against each seller’s papers. Each quote is verified in the document and numbers are re-checked with units. Click any status for the proof."],
   leveling: ["Bid leveling", "Every offer priced on the same scope. Gaps are priced from what the other bidders charged, never invented, and failed requirements decide who is eligible."],
   prequal: ["Pre-qualification", "Can each seller be awarded at all? Licence, insurance, bonding, safety record and declarations, read from the seller’s company papers. Amounts and expiry dates are checked by code, and documents that disagree go to a person."],
+  discover: ["Find alternatives", "When the chosen product is late, find true equivalents from other manufacturers, checked line by line against the spec. When the supplier pool is thin, find new companies from public pages, every claim quoted and checked."],
   risk: ["Delivery risk", "Will each item arrive before it is needed? 4,000 simulations per item from quotes, past delays and approval times. No AI here: $0 and the same answer every time."],
   trail: ["Audit trail", "Every run with its model, cost, time, confidence and the reasons a person must decide: the same structured answer Amber receives."],
 };
@@ -1007,6 +1013,124 @@ async function runPrequal() {
   setTimeout(() => { prog.hidden = true; }, 4000);
 }
 
+/* ---------- 5. find alternatives: equivalent products and new suppliers ---------- */
+const listVal = (a) => (a || []).join(", ");
+const DISC_OPS = { ">=": "at least ", "<=": "at most ", "==": "", in: "one of ", text: "", present: "provided" };
+const fmtReq = (r) => { const m = /^(>=|<=|==|in|text|present)\s*(.*)$/.exec(r || ""); return m ? (DISC_OPS[m[1]] + m[2]).trim() || "provided" : r; };
+function whereSelect(name) {
+  const off = S.offline;
+  return `<label class="field"><span class="flabel">Where to look</span>
+    <select name="where" ${off ? "disabled" : ""}>
+      <option value="library">Sample library on this server (offline)</option>
+      <option value="web" ${off ? "disabled" : ""}>The web${off ? " (off in private mode)" : ""}</option>
+    </select></label>`;
+}
+function discoverRunNote(what) {
+  return !S.has_key ? `<p class="meta">No model on this server: start it with run_ui.ps1 (cloud key) or run_private.ps1 (local model) to run ${what}.</p>` : "";
+}
+function renderDiscover() {
+  const d = S.discovery || {}, P = S.products?.result, V = S.suppliers?.result;
+  const dis = busy || runCtl || !S.has_key ? "disabled" : "";
+  const pForm = `<form class="card disc-form" id="fProducts">
+      <div class="disc-h"><span class="meta">When the chosen product is late or unavailable: other manufacturers’ data sheets, each checked against the spec’s product lines.</span></div>
+      <div class="two"><label class="field"><span class="flabel">What is needed</span><input name="item" required maxlength="200" value="${esc(d.item || "")}"></label>
+      <label class="field"><span class="flabel">Late or unavailable product <i class="opt">optional</i></span><input name="unavailable" maxlength="200" value="${esc(d.unavailable || "")}"></label></div>
+      <div class="two"><label class="field"><span class="flabel">Leave out manufacturers <i class="opt">comma-separated</i></span><input name="exclude" maxlength="400" value="${esc(listVal(d.exclude_makers))}"></label>
+      ${whereSelect()}</div>
+      ${discoverRunNote("the search")}
+      <div class="btns-row"><button class="btn primary" type="submit" ${dis}>Find equivalents</button>
+      <span class="meta">About $0.15 per candidate checked, up to 3 candidates.</span></div></form>`;
+  const vForm = `<form class="card disc-form" id="fSuppliers">
+      <div class="disc-h"><span class="meta">Companies doing the trade, found in public pages. Every name, capability and location is quoted from a page and checked.</span></div>
+      <div class="two"><label class="field"><span class="flabel">Trade or product</span><input name="trade" required maxlength="200" value="${esc(d.trade || "")}"></label>
+      <label class="field"><span class="flabel">Region <i class="opt">optional</i></span><input name="region" maxlength="120" value="${esc(d.region || "")}"></label></div>
+      <div class="two"><label class="field"><span class="flabel">Must have <i class="opt">comma-separated</i></span><input name="must_have" maxlength="400" value="${esc(listVal(d.must_have))}"></label>
+      <label class="field"><span class="flabel">Already known <i class="opt">left out</i></span><input name="exclude" maxlength="400" value="${esc(listVal(d.exclude_vendors))}"></label></div>
+      <div class="two">${whereSelect()}<span></span></div>
+      ${discoverRunNote("the search")}
+      <div class="btns-row"><button class="btn primary" type="submit" ${dis}>Find suppliers</button>
+      <span class="meta">One model call per batch of pages, about $0.10.</span></div></form>`;
+  return `<div class="section-title">Equivalent products</div>${P ? renderProducts(P, S.products) : pForm}
+    ${P ? `<details class="card disc-again"><summary>Search again with other terms</summary>${pForm}</details>` : ""}
+    <div class="section-title">New suppliers</div>${V ? renderSuppliers(V, S.suppliers) : vForm}
+    ${V ? `<details class="card disc-again"><summary>Search again with other terms</summary>${vForm}</details>` : ""}`;
+}
+function searchedLine(r, env) {
+  return `<p class="meta">Searched ${esc(r.searched_in)} for: ${r.queries.map((q) => `<span class="tag muted">${esc(q)}</span>`).join(" ")}
+    · ${env.meta.web_searches} search${env.meta.web_searches === 1 ? "" : "es"} · ${env.meta.llm_calls} model calls · $${(env.meta.cost_usd || 0).toFixed(2)} · ${Math.round(env.meta.latency_s)} s</p>`;
+}
+function renderProducts(r, env) {
+  const best = r.candidates[0];
+  const head = `<div class="card headline disc-head">
+      <div><div class="label">Needed</div><div class="big sm">${esc(r.item)}</div>${r.unavailable ? `<div class="meta">instead of ${esc(r.unavailable)}</div>` : ""}</div>
+      <div><div class="label">Best candidate</div>${best ? `<div class="big sm">${esc(best.manufacturer)} ${esc(best.product)}</div>${pill(best.verdict)}` : '<div class="meta">None confirmed</div>'}</div>
+      <div style="flex-basis:100%"><div class="sub-h">Next step <span class="appr">NEEDS SIGN-OFF</span></div><p>${esc(r.recommendation)}</p>
+      <ul class="why-list">${env.human_review_reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${searchedLine(r, env)}</div></div>`;
+  const line = (x, ci) => `<li><button class="linkbtn" data-cand="${ci}|${esc(x.req_id)}">${esc(x.attribute)}</button>
+      <span class="meta"> · spec ${esc(fmtReq(x.required))}${x.offered ? ` · sheet ${esc(x.offered)}` : ""}${x.critical ? ' · <span class="req-k">required</span>' : ""}</span></li>`;
+  const cards = r.candidates.map((c, ci) => `<div class="card pq-card disc-card">
+      <div class="pq-top"><h3>${c.rank}. ${esc(c.manufacturer)} <span class="meta">${esc(c.product)}</span></h3>${pill(c.verdict)}</div>
+      <div class="pq-meter" title="${c.counts.meets} of ${c.counts.of} product lines met"><i style="width:${Math.round(c.counts.meets / Math.max(1, c.counts.of) * 100)}%"></i></div>
+      <div class="meta">${c.counts.meets} of ${c.counts.of} product lines met on the data sheet · ${srcChip(c.identity)}</div>
+      ${c.falls_short.length ? `<div class="sub-h">Falls short</div><ul class="disc-lines">${c.falls_short.map((x) => line(x, ci)).join("")}</ul>` : ""}
+      ${c.to_check.length ? `<div class="sub-h">Unclear: a person checks</div><ul class="disc-lines">${c.to_check.map((x) => line(x, ci)).join("")}</ul>` : ""}
+      ${c.not_shown.length ? `<div class="sub-h">Not on the data sheet: ask the maker</div><ul class="disc-lines">${c.not_shown.map((x) => line(x, ci)).join("")}</ul>` : ""}
+      ${!c.falls_short.length && !c.to_check.length && !c.not_shown.length ? '<p class="meta">Every product line is met on the data sheet.</p>' : ""}
+    </div>`).join("");
+  const skipped = r.skipped.length ? `<details class="card disc-skip"><summary>${r.skipped.length} page${r.skipped.length === 1 ? "" : "s"} looked at and left out</summary>
+      <ul class="items">${r.skipped.map((x) => `<li><b>${esc(x.url.replace(/^library:/, ""))}</b><div class="basis">${esc(x.reason)}</div></li>`).join("")}</ul></details>` : "";
+  return `${head}<div class="grid3">${cards || '<div class="card meta">No candidate could be confirmed.</div>'}</div>${skipped}`;
+}
+function showCandidateLine(ci, rid) {
+  const c = S.products.result.candidates[+ci];
+  const x = [...c.falls_short, ...c.to_check, ...c.not_shown].find((y) => y.req_id === rid);
+  const f = c.compliance.findings.find((y) => y.requirement.req_id === rid);
+  const ev = (x.evidence || []).map((s) => `<li><blockquote class="${s.verified ? "" : "unverified-q"}">“${esc(s.quote)}”</blockquote>${srcChip(s)}</li>`).join("") || '<li class="meta">The data sheet does not say.</li>';
+  openDrawer(`${c.manufacturer} ${c.product} · ${x.attribute}`, `<div class="kv" style="margin-bottom:10px">${pill(x.status)}
+      <span>Spec <b>${esc(fmtReq(x.required))}</b></span><span>Data sheet <b>${esc(x.offered || "–")}</b></span></div>
+    <div class="sub-h">Why</div><p>${esc(x.why)}</p>
+    <div class="sub-h">What the data sheet says</div><ul class="items">${ev}</ul>
+    <div class="sub-h">Spec line</div><blockquote>“${esc(f.requirement.text)}”</blockquote>${srcChip(f.requirement.source)}`);
+}
+function renderSuppliers(r, env) {
+  const rows = r.vendors.map((v, i) => `<tr>
+      <td><b>${v.rank}. ${esc(v.name)}</b><div class="meta">${esc(v.capability)}</div>${v.website ? `<div class="meta">${esc(v.website)}</div>` : ""}</td>
+      <td>${esc(v.location || "–")}${r.region ? `<div class="meta">${v.region_confirmed ? "✓ in " + esc(r.region) : "not confirmed as " + esc(r.region)}</div>` : ""}</td>
+      <td>${Object.entries(v.must_have).map(([k, ok]) => `<span class="tag ${ok ? "" : "muted"}">${ok ? "✓" : "?"} ${esc(k)}</span>`).join(" ") || "–"}</td>
+      <td>${v.sources_count}</td>
+      <td>${pill(v.status, "", `data-vend="${i}" title="Click for the quotes"`)}</td></tr>`).join("");
+  const dropped = r.dropped.length ? `<details class="card disc-skip"><summary>${r.dropped.length} compan${r.dropped.length === 1 ? "y" : "ies"} named by the model but not confirmed by the pages (left out)</summary>
+      <ul class="items">${r.dropped.map((x) => `<li><b>${esc(x.name)}</b><div class="basis">${esc(x.reason)}</div></li>`).join("")}</ul></details>` : "";
+  return `<div class="card headline disc-head">
+      <div><div class="label">Trade</div><div class="big sm">${esc(r.trade)}</div>${r.region ? `<div class="meta">in ${esc(r.region)}</div>` : ""}</div>
+      <div><div class="label">Companies found</div><div class="big">${r.vendors.length}</div><div class="meta">from ${r.pages_read} page${r.pages_read === 1 ? "" : "s"}</div></div>
+      <div style="flex-basis:100%"><ul class="why-list">${env.human_review_reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${searchedLine(r, env)}</div></div>
+    <div class="card pq-table-card"><table class="pq-table disc-table"><thead><tr><th>Company</th><th>Where</th><th>Must have</th><th>Pages</th><th>Fit</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="meta">No company confirmed.</td></tr>'}</tbody></table></div>${dropped}`;
+}
+function showVendor(i) {
+  const v = S.suppliers.result.vendors[+i];
+  const ev = v.evidence.map((s) => `<li><blockquote>“${esc(s.quote)}”</blockquote>${srcChip(s)}${s.url ? ` <a class="meta" href="${esc(s.url)}" target="_blank" rel="noopener">open page</a>` : ""}</li>`).join("");
+  openDrawer(v.name, `<div class="kv" style="margin-bottom:10px">${pill(v.status)}<span>Pages <b>${v.sources_count}</b></span>${v.location ? `<span>Where <b>${esc(v.location)}</b></span>` : ""}</div>
+    <div class="sub-h">Next step <span class="appr">NEEDS SIGN-OFF</span></div><p>${esc(v.next_step)}</p>
+    <div class="sub-h">What the pages say (each quote checked)</div><ul class="items">${ev}</ul>`);
+}
+async function runDiscovery(form) {
+  if (S.locked) { tab = "upload"; render(); toast("Enter the access code to run live checks."); return; }
+  if (busy || runCtl) return;
+  const d = Object.fromEntries(new FormData(form));
+  const products = form.id === "fProducts";
+  busy = true; render();
+  const prog = $("#progress"); prog.hidden = false;
+  prog.innerHTML = `<span class="pstep running"><span class="spinner"></span> ${products ? "Finding and checking equivalent products" : "Finding suppliers"}…</span>`;
+  try {
+    S = await call("POST", products ? "/api/run/products" : "/api/run/suppliers", { ...d, where: d.where || "library" });
+    prog.innerHTML = `<span class="pstep done">✓ ${products ? "Equivalent products checked" : "Suppliers found"}</span><span class="grow"></span>${progClose()}`;
+  } catch (e) { toast((products ? "Product search" : "Supplier search") + " failed: " + e.message); prog.hidden = true; }
+  busy = false; tab = "discover"; render();
+  setTimeout(() => { prog.hidden = true; }, 4000);
+}
+
 /* ---------- 4. risk ---------- */
 function renderRisk() {
   if (!S.risk) return renderEmpty();
@@ -1097,6 +1221,8 @@ function renderTrail() {
   if (S.leveling) envs.push(["Bid leveling", S.leveling]);
   for (const v of S.project.vendors) if (S.prequal[v.vendor_id]) envs.push(["Pre-qualification · " + v.name, S.prequal[v.vendor_id]]);
   if (S.risk) envs.push(["Delivery risk", S.risk]);
+  if (S.products) envs.push(["Equivalent products", S.products]);
+  if (S.suppliers) envs.push(["New suppliers", S.suppliers]);
   if (!envs.length) return renderEmpty();
   const tot = envs.reduce((a, [, e]) => ({ cost: a.cost + (e.meta.cost_usd || 0), calls: a.calls + (e.meta.llm_calls || 0) }), { cost: 0, calls: 0 });
   return `<div class="card" style="margin-bottom:14px"><div class="kv"><span>Specialist runs <b>${envs.length}</b></span><span>Model calls <b>${tot.calls}</b></span><span>Total cost <b>$${tot.cost.toFixed(2)}</b></span></div></div>
@@ -1174,8 +1300,8 @@ function render() {
   renderHeader();
   renderPageHead();
   document.querySelectorAll(".step").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-  const empty = !Object.keys(S.compliance).length && !S.leveling && !S.risk && !Object.keys(S.prequal).length;
-  $("#main").innerHTML = tab === "upload" ? renderUpload() : empty ? renderEmpty() :
+  const empty = !Object.keys(S.compliance).length && !S.leveling && !S.risk && !Object.keys(S.prequal).length && !S.products && !S.suppliers;
+  $("#main").innerHTML = tab === "upload" ? renderUpload() : tab === "discover" ? renderDiscover() : empty ? renderEmpty() :
     tab === "leveling" && !S.leveling && !S.can.leveling ? renderUnavailable("Bid leveling needs at least one seller’s price offer: upload a bid, or tick “also contains the price offer” when adding the seller") :
     tab === "risk" && !S.risk && !S.can.risk ? renderUnavailable("Delivery risk needs the project schedule and a procurement log (CSV files, under “More options” when you create the project)") :
     tab === "prequal" && !Object.keys(S.prequal).length && !S.can.prequal ? renderUnavailable("Pre-qualification needs each seller’s company papers (insurance certificate, bonding letter, safety record): add them on each seller’s card") :
@@ -1280,7 +1406,7 @@ async function runLive(skipConfirm = false) {
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest(".clamp");
   if (c) { c.classList.toggle("open"); return; }
-  const t = ev.target.closest("[data-tab],[data-filter],[data-finding],[data-pq],[data-src],[data-act],[data-remove],[data-rmreq],[data-lang],[data-rename],[data-open]");
+  const t = ev.target.closest("[data-tab],[data-filter],[data-finding],[data-pq],[data-cand],[data-vend],[data-src],[data-act],[data-remove],[data-rmreq],[data-lang],[data-rename],[data-open]");
   if (!t) return;
   if (t.dataset.lang) { lang = t.dataset.lang; render(); return; }
   if (t.dataset.open) {
@@ -1310,6 +1436,8 @@ document.addEventListener("click", (ev) => {
   else if (t.dataset.filter) { filter = t.dataset.filter; render(); }
   else if (t.dataset.finding) { const [vid, rid] = t.dataset.finding.split("|"); showFinding(vid, rid); }
   else if (t.dataset.pq) { const [vid, cid] = t.dataset.pq.split("|"); showPrequal(vid, cid); }
+  else if (t.dataset.cand) { const [ci, rid] = t.dataset.cand.split("|"); showCandidateLine(ci, rid); }
+  else if (t.dataset.vend) showVendor(t.dataset.vend);
   else if (t.dataset.src) { showDoc(JSON.parse(t.dataset.src)); }
   else if (t.dataset.act === "replay") replay();
   else if (t.dataset.act === "live") runLive();
@@ -1321,6 +1449,7 @@ document.addEventListener("submit", (ev) => {
   else if (ev.target.matches(".rename")) { ev.preventDefault(); saveRename(ev.target); }
   else if (ev.target.matches("#fUnlock")) { ev.preventDefault(); unlock(ev.target); }
   else if (ev.target.matches("#fReq")) { ev.preventDefault(); addRequirement(ev.target); }
+  else if (ev.target.matches("#fProducts,#fSuppliers")) { ev.preventDefault(); runDiscovery(ev.target); }
 });
 $("#btnReplay").addEventListener("click", replay);
 $("#btnLive").addEventListener("click", () => (runCtl ? stopRun() : runLive()));

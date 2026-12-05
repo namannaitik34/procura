@@ -129,7 +129,49 @@ def assess_delivery_risk(schedule_path: str, procurement_log_path: str, as_of: s
                                  receiving_buffer_days)
 
 
+@server.tool(
+    title="Find equivalent products",
+    description=(
+        "When a specified or offered product is late or unavailable, find equivalents from other manufacturers. "
+        "Searches the web (or, in offline mode or with `library`, a local folder of data sheets), keeps only pages "
+        "that are a manufacturer's data sheet, and checks each one against the spec's Part 2 product lines exactly as "
+        "a submittal is checked: every quote verified on the page, every number re-checked with units. Returns "
+        "candidates ranked likely_equivalent / unconfirmed / falls_short, each with the lines it meets, the lines it "
+        "falls short on and the lines its data sheet does not show. item: what is needed, e.g. '4000 A 480 V "
+        "switchboard'. unavailable: the late product. exclude_makers: manufacturers to leave out. requirements: reuse "
+        "extract_spec_requirements output to skip extraction. Always needs_human: a substitution needs the engineer "
+        "of record's approval."
+    ),
+)
+def find_equivalent_products(spec_path: str, item: str, unavailable: str = "", exclude_makers: list[str] | None = None,
+                             requirements: list[dict[str, Any]] | None = None, max_candidates: int = 3,
+                             library: str | None = None) -> dict[str, Any]:
+    return api.run_product_discovery(spec_path, item, unavailable, exclude_makers, requirements, max_candidates,
+                                     library)
+
+
+@server.tool(
+    title="Find new suppliers",
+    description=(
+        "Widen the supplier or subcontractor pool beyond the team's contact list using public information. Searches "
+        "the web (or, in offline mode or with `library`, a local folder of directories and company pages), downloads "
+        "each page, and lists the companies shown doing the trade, each with quotes for its name, capability, "
+        "location and every must-have (e.g. 'UL 891'), all checked against the page text; unconfirmed companies are "
+        "dropped and listed. Ranked by must-haves met, region confirmed and number of independent pages. exclude: "
+        "companies already known (e.g. current bidders). Each company comes with the next step (pre-qualification); "
+        "always needs_human: a person decides whom to contact."
+    ),
+)
+def find_new_suppliers(trade: str, region: str = "", must_have: list[str] | None = None,
+                       exclude: list[str] | None = None, max_pages: int = 6, max_vendors: int = 10,
+                       library: str | None = None) -> dict[str, Any]:
+    return api.run_vendor_discovery(trade, region, must_have, exclude, max_pages, max_vendors, library)
+
+
 def main() -> None:
+    from .offline import enforce_if_offline
+
+    enforce_if_offline()
     server.run("streamable-http" if "--http" in sys.argv else "stdio")
 
 

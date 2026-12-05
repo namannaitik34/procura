@@ -155,7 +155,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.03em; }
 .pipe::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, var(--green), var(--amber)); }
 .pipe span { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--amber-2); box-shadow: 0 0 12px var(--amber); animation: travel 2.2s linear infinite; }
 @keyframes travel { from { transform: translateX(-40px); opacity: 0; } 20%, 80% { opacity: 1; } to { transform: translateX(40px); opacity: 0; } }
-.sp4 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
+.sp4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
 .sp4 article { position: relative; padding: 24px 22px; border-radius: 16px; background: var(--bg-3); border: 1px solid var(--line); }
 .sp4 article::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; background: linear-gradient(90deg, var(--amber), transparent); opacity: .7; }
 .spn { position: absolute; right: 18px; top: 16px; font: 700 13px "JetBrains Mono", monospace; color: var(--mut); opacity: .45; }
@@ -167,7 +167,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.03em; }
 .badge.sim { background: rgba(61,220,132,.12); color: var(--green); }
 .io { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--mut); font-size: 12px; }
 .io span { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 3px 7px; border-radius: 6px; background: rgba(var(--tint),.05); color: var(--txt-2); }
-@media (max-width: 1240px) { .sp4 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1240px) { .sp4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 1000px) { .sp4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .sp4 { grid-template-columns: 1fr; } .flow { flex-direction: column; } .pipe { width: auto; height: 40px; } .pipe::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; } .pipe span { animation: none; } }
 

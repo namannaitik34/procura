@@ -34,5 +34,22 @@
     "dir": "demo/snapshot",
     "label": "Recorded run - Claude Opus 5.5, 2026-11-26"
   },
-  "prequal_required_through": "2027-12-31"
+  "prequal_required_through": "2027-12-31",
+  "discovery": {
+    "item": "4000 A 480 V main switchboard, 65 kA fully rated",
+    "unavailable": "Westmark Switchgear Co. WSB-4000 (44 to 48 weeks)",
+    "exclude_makers": [
+      "Westmark Switchgear"
+    ],
+    "trade": "UL 891 switchboard manufacturers and assemblers",
+    "region": "Texas",
+    "must_have": [
+      "UL 891"
+    ],
+    "exclude_vendors": [
+      "Northbridge Electric Mfg.",
+      "Calder Power Systems",
+      "Westmark Switchgear Co."
+    ]
+  }
 }

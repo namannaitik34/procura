@@ -11,7 +11,7 @@
   <script>/* theme before first paint: the saved choice, else the system's */
     (function () { var t = null; try { t = localStorage.getItem("procura-theme"); } catch (e) {}
       document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); })();</script>
-  <link rel="stylesheet" href="/static/landing.css?v=25">
+  <link rel="stylesheet" href="/static/landing.css?v=26">
 </head>
 <body class="lp">
 
@@ -124,14 +124,14 @@
 <section class="sec dark" id="powers">
   <div class="in">
     <p class="kicker green">What Procura powers</p>
-    <h2 class="huge">One request from Amber.<br>Five specialists answer.</h2>
+    <h2 class="huge">One request from Amber.<br>Seven specialists answer.</h2>
     <p class="lead">Amber runs the project. When a step needs deep procurement expertise, it calls Procura over MCP and gets
       back structured answers with sources, confidence and a clear hand-off when a person must decide.</p>
 
     <div class="flow">
       <div class="node amber-node"><span class="nk">Generalist agent</span><b>Amber</b><small>plans the work, calls a specialist</small></div>
       <div class="pipe" aria-hidden="true"><span></span></div>
-      <div class="node core"><span class="nk">MCP server · 6 tools</span><b>Procura</b><small>one shared output format</small></div>
+      <div class="node core"><span class="nk">MCP server · 8 tools</span><b>Procura</b><small>one shared output format</small></div>
     </div>
 
     <div class="sp4">
@@ -150,6 +150,15 @@
       <article><span class="badge sim">Simulation · $0</span><span class="spn">05</span><h3>Delivery risk</h3>
         <p>Ranks what will really hold up the job, with the chance of being late and the price of every fix.</p>
         <div class="io"><span>schedule + dates</span>→<span>ranked risks</span></div></article>
+      <article><span class="badge llm">AI + code check</span><span class="spn">06</span><h3>Equivalent products</h3>
+        <p>When the chosen product is late, finds other makers’ data sheets and checks each one line by line against the spec.</p>
+        <div class="io"><span>item + spec</span>→<span>ranked equivalents</span></div></article>
+      <article><span class="badge llm">AI + code check</span><span class="spn">07</span><h3>New suppliers</h3>
+        <p>Widens the bidder list from public pages. Every company, capability and location is quoted from a page and checked.</p>
+        <div class="io"><span>trade + region</span>→<span>sourced companies</span></div></article>
+      <article><span class="badge sim">Runs offline</span><span class="spn">08</span><h3>Private deployment</h3>
+        <p>The same specialists on an open-weight model on your own machine. Every outside connection is blocked; one command.</p>
+        <div class="io"><span>run_private.ps1</span>→<span>nothing leaves</span></div></article>
     </div>
   </div>
 </section>
@@ -224,7 +233,7 @@
       <div class="tcard">
         <h3>What every specialist must do</h3>
         <ul class="req">
-          <li><span class="ok">✓</span><div><b>Callable by another agent</b><small>MCP server with 6 tools; each works on its own</small></div></li>
+          <li><span class="ok">✓</span><div><b>Callable by another agent</b><small>MCP server with 8 tools; each works on its own</small></div></li>
           <li><span class="ok">✓</span><div><b>Structured in, structured out</b><small>one JSON envelope shared by every specialist</small></div></li>
           <li><span class="ok">✓</span><div><b>Sources for every answer</b><small>document, page or row, with the quote verified in code</small></div></li>
           <li><span class="ok">✓</span><div><b>Confidence and hand-off</b><small>confidence set by code from the evidence; <code>needs_human</code> with reasons</small></div></li>
@@ -243,9 +252,9 @@
           <li><span class="st built">Built</span>Lead time prediction</li>
           <li><span class="st built">Built</span>Schedule and delivery risk</li>
           <li><span class="st built">Built</span>Vendor pre-qualification <small>insurance, bonding vs the bid, safety, licence; conflicting papers flagged</small></li>
-          <li><span class="st part">Partly</span>Product discovery <small>“or equivalent” substitutes recognised and sent for review</small></li>
-          <li><span class="st next">Next</span>Vendor and subcontractor discovery</li>
-          <li><span class="st next">Next</span>Private deployment with open-weight models</li>
+          <li><span class="st built">Built</span>Product discovery <small>other makers’ data sheets checked against the spec’s product lines</small></li>
+          <li><span class="st built">Built</span>Vendor and subcontractor discovery <small>every claim quoted from a public page and checked</small></li>
+          <li><span class="st built">Built</span>Private deployment with open-weight models <small>local model, outside connections blocked, one command</small></li>
         </ul>
         <h3 class="mt">Going deeper</h3>
         <ul class="deep">

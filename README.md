@@ -20,9 +20,14 @@ score, and hands off to a human when it isn't sure.
 | 3 | **Lead-time prediction** | ✅ built | procurement-log item + history → P10/P50/P90 arrival dates, every driver and assumption cited |
 | 4 | **Schedule & delivery risk** | ✅ built | schedule + procurement log + bid leveling → ranked risks, P(late), slip beyond float, what-if actions |
 | 5 | **Vendor pre-qualification** | ✅ built | seller's company papers + criteria (+ bid leveling) → per-criterion meets / fails / missing / expires too soon / needs review, a prequalified / conditional / not prequalified decision, the documents to request, and whether the recommended award can stand |
+| 6 | **Product discovery** | ✅ built | item + spec (+ the late product) → equivalent products from other manufacturers, each data sheet checked against the spec's product lines: likely equivalent / unconfirmed / falls short, with the lines it meets, misses or does not show |
+| 7 | **Vendor & subcontractor discovery** | ✅ built | trade + region + must-haves → real companies from public pages, every name, capability, location and must-have quoted and checked, ranked, each with its next step (pre-qualification) |
+| 8 | **Private deployment** | ✅ built | the same specialists on an open-weight model served locally (Ollama), offline mode that blocks every outside connection, local library search, one command: `.\run_private.ps1` |
 
 Specialists chain: compliance deviations feed bid leveling; the leveled bids feed pre-qualification (bonding is
-checked against each seller's own leveled bid) and the awarded vendor's lead time feeds the risk agent.
+checked against each seller's own leveled bid) and the awarded vendor's lead time feeds the risk agent. When the
+award's lead time is too long, product discovery looks for equivalents, and vendor discovery widens the bidder list;
+new companies then go through pre-qualification.
 
 ## How it avoids making things up
 
@@ -131,6 +136,70 @@ already holds them).
 The recorded demo includes this step (Claude Opus 5.5, 2026-12-05): Northbridge *prequalified*, Calder *not
 prequalified*, Westmark *conditional*, with every quote verified. `record_prequal.ps1` records it again with your key.
 
+## How product discovery works
+
+When the chosen product is late or unavailable (in the demo, Westmark's switchboard quotes 44 to 48 weeks), the team
+needs a true equivalent quickly. Procura:
+
+1. asks the model for a few search queries from the item and its key ratings;
+2. searches the web (the model's server-side web search tool returns result links only) or, offline, a local
+   library of data sheets ([data/library/products](data/library/products)), and **downloads each page itself** with
+   the same fenced fetcher used for document links, so the text it checks against never comes from the model;
+3. asks the model whose product each page describes, with a quote; code checks the quote is on the page and drops
+   pages that are not data sheets, the unavailable maker, and repeats (each with the reason, shown in the app);
+4. checks each candidate's data sheet against the spec's **Part 2 product lines** with the compliance specialist, so
+   every quote is verified and every number re-checked with units. Submittal paperwork (shop drawings, test
+   reports) is not something a data sheet can show, so it is left out;
+5. ranks: **likely equivalent** (every critical line met), **unconfirmed** (the sheet is silent or unclear on a
+   critical line: ask the maker), **falls short** (a critical line deviates). When the model and the unit check
+   disagree (it called 50 kA compliant against "at least 65 kA"), the line goes to a person.
+
+A substitution always needs the engineer of record's approval, so the result always asks for a person.
+
+## How vendor discovery works
+
+Finding new suppliers often depends on someone's contact list. Procura searches public pages for the trade and region
+(supplier directories, association member lists, company pages), downloads them, and asks the model to list the
+companies they show, quoting each company's name, what it does, where it is and each must-have the buyer gave (for
+example `UL 891`). Code checks every quote on the page: a company whose name or capability cannot be found is
+**dropped and listed**, and a region or must-have counts only when a verified quote contains it. The same company on
+several pages is merged and each page adds a source. Ranking: must-haves met, region confirmed, number of pages.
+Companies already known (the current bidders) are left out. Public pages cannot show insurance or bonding, so every
+company comes with its next step: the pre-qualification questionnaire. A person decides whom to contact.
+
+The demo searches a small invented library ([data/library/vendors](data/library/vendors)); with a cloud key and
+"Where to look: The web" it searches the real web. `record_discovery.ps1` records both specialists with your key.
+
+## Private deployment (offline, open-weight model)
+
+Data center owners and government projects often cannot send project documents to a public cloud. Procura runs the
+same specialists entirely on one machine or a private server:
+
+```powershell
+.\run_private.ps1
+```
+
+One command: it checks for [Ollama](https://ollama.com/download) (install once), picks a model that fits the GPU
+(`qwen3:8b` with 7 GB or more of GPU memory, else `qwen3:4b`), downloads it the first time, starts the local model
+server, and opens the app with **offline mode** on. `-Mcp` starts the MCP server for Amber instead; `-Eval` scores the
+local model on the same gold answers as the cloud model; `-Model` picks another open-weight model.
+
+What offline mode (`PROCURA_OFFLINE=1`) guarantees:
+
+- **Local model only.** Every specialist uses the open-weight model through Ollama's structured-output (JSON schema)
+  mode; the reply is validated with the same Pydantic schemas and passes the same code checks (quotes, units, dates)
+  as the cloud model's. A reply that does not fit the schema is retried once, then refused.
+- **Nothing leaves the machine.** Inside Procura every connection and DNS lookup that is not to this machine (or the
+  private model server named in `OLLAMA_HOST` / `PROCURA_PRIVATE_HOSTS`) is blocked, so a missed code path fails
+  loudly instead of sending data out. Cloud keys are removed from the process.
+- **No silent truncation.** A local model has a smaller context window. Procura refuses a prompt that would not fit
+  (`PROCURA_NUM_CTX`, default 32,768 tokens) instead of letting the server cut the document.
+- **Local search.** Discovery searches the local library folder; document links are refused.
+
+Our setup: a laptop with an NVIDIA RTX 3050 Laptop GPU (4 GB), AMD Ryzen 5 7535HS, 16 GB RAM, Windows 11, running
+`qwen3:4b`. Accuracy and speed on the gold set are recorded by `.\run_private.ps1 -Eval` in
+`eval/results/local_*.txt`; see "Models, cost, latency".
+
 ## Documents in other languages
 
 Specs, submittals, bids and tables can be in **German, Russian, Ukrainian, French, Spanish, Italian, Polish, Dutch**
@@ -196,7 +265,8 @@ Schemas live in [procura/schemas.py](procura/schemas.py).
 
 ## Setup
 
-Requires Python 3.10+ and an Anthropic API key.
+Requires Python 3.10+ and an Anthropic API key, or, for private deployment, [Ollama](https://ollama.com/download)
+and no key at all (see "Private deployment").
 
 ```powershell
 pip install -e ".[dev]"
@@ -311,6 +381,18 @@ Pre-qualify a seller from its company papers (add `--leveling` to check bonding 
 python -m procura.cli prequal --doc data/project_alpha/prequal/prequal_vendor_c_westmark.md --vendor-id vendor_c_westmark --vendor "Westmark Switchgear Co." --as-of 2026-11-26 --required-through 2027-12-31 --leveling demo/snapshot/leveling.json
 ```
 
+Find equivalent products for a late item (searches the web; `--library data/library` searches the sample library):
+
+```powershell
+python -m procura.cli products --spec data/project_alpha/spec/262413_switchboards.md --item "4000 A 480 V switchboard, 65 kA fully rated" --unavailable "Westmark Switchgear Co. WSB-4000" --exclude Westmark --requirements demo/snapshot/requirements.json --library data/library
+```
+
+Find new suppliers:
+
+```powershell
+python -m procura.cli suppliers --trade "UL 891 switchboard manufacturers" --region Texas --must-have "UL 891" --exclude "Northbridge Electric Mfg." --library data/library
+```
+
 Or run the whole chain (compliance for every vendor, then leveling, then a check against gold answers):
 
 ```powershell
@@ -338,8 +420,11 @@ MCP client config (Amber or any MCP client):
 }
 ```
 
+For a private deployment, use `run_private.ps1 -Mcp` as the command, or set
+`"env": { "PROCURA_OFFLINE": "1", "PROCURA_LOCAL_MODEL": "qwen3:4b" }` with Ollama running.
+
 MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `prequalify_vendor`,
-`predict_lead_time`, `assess_delivery_risk`.
+`predict_lead_time`, `assess_delivery_risk`, `find_equivalent_products`, `find_new_suppliers`.
 
 Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
 output to `runs/<run_id>.json`.
@@ -444,8 +529,12 @@ Raw outputs: `eval/results/beta_run1_frozen_*.txt` and `eval/results/beta_run2_p
 | Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
 | Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
+| Equivalent products, 3 candidates (about 9 calls) | estimate about $0.50 and 2 to 3 minutes; plus $0.01 per web search when searching the web. `record_discovery.ps1` measures it |
+| New suppliers (2 calls) | estimate about $0.10 and under a minute; plus $0.01 per web search |
+| Private deployment | open-weight model on your own hardware: $0 per run; speed and accuracy from `run_private.ps1 -Eval` |
 
-Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10.
+Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10; web search $10
+per 1,000 searches. Local models cost nothing per run.
 
 ## Data
 
@@ -459,7 +548,9 @@ procura/
   ingest.py         PDF / Markdown → page-tagged documents
   grounding.py      verbatim-quote verification (anti-hallucination)
   units.py          unit normalization + numeric comparison
-  llm.py            model structured-output wrapper, usage + cost tracking
+  llm.py            model structured-output wrapper (cloud or local open-weight), usage + cost tracking
+  web.py            discovery search: web search + fenced page fetcher, or the local library
+  offline.py        offline mode: blocks every connection that is not to this machine
   specialists/      one module per specialist
   api.py            entry points shared by CLI and MCP
   server.py         MCP server
@@ -468,6 +559,7 @@ procura/
 demo/               project definition + recorded real-model run for replay
 data/project_alpha/ synthetic spec + 3 vendor submittals, bids and company papers (prequal/)
 data/reference/     lead-time history, approval cycles, default pre-qualification criteria
+data/library/       sample data sheets and supplier pages (invented) searched by discovery offline
 eval/               gold labels + eval runner
 tests/              offline tests
 ```

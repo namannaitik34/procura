@@ -1,10 +1,16 @@
 """Thin LLM layer: one structured call in, one validated Pydantic object out.
 
-Specialists depend on the `LLM` protocol, not on Anthropic directly, so tests
-run offline with a fake and the model can be swapped via env vars:
+Specialists depend on the `LLM` protocol, not on a vendor, so tests run with a fake and the model is chosen by
+env vars:
 
-    PROCURA_MODEL   (default claude-opus-5-5)
-    PROCURA_EFFORT  (default high)   low | medium | high | xhigh | max
+    PROCURA_BACKEND     anthropic (default) | local
+    PROCURA_MODEL       cloud model (default claude-opus-5-5)
+    PROCURA_EFFORT      cloud effort (default high)   low | medium | high | xhigh | max
+    PROCURA_LOCAL_MODEL open-weight model served by Ollama (default qwen3:8b)
+    OLLAMA_HOST         where Ollama listens (default http://127.0.0.1:11434)
+    PROCURA_NUM_CTX     local context window in tokens (default 32768)
+
+PROCURA_OFFLINE=1 always means the local backend: no prompt or document leaves the machine.
 """
 
 from __future__ import annotations
@@ -105,5 +111,85 @@ class AnthropicLLM:
         return parsed
 
 
+class LocalLLM:
+    """An open-weight model served on this machine (or your private network) by Ollama. Structured output comes from
+    Ollama's JSON-schema constrained decoding; the reply is validated with the same Pydantic schema as the cloud
+    model's, and the same code checks run on it afterwards."""
+
+    CHARS_PER_TOKEN = 3.2  # conservative; used only to refuse prompts that would not fit
+
+    def __init__(self, model: str | None = None, host: str | None = None, num_ctx: int | None = None):
+        self.model = model or os.getenv("PROCURA_LOCAL_MODEL", "qwen3:8b")
+        host = host or os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+        self.host = (host if "://" in host else f"http://{host}").rstrip("/")
+        self.num_ctx = num_ctx or int(os.getenv("PROCURA_NUM_CTX", "32768"))
+        self.think = os.getenv("PROCURA_LOCAL_THINK", "").lower() in ("1", "true", "yes")
+        self.usage = Usage(model=f"local:{self.model}")
+
+    def _post(self, body: dict) -> dict:
+        import json
+        import urllib.error
+        import urllib.request
+
+        req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=int(os.getenv("PROCURA_LOCAL_TIMEOUT", "1800"))) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 404:
+                raise RuntimeError(f"local model '{self.model}' is not pulled; run: ollama pull {self.model}") from e
+            raise RuntimeError(f"local model server error {e.code}: {detail}") from e
+        except (urllib.error.URLError, OSError) as e:
+            raise RuntimeError(f"no local model server at {self.host} ({getattr(e, 'reason', e)}); start Ollama "
+                               "(run_private.ps1 does)") from e
+
+    def parse(self, *, system: str, user: str, schema: type[T], task: str) -> T:
+        from pydantic import ValidationError
+
+        est = int((len(system) + len(user)) / self.CHARS_PER_TOKEN)
+        if est > self.num_ctx * 0.8:
+            raise RuntimeError(f"task '{task}' needs about {est} tokens, over the local context window "
+                               f"({self.num_ctx}); raise PROCURA_NUM_CTX or split the document")
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        last_err = ""
+        for attempt in range(2):
+            body = {"model": self.model, "messages": messages, "format": schema.model_json_schema(),
+                    "stream": False, "options": {"temperature": 0, "num_ctx": self.num_ctx}}
+            if self.think:
+                body["think"] = True
+            t0 = time.perf_counter()
+            resp = self._post(body)
+            dt = time.perf_counter() - t0
+            pin, pout = int(resp.get("prompt_eval_count") or 0), int(resp.get("eval_count") or 0)
+            self.usage.calls += 1
+            self.usage.input_tokens += pin
+            self.usage.output_tokens += pout
+            self.usage.latency_s += dt
+            self.usage.log.append({"task": task, "model": self.usage.model, "stop_reason": resp.get("done_reason"),
+                                   "input_tokens": pin, "output_tokens": pout, "latency_s": round(dt, 2)})
+            if pin >= self.num_ctx - 8:
+                raise RuntimeError(f"task '{task}' filled the local context window ({self.num_ctx} tokens), so the "
+                                   "input may have been cut; raise PROCURA_NUM_CTX or split the document")
+            if resp.get("done_reason") == "length":
+                raise RuntimeError(f"output truncated on task '{task}'; raise PROCURA_NUM_CTX")
+            content = (resp.get("message") or {}).get("content", "")
+            try:
+                return schema.model_validate_json(content)
+            except ValidationError as e:
+                last_err = str(e)[:500]
+                messages = messages + [{"role": "assistant", "content": content},
+                                       {"role": "user", "content": f"That JSON did not match the schema: {last_err}. "
+                                                                   "Reply again with corrected JSON only."}]
+        raise RuntimeError(f"local model gave no valid structured output for task '{task}': {last_err}")
+
+
+def backend() -> str:
+    from .offline import is_offline
+
+    return "local" if is_offline() else os.getenv("PROCURA_BACKEND", "anthropic").strip().lower()
+
+
 def default_llm() -> LLM:
-    return AnthropicLLM()
+    return LocalLLM() if backend() == "local" else AnthropicLLM()

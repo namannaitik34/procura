@@ -208,3 +208,65 @@ def run_prequalification(
                                            "criteria": str(criteria_path or PREQUAL_CRITERIA), "as_of": as_of,
                                            "with_leveling": leveling is not None}, out, llm.usage.since(m).log)
     return out
+
+
+def run_product_discovery(
+    spec_path: str,
+    item: str,
+    unavailable: str = "",
+    exclude_makers: list[str] | None = None,
+    requirements: list[dict] | None = None,
+    max_candidates: int = 3,
+    library: str | None = None,
+    package: str = "",
+    llm: LLM | None = None,
+    searcher=None,
+) -> dict[str, Any]:
+    """Find equivalent products from other manufacturers and check each data sheet against the spec's product
+    lines. Searches the web, or the local library when offline or when `library` (a folder) is given."""
+    from .specialists import product_discovery as pd
+    from .web import default_searcher
+
+    llm = llm or default_llm()
+    searcher = searcher or default_searcher(library, kind="products")
+    m = llm.usage.mark()
+    spec = load_document(spec_path)
+    if requirements:
+        reqs = [Requirement.model_validate(r) for r in requirements]
+    else:
+        reqs, _ = compliance.extract_requirements(spec, llm)
+    env = pd.discover_products(spec, reqs, llm, searcher, item=item, unavailable=unavailable,
+                               exclude_makers=exclude_makers, max_candidates=max_candidates, package=package)
+    out = env.model_dump(mode="json")
+    out["run_id"] = record(pd.SPECIALIST, {"spec": spec_path, "item": item, "unavailable": unavailable,
+                                           "exclude_makers": exclude_makers or [], "searched_in": searcher.name,
+                                           "queries": searcher.usage.queries}, out, llm.usage.since(m).log)
+    return out
+
+
+def run_vendor_discovery(
+    trade: str,
+    region: str = "",
+    must_have: list[str] | None = None,
+    exclude: list[str] | None = None,
+    max_pages: int = 6,
+    max_vendors: int = 10,
+    library: str | None = None,
+    llm: LLM | None = None,
+    searcher=None,
+) -> dict[str, Any]:
+    """Find companies doing a trade in a region from public pages, each claim quoted and checked against the page.
+    Searches the web, or the local library when offline or when `library` (a folder) is given."""
+    from .specialists import vendor_discovery as vd
+    from .web import default_searcher
+
+    llm = llm or default_llm()
+    searcher = searcher or default_searcher(library, kind="vendors")
+    m = llm.usage.mark()
+    env = vd.discover_vendors(llm, searcher, trade=trade, region=region, must_have=must_have, exclude=exclude,
+                              max_pages=max_pages, max_vendors=max_vendors)
+    out = env.model_dump(mode="json")
+    out["run_id"] = record(vd.SPECIALIST, {"trade": trade, "region": region, "must_have": must_have or [],
+                                           "exclude": exclude or [], "searched_in": searcher.name,
+                                           "queries": searcher.usage.queries}, out, llm.usage.since(m).log)
+    return out

@@ -70,6 +70,7 @@ class RunMeta(BaseModel):
     cost_usd: float = 0.0
     latency_s: float = 0.0
     llm_calls: int = 0
+    web_searches: int = Field(default=0, description="Searches run (web or local library)")
     started_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 

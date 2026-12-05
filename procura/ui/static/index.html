@@ -10,7 +10,7 @@
   <script>/* theme before first paint: the saved choice, else the system's */
     (function () { var t = null; try { t = localStorage.getItem("procura-theme"); } catch (e) {}
       document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); })();</script>
-  <link rel="stylesheet" href="/static/styles.css?v=30">
+  <link rel="stylesheet" href="/static/styles.css?v=31">
 </head>
 <body>
 <div class="shell">
@@ -27,6 +27,7 @@
         <button data-tab="leveling" class="step"><span class="n">2</span><span class="lbl">Bid leveling</span></button>
         <button data-tab="prequal" class="step"><span class="n">3</span><span class="lbl">Pre-qualification</span></button>
         <button data-tab="risk" class="step"><span class="n">4</span><span class="lbl">Delivery risk</span></button>
+        <button data-tab="discover" class="step"><span class="n">5</span><span class="lbl">Find alternatives</span></button>
         <span class="tn-sep" aria-hidden="true"></span>
         <button data-tab="trail" class="step"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span class="lbl">Audit trail</span></button>
       </nav>
@@ -60,7 +61,7 @@
   <div class="scrim" id="scrim" hidden></div>
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
-  <script src="/static/app.js?v=30"></script>
+  <script src="/static/app.js?v=31"></script>
   <script>/* theme switch: remembered on this browser; follows the system until it is used */
   (function () {
     var root = document.documentElement, btn = document.getElementById("themeBtn");

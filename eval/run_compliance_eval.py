@@ -2,7 +2,8 @@
 
     python eval/run_compliance_eval.py [--gold eval/gold/project_alpha_compliance.json]
 
-Uses the real model (needs ANTHROPIC_API_KEY). Requirements are extracted once
+Uses the real model: the cloud one (needs ANTHROPIC_API_KEY), or the local open-weight one with
+PROCURA_BACKEND=local (run_private.ps1 -Eval). Requirements are extracted once
 and reused for every vendor, exactly as Amber would do it.
 
 Metrics
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from procura import api  # noqa: E402
-from procura.llm import AnthropicLLM  # noqa: E402
+from procura.llm import default_llm  # noqa: E402
 
 SEVERITY = ["deviates", "missing", "needs_review", "complies"]
 PROBLEM = {"deviates", "missing"}
@@ -48,7 +49,7 @@ def main() -> int:
     spec = str(ROOT / gold["spec"])
     sub_dir = Path(spec).parents[1] / "submittals"
 
-    llm = AnthropicLLM()
+    llm = default_llm()  # PROCURA_BACKEND=local scores the open-weight model on the same gold answers
     reqs = api.run_extract_requirements(spec, llm=llm)["result"]["requirements"]
 
     tot = dict(n=0, correct=0, gold_prob=0, caught=0, flagged=0, flagged_ok=0, false_approve=0,
@@ -79,7 +80,7 @@ def main() -> int:
                 rows.append(f"  {vendor:22s} {sec:6s} want {sorted(want_set)} got {have}")
 
     pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "n/a"  # noqa: E731
-    print(f"Model: {llm.model}  effort: {llm.effort}")
+    print(f"Model: {llm.usage.model}  effort: {getattr(llm, 'effort', 'n/a (local)')}  time: {llm.usage.latency_s:.0f} s")
     print(f"Paragraphs scored:      {tot['n']}")
     print(f"Status accuracy:        {pct(tot['correct'], tot['n'])}")
     print(f"Problem recall:         {pct(tot['caught'], tot['gold_prob'])}")

@@ -40,6 +40,9 @@ from starlette.staticfiles import StaticFiles
 
 from .. import api
 from ..ingest import load_document
+from ..llm import backend
+from ..offline import enforce_if_offline, is_offline
+from ..web import LIBRARY_DIR
 from ..specialists import compliance as comp
 from ..tables import read_csv
 from .links import fetch_link
@@ -70,6 +73,8 @@ class Session:
         self.risk: dict | None = None
         self.prequal: dict[str, dict] = {}  # vendor_id -> pre-qualification Envelope
         self.requirements: dict | None = None  # shared requirement-extraction run, when recorded
+        self.products: dict | None = None  # product discovery Envelope
+        self.suppliers: dict | None = None  # vendor discovery Envelope
         self.leveling_stale = False  # compliance changed after bid leveling ran
         self.docs = self._doc_index()
 
@@ -100,16 +105,27 @@ class Session:
         rels += [p[k] for k in ("schedule", "procurement_log", "checklist") if p.get(k)]
         if p.get("schedule"):
             rels += ["data/reference/lead_time_history.csv", "data/reference/submittal_cycles.csv"]
-        return {Path(r).stem: r for r in rels}
+        out = {Path(r).stem: r for r in rels}
+        for env in (getattr(self, "products", None), getattr(self, "suppliers", None)):
+            for d in ((env or {}).get("result") or {}).get("documents", []):
+                out[d["doc_id"]] = d["path"]
+        return out
+
+    def doc_url(self, doc_id: str) -> str | None:
+        for env in (self.products, self.suppliers):
+            for d in ((env or {}).get("result") or {}).get("documents", []):
+                if d["doc_id"] == doc_id and not d["url"].startswith("library:"):
+                    return d["url"]
+        return self.project.get("links", {}).get(doc_id)
 
     def state(self) -> dict[str, Any]:
         p = self.project
         bids = [v for v in p["vendors"] if v.get("bid")]
         return {
-            "project": p, "mode": self.mode, "has_key": bool(os.getenv("ANTHROPIC_API_KEY")),
-            "model": os.getenv("PROCURA_MODEL", "claude-opus-5-5"),
+            "project": p, "mode": self.mode, "has_key": can_run_live(),
+            "model": model_label(), "offline": is_offline(),
             "compliance": self.compliance, "leveling": self.leveling, "risk": self.risk, "prequal": self.prequal,
-            "requirements": self.requirements,
+            "requirements": self.requirements, "products": self.products, "suppliers": self.suppliers,
             "documents": sorted(self.docs),
             "source": p.get("source", "demo"),
             "locked": not self.unlocked,
@@ -117,7 +133,8 @@ class Session:
             "leveling_stale": self.leveling_stale,
             "can": {"replay": bool(p.get("snapshot")), "compliance": bool(p["vendors"]),
                     "leveling": bool(bids), "risk": bool(p.get("schedule")),
-                    "prequal": any(v.get("prequal") for v in p["vendors"])},
+                    "prequal": any(v.get("prequal") for v in p["vendors"]), "discovery": True},
+            "discovery": discovery_defaults(p),
         }
 
     def run_risk(self) -> dict:
@@ -184,6 +201,30 @@ async def _file_or_link(form, key: str, label: str) -> tuple[tuple[bytes, str] |
 Handler = Callable[[Request, Session], Awaitable[Response]]
 
 
+def discovery_defaults(p: dict) -> dict:
+    """Starting values for the discovery forms: the project's own (demo), else from its package and sellers."""
+    d = dict(p.get("discovery") or {})
+    d.setdefault("item", p.get("package", ""))
+    d.setdefault("unavailable", "")
+    d.setdefault("exclude_makers", [])
+    d.setdefault("trade", "")
+    d.setdefault("region", "")
+    d.setdefault("must_have", [])
+    d.setdefault("exclude_vendors", [v["name"] for v in p.get("vendors", [])])
+    return d
+
+
+def can_run_live() -> bool:
+    """Live runs need a cloud key, or the local open-weight backend (which needs none)."""
+    return backend() == "local" or bool(os.getenv("ANTHROPIC_API_KEY"))
+
+
+def model_label() -> str:
+    if backend() == "local":
+        return "local:" + os.getenv("PROCURA_LOCAL_MODEL", "qwen3:8b")
+    return os.getenv("PROCURA_MODEL", "claude-opus-5-5")
+
+
 def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | None = None) -> Starlette:
     demo = json.loads(project_path.read_text(encoding="utf-8"))
     code = (os.getenv("PROCURA_ACCESS_CODE", "") if access_code is None else access_code).strip()
@@ -242,7 +283,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             return JSONResponse({"doc_id": doc_id, "title": Path(rel).name, "kind": "text", "pages": [text]})
         d = load_document(ROOT / rel)
         return JSONResponse({"doc_id": doc_id, "title": d.title, "kind": "text", "pages": d.pages,
-                             "source_url": s.project.get("links", {}).get(doc_id)})
+                             "source_url": s.doc_url(doc_id)})
 
     async def replay(_: Request, s: Session):
         if not s.project.get("snapshot"):
@@ -258,6 +299,9 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.requirements = json.loads(req.read_text(encoding="utf-8")) if req.exists() else None
             s.prequal = {v["vendor_id"]: json.loads(f.read_text(encoding="utf-8")) for v in s.project["vendors"]
                          if (f := snap / f"prequal_{v['vendor_id']}.json").exists()}
+            s.products = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "products.json").exists() else None
+            s.suppliers = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "suppliers.json").exists() else None
+            s.docs = s._doc_index()
             s.mode = "replay"
             await run_in_threadpool(s.run_risk)
         return JSONResponse(s.state())
@@ -265,11 +309,12 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
     async def reset(_: Request, s: Session):
         with s.lock:
             s.compliance, s.leveling, s.risk, s.requirements, s.mode = {}, None, None, None, "live"
-            s.prequal = {}
+            s.prequal, s.products, s.suppliers = {}, None, None
+            s.docs = s._doc_index()
         return JSONResponse(s.state())
 
     def _need_key():
-        if not os.getenv("ANTHROPIC_API_KEY"):
+        if not can_run_live():
             return JSONResponse({"error": "ANTHROPIC_API_KEY is not set for the UI server. Start it with "
                                           "run_ui.ps1 to enter a key, or use the recorded run."}, status_code=400)
         return None
@@ -420,6 +465,61 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."},
                                 status_code=409)
         s.prequal[vid] = out
+        s.mode = "live"
+        return JSONResponse(s.state())
+
+    def _where(body: dict) -> str | None:
+        """None = the web; else the local library folder (always the library in offline mode)."""
+        return str(LIBRARY_DIR) if is_offline() or body.get("where", "library") != "web" else None
+
+    def _terms(x) -> list[str]:
+        items = x if isinstance(x, list) else str(x or "").split(",")
+        return [str(t).strip()[:120] for t in items if str(t).strip()][:10]
+
+    async def run_products(request: Request, s: Session):
+        """Find equivalent products for this project's spec (Part 2 product lines)."""
+        if (err := _need_key()) is not None:
+            return err
+        body = await request.json()
+        item = str(body.get("item", "")).strip()[:200]
+        if not item:
+            return JSONResponse({"error": "Say what is needed, e.g. '4000 A 480 V switchboard'."}, status_code=400)
+        p = s.project
+        reqs = (s.requirements or {}).get("result", {}).get("requirements")
+        if not reqs:  # reuse the requirements a compliance run already extracted, instead of paying again
+            env = next(iter(s.compliance.values()), None)
+            reqs = [f["requirement"] for f in (env or {}).get("result", {}).get("findings", [])
+                    if f["requirement"].get("origin") == "spec"] or None
+        out = await run_in_threadpool(api.run_product_discovery, s.path(p["spec"]), item,
+                                      str(body.get("unavailable", "")).strip()[:200], _terms(body.get("exclude")),
+                                      reqs, max(1, min(int(body.get("max", 3) or 3), 5)), _where(body),
+                                      p.get("package", ""))
+        if s.project is not p:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."},
+                                status_code=409)
+        s.products = out
+        s.docs = s._doc_index()
+        s.mode = "live"
+        return JSONResponse(s.state())
+
+    async def run_suppliers(request: Request, s: Session):
+        """Find new suppliers or subcontractors for a trade and region."""
+        if (err := _need_key()) is not None:
+            return err
+        body = await request.json()
+        trade = str(body.get("trade", "")).strip()[:200]
+        if not trade:
+            return JSONResponse({"error": "Say which trade or product, e.g. 'UL 891 switchboard manufacturers'."},
+                                status_code=400)
+        p = s.project
+        out = await run_in_threadpool(api.run_vendor_discovery, trade, str(body.get("region", "")).strip()[:120],
+                                      _terms(body.get("must_have")), _terms(body.get("exclude")), 6, 10,
+                                      _where(body))
+        if s.project is not p:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."},
+                                status_code=409)
+        s.suppliers = out
+        s.docs = s._doc_index()
         s.mode = "live"
         return JSONResponse(s.state())
 
@@ -594,6 +694,8 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         Route("/api/run/leveling", per_session(run_leveling, guarded=True), **post),
         Route("/api/run/risk", per_session(run_risk), **post),
         Route("/api/run/prequal", per_session(run_prequal, guarded=True), **post),
+        Route("/api/run/products", per_session(run_products, guarded=True), **post),
+        Route("/api/run/suppliers", per_session(run_suppliers, guarded=True), **post),
         Route("/api/upload/project", per_session(upload_project, guarded=True), **post),
         Route("/api/upload/vendor", per_session(upload_vendor, guarded=True), **post),
         Route("/api/upload/remove_vendor", per_session(remove_vendor, guarded=True), **post),
@@ -623,7 +725,10 @@ def main(argv: list[str] | None = None) -> None:
     os.environ.setdefault("PROCURA_LOG_DIR", str(ROOT / "runs"))
     if a.host not in ("127.0.0.1", "localhost") and not os.getenv("PROCURA_ACCESS_CODE"):
         print("WARNING: listening publicly with no PROCURA_ACCESS_CODE: anyone can upload and run live checks on your key.")
-    print(f"Procura UI on http://{a.host}:{a.port}  (key {'set' if os.getenv('ANTHROPIC_API_KEY') else 'not set: replay only'}"
+    if enforce_if_offline():
+        print("OFFLINE MODE: local model only, local library search, every non-local connection blocked.")
+    print(f"Procura UI on http://{a.host}:{a.port}  (model {model_label()}"
+          f", {'live runs on' if can_run_live() else 'no key: replay only'}"
           f", access code {'on' if os.getenv('PROCURA_ACCESS_CODE') else 'off'})")
     uvicorn.run(build_app(Path(a.project)), host=a.host, port=a.port, log_level="warning",
                 proxy_headers=True, forwarded_allow_ips="*")

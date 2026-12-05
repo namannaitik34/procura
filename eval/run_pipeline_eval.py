@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from procura import api  # noqa: E402
-from procura.llm import AnthropicLLM  # noqa: E402
+from procura.llm import default_llm  # noqa: E402
 
 
 def main() -> int:
@@ -28,7 +28,7 @@ def main() -> int:
     gold = json.loads(Path(a.gold).read_text(encoding="utf-8"))
     p = lambda rel: str(ROOT / rel)  # noqa: E731
 
-    llm = AnthropicLLM()
+    llm = default_llm()  # PROCURA_BACKEND=local scores the open-weight model on the same gold answers
     reqs = api.run_extract_requirements(p(gold["spec"]), llm=llm)["result"]["requirements"]
     compliance = {}
     for vid, g in gold["vendors"].items():
@@ -68,7 +68,7 @@ def main() -> int:
     print("Award reasons:")
     for r in rep["award_reasons"]:
         print(f"  - {r}")
-    print(f"\nModel {llm.model} | calls {llm.usage.calls} | tokens {llm.usage.input_tokens} in / "
+    print(f"\nModel {llm.usage.model} | calls {llm.usage.calls} | tokens {llm.usage.input_tokens} in / "
           f"{llm.usage.output_tokens} out | cost ${llm.usage.cost_usd} | LLM time {llm.usage.latency_s:.0f}s")
     return 0 if passed == len(checks) else 1
 

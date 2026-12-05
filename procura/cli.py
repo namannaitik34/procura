@@ -50,7 +50,41 @@ def main(argv: list[str] | None = None) -> int:
     pq.add_argument("--required-through", help="ISO date insurance must stay in force until")
     pq.add_argument("--leveling", help="level_bids Envelope JSON, for the bonding check and the award check")
 
+    fp = sub.add_parser("products", help="find equivalent products from other manufacturers")
+    fp.add_argument("--spec", required=True)
+    fp.add_argument("--item", required=True, help="what is needed, e.g. '4000 A 480 V switchboard'")
+    fp.add_argument("--unavailable", default="", help="the late or unavailable product")
+    fp.add_argument("--exclude", action="append", default=[], help="manufacturer to leave out (repeatable)")
+    fp.add_argument("--requirements", help="spec_requirements Envelope JSON, to skip extraction")
+    fp.add_argument("--max", type=int, default=3)
+    fp.add_argument("--library", help="search this folder instead of the web")
+
+    fv = sub.add_parser("suppliers", help="find new suppliers or subcontractors from public information")
+    fv.add_argument("--trade", required=True)
+    fv.add_argument("--region", default="")
+    fv.add_argument("--must-have", action="append", default=[])
+    fv.add_argument("--exclude", action="append", default=[], help="company already known (repeatable)")
+    fv.add_argument("--library", help="search this folder instead of the web")
+
     a = p.parse_args(argv)
+    from .offline import enforce_if_offline
+
+    enforce_if_offline()
+    if a.cmd == "products":
+        reqs = None
+        if a.requirements:
+            with open(a.requirements, encoding="utf-8") as f:
+                d = json.load(f)
+            reqs = d["result"]["requirements"] if "result" in d else d
+        out = api.run_product_discovery(a.spec, a.item, a.unavailable, a.exclude, reqs, a.max, a.library)
+        json.dump(out, sys.stdout, indent=2)
+        print()
+        return 0
+    if a.cmd == "suppliers":
+        out = api.run_vendor_discovery(a.trade, a.region, a.must_have, a.exclude, library=a.library)
+        json.dump(out, sys.stdout, indent=2)
+        print()
+        return 0
     if a.cmd == "leadtime":
         out = api.run_lead_time(a.log, a.tag, a.as_of)
     elif a.cmd == "risk":

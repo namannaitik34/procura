@@ -35,7 +35,8 @@ def test_engineer_creates_project_then_sellers_add_documents(client, tmp_path):
     assert r.status_code == 200, r.text
     s = r.json()
     assert s["source"] == "upload" and s["mode"] == "empty" and s["project"]["vendors"] == []
-    assert s["can"] == {"replay": False, "compliance": False, "leveling": False, "risk": False, "prequal": False}
+    assert s["can"] == {"replay": False, "compliance": False, "leveling": False, "risk": False, "prequal": False,
+                        "discovery": True}
     assert (tmp_path / "uploads" / s["project"]["project_id"] / "project.json").exists()
 
     s = client.post("/api/upload/vendor", data={"name": "Harrowgate Power"},

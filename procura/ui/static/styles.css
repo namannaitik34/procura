@@ -800,3 +800,23 @@ blockquote.unverified-q{text-decoration:line-through;opacity:.6}
 .theme-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn .moon, :root[data-theme="dark"] .theme-btn .sun { display: none; }
 :root[data-theme="dark"] .theme-btn .moon { display: block; }
+
+/* find alternatives */
+.disc-form { display: grid; gap: 14px; margin-bottom: 18px; }
+.disc-form select { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; }
+.disc-h { display: flex; flex-direction: column; gap: 4px; }
+.disc-h h3 { margin: 0; }
+.disc-head { margin-bottom: 18px; }
+.disc-head .big.sm { font-size: 20px; }
+.disc-card h3 { font-size: 16px; }
+.disc-lines { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
+.disc-lines li { padding: 5px 0; border-top: 1px solid var(--grid); }
+.disc-skip, .disc-again { margin-top: 14px; }
+.disc-again > summary, .disc-skip > summary { font-weight: 600; }
+.disc-again .disc-form { margin: 14px 0 0; box-shadow: none; border: 0; padding: 0; }
+.disc-table td { vertical-align: top; }
+.disc-table .tag { margin: 0 4px 4px 0; display: inline-block; }
+.disc-head .why-list { color: #c9d3dd; }
+.disc-head .meta { color: var(--nav-muted); }
+.disc-head .sub-h { color: var(--nav-muted); }
+.disc-head p { color: var(--nav-ink); }

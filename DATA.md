@@ -23,6 +23,22 @@ No confidential client data is used. Everything in `data/` was written by the te
 | `prequal/prequal_vendor_b_calder.md` | Company papers that fail | Written by the team. Traps: $1,000,000 liability limit (needs $2,000,000), $750,000 bonding against a $1.1M leveled bid, questionnaire EMR 0.86 vs carrier letter 1.24, 2 similar projects, financials "available upon request". |
 | `prequal/prequal_vendor_c_westmark.md` | Company papers of the recommended award | Written by the team. Traps: insurance certificate lapses 03/31/2027, before the cover must last (2027-12-31); no TRIR stated. |
 
+## Discovery library (`data/library/`)
+
+Searched by the two discovery specialists in offline / private mode and in the demo. Every company, product and
+website is **invented** (websites use the reserved `.example` domain).
+
+| File | What it is | Trap |
+|---|---|---|
+| `products/harlow_hx_switchboard.md` | Data sheet that meets every product line of spec 26 24 13 | none: the expected "likely equivalent" |
+| `products/kestrel_ks1.md` | Data sheet that meets the ratings | silent on seismic certification and the arc energy reduction switch: "unconfirmed" |
+| `products/danforth_dps4000.md` | Catalogue page | 50 kA series rated, aluminum bus, 92 in high, rear access: "falls short" |
+| `products/westmark_wsb4000.md` | The late product's own data sheet | must be left out as the unavailable maker |
+| `products/brightline_cable_tray.md` | Cable tray page that mentions switchboards | not a switchboard data sheet: must be skipped |
+| `vendors/lone_star_electrical_directory.md` | Supplier directory | lists a current bidder (to leave out) and a lighting distributor (wrong trade) |
+| `vendors/gulf_coast_ema_members.md` | Association member list | state written "TX"; an installer without UL 891 |
+| `vendors/pecos_switchgear_about.md` | Company page | the same company as in the member list: must be merged, not counted twice |
+
 ## Reference tables (`data/reference/`)
 
 | File | What it is |
