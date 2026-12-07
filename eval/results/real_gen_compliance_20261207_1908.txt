@@ -1,0 +1,26 @@
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/NHXGYY+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 77, '/FontDescriptor': IndirectObject(299, 0, 2637755328416), '/LastChar': 84, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [804, 0, 0, 0, 0, 0, 0, 497]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/BVKRWQ+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 174, '/FontDescriptor': IndirectObject(302, 0, 2637755328416), '/LastChar': 174, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [419]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/KRUWAJ+SourceSerifVariable-Roman', '/Encoding': IndirectObject(49, 0, 2637755328416), '/FirstChar': 31, '/FontDescriptor': IndirectObject(50, 0, 2637755328416), '/LastChar': 31, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [249]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/NHXGYY+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 72, '/FontDescriptor': IndirectObject(299, 0, 2637755328416), '/LastChar': 87, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [652, 0, 0, 0, 472, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 846]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/NHXGYY+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 77, '/FontDescriptor': IndirectObject(299, 0, 2637755328960), '/LastChar': 84, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [804, 0, 0, 0, 0, 0, 0, 497]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/BVKRWQ+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 174, '/FontDescriptor': IndirectObject(302, 0, 2637755328960), '/LastChar': 174, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [419]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/KRUWAJ+SourceSerifVariable-Roman', '/Encoding': IndirectObject(49, 0, 2637755328960), '/FirstChar': 31, '/FontDescriptor': IndirectObject(50, 0, 2637755328960), '/LastChar': 31, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [249]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/NHXGYY+MyriadPro-Regular', '/Encoding': '/WinAnsiEncoding', '/FirstChar': 72, '/FontDescriptor': IndirectObject(299, 0, 2637755328960), '/LastChar': 87, '/Subtype': '/Type1', '/Type': '/Font', '/Widths': [652, 0, 0, 0, 472, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 846]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+Frozen code verified: commit 0239c2918808, frozen 2026-12-07; settings PROCURA_BACKEND=anthropic, PROCURA_MODEL=claude-haiku-5-5, PROCURA_EFFORT=high, PROCURA_MAX_OUTPUT=120000, PROCURA_MAX_COST_USD=1.00
+Model: claude-haiku-5-5  effort: high  time: 1135 s
+Paragraphs scored:      69
+Status accuracy:        94.2%
+Problem recall:         97.5%
+Problem precision:      96.3%
+False approvals:        1
+Spec coverage:          205 of 214 normative paragraphs have at least one requirement; not covered, for review: X, 1.05.E, 1.05.E.2, 1.07.A, 1.10.A, 2.02.N, 2.02.V.2, 2.02.Y, 2.03.D.2.b
+Unverified evidence:    5 of 372 quotes (caught, not trusted)
+Independent re-check:   2522 of 2522 verified quotes confirmed by eval/recheck_quotes.py
+LLM calls / tokens:     16 / 193518 in, 329457 out
+Cost (USD):             0.1841
+Total LLM latency (s):  1134.6
+Mismatches:
+  cummins_c1500d6e       2.02.V.1 want ['complies', 'needs_review'] got missing
+  generac_sd1500         2.03.B.6 want ['complies'] got needs_review
+  generac_sd1500         2.04.B.1 want ['missing', 'needs_review'] got complies
+  kohler_kd2000f         2.03.D.1 want ['complies'] got needs_review

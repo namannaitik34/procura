@@ -712,7 +712,7 @@ seller either way. The model also varies between runs of the same code: two para
 
 **What this set does not show.** It is the set the fixes were made on, so it is not a fair accuracy estimate. That is
 the job of the blind set (`real_gen`: Chicago Public Schools 26 32 13 Engine Generators against Cummins, Generac and
-Kohler spec sheets), which will be scored once, with the code frozen first. The list and page-break changes also
+Kohler spec sheets), below. The list and page-break changes also
 came after the Alpha and Beta runs above; those numbers are from the earlier code.
 
 Raw outputs: `eval/results/real_swbd_compliance_20261207_1622.txt` (run 1), `..._1650.txt` (run 2),
@@ -725,6 +725,64 @@ separately. Independent re-check: every verified quote in the four saved results
 174, counted per result), 0 disagreements. Both now run inside
 the evaluation, so the next run prints them.
 
+### Blind result on real public documents (generators, 2026-12-07)
+
+The test that counts: documents and labels the code was never tuned on, scored once, published as scored.
+
+| Role | Document |
+|---|---|
+| Spec | Chicago Public Schools master spec, Section 26 32 13 Engine Generators (pages 5-17 of 29, which hold every scored paragraph) |
+| Seller 1 | Cummins Centum QSK38 C1500D6E spec sheet (4 pages) |
+| Seller 2 | Generac SD1500 industrial diesel spec sheet (6 pages) |
+| Seller 3 | Kohler KD2000-F spec sheet (5 pages) |
+
+**How it was kept blind.** 23 paragraphs × 3 sellers = 69 labels were written from the PDFs before any run, with a
+stricter rule than the practice set (a paragraph only partly stated on the sheet is "missing" or "needs review",
+never "complies"), and approved by the project author. The code, labels, document list and model settings were then
+frozen: `eval/gold/real_gen_compliance_freeze.json` holds their git hashes, and the evaluation refuses to run if
+anything differs. The first freeze (Opus 5.5, full 29-page spec) was never run: a size check showed it would give
+about 600 requirements, run past that code's output limit and cost more than the remaining budget. Before any run it
+was re-frozen with batched checking, a hard spending cap, spec pages 5-17 and the cheapest model, Haiku 5.5. The
+history is recorded in the freeze file. Planted by the real documents, not by us: the Kohler sheet is a 50 Hz,
+1500 rpm set (the spec needs 60 Hz, 1800 rpm), Kohler is listed in the spec only for gas sets, and no seller's
+standard warranty reaches the five years asked for.
+
+| Metric | Procura (Haiku 5.5) | "Needs review" on everything |
+|---|---|---|
+| Status accuracy | **94.2%** (65/69) | 66.7% (46/69) |
+| Problem recall | **97.5%** (39/40) | 100% |
+| Problem precision | **96.3%** | none (never says what is wrong) |
+| **False approvals** | **1** | 0 |
+| Evidence quotes failing verification | 5 of 372 (caught, not trusted) | |
+| Independent quote re-check | 2,522 of 2,522 confirmed | |
+| Spec coverage | 205 of 214 normative paragraphs; 9 named for review | |
+| Cost / LLM time | **$0.18 / 1,135 s** (16 calls) | |
+
+The second column is why the baseline matters: with strict labels, a tool that flags everything is right two times
+in three and never approves wrongly, but it tells the buyer nothing. Procura's lead over it is the useful part: it
+says which paragraphs are met, which are not, and why, with a checked quote each time. It caught all three Kohler
+deviations and the warranty shortfall for every seller.
+
+**The 4 mismatches, as found:**
+
+- **False approval: Generac 2.04.B.1** ("Brushless; provide PMG excitation"). The sheet says permanent magnet
+  excitation but never "brushless"; the model checked the PMG half and passed it. Low stakes (PMG alternators are
+  brushless in practice), but by the rule it is a detail the sheet does not state.
+- **Generac 2.03.B.6 and Kohler 2.03.D.1: the code was too strict.** The model was right (piston speed 2,126 under
+  2,250 fpm; 24 V negative ground), but it wrote the value in a different form from the quote ("2,126 ft/min (648
+  m/min)" against "Piston Speed ft/min (m/min) 2,126 (648)"), so the value-in-quote check sent both to a person. Safe
+  direction, and fixable without loosening the check: compare the numbers, not the strings. Not fixed in the frozen
+  code.
+- **Cummins 2.02.V.1: our label was looser than our own rule.** The paragraph also asks for the factory emissions
+  certificate with the submittal; the sheet states EPA Tier 2 certification but does not include the certificate, so
+  the model said "missing". Under the strict rule that is right. The label stays as written; the score stays as
+  scored.
+
+**What this does not show.** One run, one model (the cheapest), three sellers, 69 labels written by one team: read it
+as ±3 to 4 points. An Opus run on the same frozen labels can be added later without touching anything else.
+
+Raw output: `eval/results/real_gen_compliance_20261207_1908.txt`.
+
 ## Models, cost, latency
 
 | Setting | Default |
@@ -735,6 +793,8 @@ the evaluation, so the next run prints them.
 | Compliance, 3 vendors (4 calls) | **$0.45, 138 s** total LLM time, about $0.15 / 45 s per vendor (measured 2026-11-26) |
 | Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
 | Compliance on real catalogues: 8-page spec + 3 sellers, 38 catalogue pages (4 calls) | **$1.95 to $2.41, 711 to 767 s** (3 runs, 2026-12-07) |
+| Same on Haiku 5.5 (`PROCURA_MODEL=claude-haiku-5-5`): 13-page spec + 3 sellers, 15 pages (16 calls) | **$0.18, 1,135 s** (blind generator run, 2026-12-07) |
+| Spending cap | `PROCURA_MAX_COST_USD=1.00` stops before any call that could take the run past $1.00 |
 | Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
 | Interface checks (1 call per package) | not measured yet; estimate under $0.05 and about 15 s per package for a few pages of data sheet. Re-checking saved ratings (`--ratings`): no model, $0 |
@@ -743,7 +803,7 @@ the evaluation, so the next run prints them.
 | New suppliers (2 calls) | estimate about $0.10 and under a minute; plus $0.01 per web search |
 | Private deployment | open-weight model on your own hardware: $0 per run. Measured: `qwen3:4b` on a 4 GB laptop GPU took 4 h 15 min for Beta compliance and scored 0/54 (0 false approvals); use 8B or larger on 8 GB or more |
 
-Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10; web search $10
+Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10; Haiku 5.5 $0.10 / $0.50; web search $10
 per 1,000 searches. Local models cost nothing per run.
 
 ## Data
