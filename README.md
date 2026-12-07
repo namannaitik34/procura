@@ -13,6 +13,66 @@ Each specialist does one procurement job deeply. Every answer is structured JSON
 document page it came from (checked by code, not just claimed by the model), carries a confidence
 score, and hands off to a human when it isn't sure.
 
+## Quick start
+
+You need **Python 3.10+**. An API key is only needed for live runs: the recorded demo, the tests, lead time and
+delivery risk all run without one.
+
+**1. Get the code and install it** (one command, about a minute):
+
+```powershell
+git clone https://github.com/namannaitik34/procura.git; cd procura; pip install -e ".[dev]"
+```
+
+**2. Open the app with the recorded run** (no key, nothing billed). Press Enter at the key prompt to skip it:
+
+```powershell
+.\run_ui.ps1
+```
+
+It opens http://127.0.0.1:8765. On macOS or Linux, run `python -m procura.ui` and open that address. With Docker
+instead of Python: `docker compose up`.
+
+**3. Check that everything works** (no key, about 20 seconds, 275 tests):
+
+```powershell
+python -m pytest -q
+```
+
+**4. Run it live on your own documents.** Restart the app and paste an Anthropic API key at the hidden prompt, then
+upload a spec and each seller's submittal on the Documents tab and press **Run live**. Or from the command line:
+
+```powershell
+python -m procura.cli compliance --spec data/project_alpha/spec/262413_switchboards.md --submittal data/project_alpha/submittals/vendor_b_calder.md --vendor "Calder Power Systems"
+```
+
+**5. Connect Amber (or any MCP client).** Add this to the client's MCP settings:
+
+```json
+{ "mcpServers": { "procura": { "command": "python", "args": ["-m", "procura.server"],
+  "cwd": "<path to this repo>", "env": { "ANTHROPIC_API_KEY": "<your key>" } } } }
+```
+
+No key and no internet? `.\run_private.ps1` runs the same specialists on a free open-weight model on your own
+computer (see "Private deployment"). Trouble installing on Windows: see the note under "Setup".
+
+### Models, rough cost and response time per run
+
+| What you run | Model | Rough cost | Response time |
+|---|---|---|---|
+| Compliance check, one seller | Claude Opus 5.5 (`claude-opus-5-5`, default) | about $0.15 | about 45 s |
+| Full chain: compliance for 3 sellers, bid leveling, delivery risk | Claude Opus 5.5 | about $0.60 | about 3 min |
+| Pre-qualification, one seller | Claude Opus 5.5 | about $0.06 | about 20 s |
+| Compliance on real catalogues, 3 sellers, 38 pages | Claude Opus 5.5 | about $2 | about 12 min |
+| The same kind of job, cheapest | Claude Haiku 5.5 (`PROCURA_MODEL=claude-haiku-5-5`) | $0.03 to $0.18 | 3 to 19 min |
+| Equivalent products / new suppliers (web search) | Claude Opus 5.5 | about $0.50 / $0.10 (estimate) | 1 to 3 min |
+| Lead time, delivery risk, spec coverage, quote re-check | none (code only) | $0 | under 2 s |
+| Private deployment | open-weight model via Ollama (e.g. `qwen3:8b`) | $0 | minutes to hours, depends on your GPU |
+| Any OpenAI-compatible server (OpenAI, Azure, vLLM, LM Studio) | the model you name | what that server charges | depends on the server |
+
+Every run reports its own model, token count, cost and time in its output, and `PROCURA_MAX_COST_USD` stops a run
+before it can pass a spending cap. Measured runs and prices are under "Models, cost, latency".
+
 ## The suite
 
 | # | Specialist | Status | Input → Output |
