@@ -144,3 +144,19 @@ def test_freeze_check_blocks_a_changed_checkout(tmp_path, monkeypatch):
     if not subprocess.run(["git", "status", "--porcelain", "--", "pyproject.toml"], cwd=ev.ROOT,
                           capture_output=True, text=True).stdout.strip():
         assert ev.check_freeze(gold) is None
+
+
+def test_budget_cap_stops_before_a_call_that_could_pass_it(monkeypatch):
+    from procura import llm as L
+
+    monkeypatch.setenv("PROCURA_MAX_COST_USD", "0.50")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-used")
+    m = L.AnthropicLLM(model="claude-haiku-5-5", max_tokens=120_000)
+    # $0.50 cap: 120,000 output tokens at $0.50/M is $0.06, so the full limit is allowed
+    assert m._output_budget("s", "u" * 3000, "t") == 120_000
+    m.usage.output_tokens = 999_000                       # $0.4995 already spent: under 4,000 tokens left
+    with pytest.raises(L.BudgetExceeded):
+        m._output_budget("s", "u" * 3000, "t")
+    o = L.AnthropicLLM(model="claude-opus-5-5", max_tokens=64_000)
+    # Opus at $20/M: $0.50 buys at most 25,000 output tokens, minus the input estimate
+    assert 20_000 < o._output_budget("s", "u" * 3000, "t") < 25_000

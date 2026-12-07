@@ -165,6 +165,7 @@ CONF = {
     EvidenceLevel.NONE: 0.70,  # "missing": absence is harder to prove than presence
 }
 HUMAN_THRESHOLD = 0.6
+EVAL_BATCH = 60  # requirements per evaluation call
 
 
 def _value_in_quote(value: str | None, quote: str | None, decimal: str | None = None) -> bool:
@@ -344,19 +345,25 @@ def check_compliance(
                 rejected.append(f"Spec coverage: {coverage['statement']}")
         reasons += rejected
 
-        req_lines = "\n".join(
-            f'- req_id={r.req_id} | {r.section} | operator {r.operator} | value {r.value!r}'
-            f'{" | equivalents allowed" if r.allows_equivalent else ""} | "{r.text}"'
-            for r in requirements
-        )
         local = results_language(requirements)
         ask = (f"Results language: also write each explanation in {LANG_NAMES.get(local, local)} "
                f"(explanation_local).\n\n" if local else "Results language: English only.\n\n")
-        user = (
-            ask + "<requirements>\n" + req_lines + "\n</requirements>\n\n<submittal>\n"
-            + "\n".join(d.render(max_chars=400_000) for d in submittals) + "\n</submittal>"
-        )
-        evals = llm.parse(system=EVAL_SYSTEM, user=user, schema=_Evaluation, task=f"evaluate_{vendor}")
+        submittal = "\n".join(d.render(max_chars=400_000) for d in submittals)
+        # A long spec gives hundreds of requirements; checking them in batches keeps each answer well inside the
+        # model's output limit. Every batch sees the whole submittal.
+        evaluations: list[_Eval] = []
+        batches = [requirements[i:i + EVAL_BATCH] for i in range(0, len(requirements), EVAL_BATCH)]
+        for n, batch in enumerate(batches, 1):
+            req_lines = "\n".join(
+                f'- req_id={r.req_id} | {r.section} | operator {r.operator} | value {r.value!r}'
+                f'{" | equivalents allowed" if r.allows_equivalent else ""} | "{r.text}"'
+                for r in batch
+            )
+            user = (ask + "<requirements>\n" + req_lines + "\n</requirements>\n\n<submittal>\n" + submittal
+                    + "\n</submittal>")
+            task = f"evaluate_{vendor}" + (f"_part{n}" if len(batches) > 1 else "")
+            evaluations += llm.parse(system=EVAL_SYSTEM, user=user, schema=_Evaluation, task=task).evaluations
+        evals = _Evaluation(evaluations=evaluations)
     except LLMRefusal as e:
         return Envelope(specialist=SPECIALIST, result={"error": str(e)}, confidence=0.0, needs_human=True,
                         human_review_reasons=[str(e)], meta=_meta(llm, t0, mark))

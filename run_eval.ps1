@@ -55,7 +55,7 @@ if ($Set -like "real_*") {
     python eval/fetch_real_docs.py
     if ($LASTEXITCODE -ne 0) { Write-Host "The real documents are missing or changed; not scoring." -ForegroundColor Red; exit 1 }
     $stamp = Get-Date -Format "yyyyMMdd_HHmm"
-    Write-Host "`n=== [$Set] Compliance accuracy on real public documents (4 model calls) ===" -ForegroundColor Cyan
+    Write-Host "`n=== [$Set] Compliance accuracy on real public documents ===" -ForegroundColor Cyan
     python eval/run_compliance_eval.py --gold "eval/gold/${Set}_compliance.json" 2>&1 | Tee-Object -FilePath "eval\results\${Set}_compliance_${stamp}.txt"
     Write-Host "`nDone. Results saved in eval\results\. You can close this tab; the key goes with it." -ForegroundColor Green
     exit 0

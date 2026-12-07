@@ -1,5 +1,5 @@
 {
- "_about": "BLIND set on real public documents. Spec: Chicago Public Schools master spec 26 32 13 Engine Generators (CPS control 03_07/01/2025). Sellers: three manufacturers' public spec sheets, used as the 'submittal'. Labels DRAFTED 2026-12-07 from the PDFs before any Procura run on this set, by the same assistant that wrote the prompts; to be reviewed against the PDFs by the project author before the code is frozen and hashed. Scored once and reported as scored.",
+ "_about": "BLIND set on real public documents. Spec: Chicago Public Schools master spec 26 32 13 Engine Generators (CPS control 03_07/01/2025). Sellers: three manufacturers' public spec sheets, used as the 'submittal'. Labels DRAFTED 2026-12-07 from the PDFs before any Procura run on this set, by the same assistant that wrote the prompts; to be reviewed against the PDFs by the project author before the code is frozen and hashed. Scored once and reported as scored. Spec pages 5-17 only (1.05 Quality Assurance to 2.04 Alternator), which hold every scored paragraph: the full 29-page spec would give about 600 requirements and cost several times more. Decided 2026-12-07, before any run, to keep the run inside the author's remaining API budget; the labels did not change.",
  "_rules": {
   "complies": "every detail of the paragraph is stated on the seller's pages and met as standard",
   "deviates": "the pages state something that contradicts the paragraph",
@@ -10,7 +10,7 @@
   "scope": "Only paragraphs a generator spec sheet can answer are scored: Part 2 product paragraphs, the NFPA 110 and UL 2200 items (1.05.A.1, 1.05.A.10) and the warranty (1.10.B). Blanks ('__ kW'), enclosure, day tank, controls and execution paragraphs are not scored."
  },
  "match": "prefix",
- "spec": "data/real/raw/cps_263213/spec.pdf",
+ "spec": "data/real/raw/cps_263213/spec.pdf#pages=5-17",
  "sellers": {
   "cummins_c1500d6e": {
    "name": "Cummins Centum QSK38 C1500D6E spec sheet (07/22), pages 1-4",

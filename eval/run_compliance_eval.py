@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from procura import api  # noqa: E402
-from procura.llm import default_llm  # noqa: E402
+from procura.llm import BudgetExceeded, default_llm  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "eval"))
 import recheck_quotes as recheck  # noqa: E402
@@ -86,12 +86,14 @@ def check_freeze(gold_path: Path) -> str | None:
                 problems.append(f"{path} has uncommitted changes")
     except (OSError, subprocess.CalledProcessError) as e:
         return f"could not read git to verify the freeze ({e})"
-    for var, want in fz.get("settings", {}).items():
-        if os.getenv(var, want) != want:
-            problems.append(f"{var} is set to {os.getenv(var)!r}; the freeze uses {want!r}")
+    for var, want in fz.get("settings", {}).items():  # the run uses the frozen settings, whatever the shell has
+        os.environ.setdefault(var, want)
+        if os.environ[var] != want:
+            problems.append(f"{var} is set to {os.environ[var]!r}; the freeze uses {want!r}")
     if problems:
         return "; ".join(problems)
-    print(f"Frozen code verified: commit {fz['commit'][:12]}, frozen {fz['frozen_at']}")
+    print(f"Frozen code verified: commit {fz['commit'][:12]}, frozen {fz['frozen_at']}; settings "
+          + ", ".join(f"{k}={v}" for k, v in fz.get("settings", {}).items()))
     return None
 
 
@@ -103,6 +105,14 @@ def main() -> int:
     if bad:
         print(f"NOT RUN: this is a blind set and the checkout does not match its freeze record: {bad}")
         return 2
+    try:
+        return score(a)
+    except BudgetExceeded as e:
+        print(f"STOPPED, NOT SCORED: {e}. Nothing past the cap was spent.")
+        return 3
+
+
+def score(a) -> int:
     gold = json.loads(Path(a.gold).read_text(encoding="utf-8"))
     spec = str(ROOT / gold["spec"])
     sub_dir = Path(spec.split("#")[0]).parents[1] / "submittals"

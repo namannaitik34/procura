@@ -1,5 +1,7 @@
 """Compliance specialist with a fake LLM that makes the mistakes real models make."""
 
+import json
+
 from procura import api
 from tests.conftest import FakeLLM
 
@@ -140,3 +142,19 @@ def test_mcp_server_registers_tools():
     tools = asyncio.run(server.list_tools())
     names = {t.name for t in tools}
     assert {"extract_spec_requirements", "check_submittal_compliance"} <= names
+
+
+def test_long_requirement_lists_are_checked_in_batches(data_dir, monkeypatch):
+    from procura.specialists import compliance as comp
+
+    monkeypatch.setattr(comp, "EVAL_BATCH", 1)
+    reqs = [comp.Requirement.model_validate(r) for r in
+            json.loads((data_dir.parents[1] / "demo/snapshot/requirements.json").read_text(encoding="utf-8"))
+            ["result"]["requirements"][:3]]
+    llm = FakeLLM({"evaluate_": {"evaluations": []}})
+    out = api.run_compliance(str(data_dir / "spec" / "262413_switchboards.md"),
+                             [str(data_dir / "submittals" / "vendor_c_westmark.md")], vendor="Westmark",
+                             requirements=[r.model_dump(mode="json") for r in reqs], llm=llm)
+    assert [c["task"] for c in llm.usage.log] == ["evaluate_Westmark_part1", "evaluate_Westmark_part2",
+                                                  "evaluate_Westmark_part3"]
+    assert len(out["result"]["findings"]) == 3

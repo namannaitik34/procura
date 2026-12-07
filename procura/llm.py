@@ -36,6 +36,13 @@ class LLMRefusal(RuntimeError):
     """The model declined; the specialist must hand off to a human."""
 
 
+class BudgetExceeded(RuntimeError):
+    """The next call could take the run past PROCURA_MAX_COST_USD, so it was not made."""
+
+
+MIN_OUTPUT_TOKENS = 4000  # below this a structured answer is unlikely to fit; stop instead of paying for a cut-off
+
+
 @dataclass
 class Usage:
     model: str = ""
@@ -67,22 +74,41 @@ class LLM(Protocol):
 
 
 class AnthropicLLM:
-    def __init__(self, model: str | None = None, effort: str | None = None, max_tokens: int = 32000):
+    def __init__(self, model: str | None = None, effort: str | None = None, max_tokens: int | None = None):
         import anthropic
 
         self.client = anthropic.Anthropic()
         self.model = model or os.getenv("PROCURA_MODEL", "claude-opus-5-5")
         self.effort = effort or os.getenv("PROCURA_EFFORT", "high")
-        self.max_tokens = max_tokens
+        # the 5.5 models write up to 128K tokens; 64K leaves room for a long spec's requirement list
+        self.max_tokens = max_tokens or int(os.getenv("PROCURA_MAX_OUTPUT", "64000"))
+        cap = os.getenv("PROCURA_MAX_COST_USD", "").strip()
+        self.max_cost = float(cap) if cap else None
         self.usage = Usage(model=self.model)
 
+    def _output_budget(self, system: str, user: str, task: str) -> int:
+        """Output tokens this call may use so that, even if it uses all of them, the run stays under the cap."""
+        if self.max_cost is None:
+            return self.max_tokens
+        pin, pout = PRICES.get(self.model, (0.0, 0.0))
+        if not pout:
+            raise BudgetExceeded(f"no price known for {self.model}; cannot enforce PROCURA_MAX_COST_USD")
+        est_in = (len(system) + len(user)) / 3.0  # conservative: real text is about 3.5 to 4 characters per token
+        left = self.max_cost - self.usage.cost_usd - est_in * pin / 1e6
+        tokens = min(self.max_tokens, int(left * 1e6 / pout))
+        if tokens < MIN_OUTPUT_TOKENS:
+            raise BudgetExceeded(f"stopped before '{task}': ${self.usage.cost_usd:.2f} spent of the "
+                                 f"${self.max_cost:.2f} cap, and this call could pass it")
+        return tokens
+
     def parse(self, *, system: str, user: str, schema: type[T], task: str) -> T:
+        max_tokens = self._output_budget(system, user, task)
         t0 = time.perf_counter()
         # Streaming avoids HTTP timeouts on long documents; the helper returns
         # the final message with the schema-validated `parsed_output`.
         with self.client.messages.stream(
             model=self.model,
-            max_tokens=self.max_tokens,
+            max_tokens=max_tokens,
             system=system,
             messages=[{"role": "user", "content": user}],
             output_format=schema,
