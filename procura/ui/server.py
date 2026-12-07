@@ -252,12 +252,17 @@ def discovery_defaults(p: dict) -> dict:
 
 def can_run_live() -> bool:
     """Live runs need a cloud key, or the local open-weight backend (which needs none)."""
-    return backend() == "local" or bool(os.getenv("ANTHROPIC_API_KEY"))
+    b = backend()
+    if b == "openai":  # an OpenAI-compatible server; a key is optional (a server on your own network may need none)
+        return bool(os.getenv("PROCURA_OPENAI_MODEL", "").strip())
+    return b == "local" or bool(os.getenv("ANTHROPIC_API_KEY"))
 
 
 def model_label() -> str:
     if backend() == "local":
         return "local:" + os.getenv("PROCURA_LOCAL_MODEL", "qwen3:8b")
+    if backend() == "openai":
+        return os.getenv("PROCURA_OPENAI_MODEL", "") + " (OpenAI-compatible)"
     return os.getenv("PROCURA_MODEL", "claude-opus-5-5")
 
 
@@ -356,8 +361,10 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
 
     def _need_key():
         if not can_run_live():
-            return JSONResponse({"error": "ANTHROPIC_API_KEY is not set for the UI server. Start it with "
-                                          "run_ui.ps1 to enter a key, or use the recorded run."}, status_code=400)
+            msg = ("PROCURA_OPENAI_MODEL is not set for the UI server." if backend() == "openai" else
+                   "ANTHROPIC_API_KEY is not set for the UI server. Start it with run_ui.ps1 to enter a key, or use "
+                   "the recorded run.")
+            return JSONResponse({"error": msg}, status_code=400)
         return None
 
     async def run_compliance(request: Request, s: Session):

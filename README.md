@@ -931,6 +931,36 @@ python eval/calibration.py
 Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10; Haiku 5.5 $0.10 / $0.50; web search $10
 per 1,000 searches. Local models cost nothing per run.
 
+### Other model providers (OpenAI-compatible)
+
+Procura can also run on any server that speaks the OpenAI chat-completions API: OpenAI, Azure OpenAI, or a model you
+host yourself with vLLM, LM Studio or llama.cpp. No extra library is needed.
+
+```powershell
+$env:PROCURA_BACKEND = "openai"
+```
+
+```powershell
+$env:PROCURA_OPENAI_BASE_URL = "http://10.0.0.5:8000/v1"
+```
+
+```powershell
+$env:PROCURA_OPENAI_MODEL = "Qwen/Qwen3-32B"
+```
+
+- **Key:** `PROCURA_OPENAI_API_KEY` (or `OPENAI_API_KEY`). It can stay empty for a server on your own network.
+- **Cost:** `PROCURA_PRICE_IN` and `PROCURA_PRICE_OUT` (USD per 1M tokens) turn on cost reporting and the
+  `PROCURA_MAX_COST_USD` cap. Without them the cost shows as $0 and a cap refuses to run.
+- **Structured output:** asked for with a JSON schema. A server that does not take schemas gets the schema in the
+  prompt instead, and Procura remembers that for the rest of the run. Every reply is checked against the schema,
+  with one repair turn.
+- **Offline:** with `PROCURA_OFFLINE=1`, a server on this machine or your private network is allowed, and every other
+  connection is blocked.
+
+The model only reads; the code still checks every quote, number and unit. A weaker model gets more quotes rejected
+and more findings handed to a person, never fewer. It has not been scored on the labelled sets yet:
+`python eval/run_compliance_eval.py` scores it on the same labels, so you can see its accuracy before trusting it.
+
 ## Data
 
 See [DATA.md](DATA.md). The demo projects (Alpha, Beta) are synthetic, and their vendors are fictional and labelled
