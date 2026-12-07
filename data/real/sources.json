@@ -4,62 +4,136 @@
     "real_swbd": {
       "role": "practice: may be run, studied and re-run after general fixes; every run is reported",
       "spec": "uh_262413",
-      "sellers": ["eaton_powrline", "siemens_smp", "squared_qed"]
+      "sellers": [
+        "eaton_powrline",
+        "siemens_smp",
+        "squared_qed"
+      ]
     },
     "real_gen": {
       "role": "blind: code frozen and hashed first, scored once, published as scored",
       "spec": "cps_263213",
-      "sellers": ["cummins_c1500d6e", "generac_sd1500", "kohler_kd2000f"]
+      "sellers": [
+        "cummins_c1500d6e",
+        "generac_sd1500",
+        "kohler_kd2000f"
+      ]
+    },
+    "real_xfmr": {
+      "role": "blind: code frozen and hashed first, scored once, published as scored",
+      "spec": "cps_262200",
+      "sellers": [
+        "jefferson_423",
+        "siemens_t3f"
+      ]
+    },
+    "real_ups": {
+      "role": "blind: code frozen and hashed first, scored once, published as scored",
+      "spec": "cps_263353",
+      "sellers": [
+        "eaton_93pm",
+        "schneider_galaxyvs"
+      ]
     }
   },
   "documents": {
     "uh_262413": {
       "title": "University of Houston Master Construction Specifications, Section 26 24 13 Low Voltage Switchboards (rev. 2018-01-29)",
       "url": "https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/26-24-13-low-voltage-switchboards.pdf",
-      "file": "uh_262413/spec.pdf", "pages": 8,
+      "file": "uh_262413/spec.pdf",
+      "pages": 8,
       "sha256": "927ade51a8eb2bbdf00fde88b64f32d4e5a1f5c52bc516290325388ee9f74258"
     },
     "eaton_powrline": {
       "title": "Eaton Consulting Application Guide CA08104001E, Tab 21 Switchboards - Low Voltage (April 2018), distributor-hosted copy",
       "url": "https://assets.usesi.com/product-media/catalogs/USESI_515260_catalog.pdf",
-      "file": "usesi_515260/catalog.pdf", "pages": 98,
+      "file": "usesi_515260/catalog.pdf",
+      "pages": 98,
       "sha256": "3461e7871033ef5a6fbf094596197c78ed4ccbc93c19f452c819a83167d8ab77"
     },
     "siemens_smp": {
       "title": "Siemens Canada Power Product catalogue, Section 11 Switchboards (SB, Sentron SMP, FCI/FCII, IPS)",
       "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:ac958a69-a1ee-45e7-95f6-152fe9153d31/s11-switchboards.pdf",
-      "file": "siemens_swbd/catalog.pdf", "pages": 30,
+      "file": "siemens_swbd/catalog.pdf",
+      "pages": 30,
       "sha256": "cbe61c8b250d8d3fc186943c1c8806764e2a8b970ddca633079d3e596fbeef2f"
     },
     "squared_qed": {
       "title": "Square D Low Voltage Family of Switchboards (QED) brochure, distributor-hosted copy",
       "url": "https://wildcatelectric.com/wp-content/uploads/QED-Family-of-Switchboards.pdf",
-      "file": "squared_qed/brochure.pdf", "pages": 14,
+      "file": "squared_qed/brochure.pdf",
+      "pages": 14,
       "sha256": "26b336c6859cc11252981c1644b115898ab1d07fb3b4387a8b9be01efe64626d"
     },
     "cps_263213": {
       "title": "Chicago Public Schools Infrastructure Handbook, Section 26 32 13 Engine Generators (2025-07-01)",
       "url": "https://www.cps.edu/globalassets/cps-pages/services-and-supports/school-facilities/facilities-standards/cps-infrastructure-handbook/electrical-new/26-32-13-engine-generators.pdf",
-      "file": "cps_263213/spec.pdf", "pages": 29,
+      "file": "cps_263213/spec.pdf",
+      "pages": 29,
       "sha256": "8f09e939bce899e5cc9a658488b9b119ecd016f3d22280eb3bd4a0bdc01373d5"
     },
     "cummins_c1500d6e": {
       "title": "Cummins Centum Series QSK38 specification sheet (07/22)",
       "url": "https://www.cummins.com/sites/default/files/2022-07/centum-qsk38-specification-sheet-revd.pdf",
-      "file": "cummins_c1500d6e/specsheet.pdf", "pages": 4,
+      "file": "cummins_c1500d6e/specsheet.pdf",
+      "pages": 4,
       "sha256": "a900c3d62cd95ab440067762e077de09a05e5c90f8ecd519901287ed7693b5bb"
     },
     "generac_sd1500": {
       "title": "Generac Industrial SD1500 1,500 kW diesel generator spec sheet",
       "url": "https://generac.com/globalassets/products/business/stationary-generators/diesel-industrial-generators/spec-sheets/sd1500-1500kw-diesel-generator-specsheet.pdf",
-      "file": "generac_sd1500/specsheet.pdf", "pages": 6,
+      "file": "generac_sd1500/specsheet.pdf",
+      "pages": 6,
       "sha256": "b21db798482fad870e27a384aa0a4dda8f42c4145bc9ef8cac8a530f68d78d33"
     },
     "kohler_kd2000f": {
       "title": "Kohler (Rehlko) KD2000-F industrial generator set spec sheet (07/24)",
       "url": "https://powersystems.rehlko.com/sea/wp-content/uploads/kd-series/kd2000-f-0724.pdf",
-      "file": "kohler_kd2000f/specsheet.pdf", "pages": 5,
+      "file": "kohler_kd2000f/specsheet.pdf",
+      "pages": 5,
       "sha256": "bf564860de97d3ec0e53550159c8263b6c2fa9a1f287ffaa2a3ec3b53211daa7"
+    },
+    "cps_262200": {
+      "title": "Chicago Public Schools Infrastructure Handbook, Section 26 22 00 Low-Voltage Transformers (CPS control 01_11/27/2018)",
+      "url": "https://www.cps.edu/globalassets/cps-pages/services-and-supports/school-facilities/facilities-standards/cps-infrastructure-handbook/electrical-new/26-22-00-low-voltage-transformers.pdf",
+      "file": "cps_262200/spec.pdf",
+      "pages": 10,
+      "sha256": "c7998be52dc576e73c8ef802ec0f330c887c74f50da2ddf17fb0232501c2616d"
+    },
+    "jefferson_423": {
+      "title": "Jefferson Electric three-phase ventilated dry-type transformers, catalogue section 2 (LIT901-0519), distributor-hosted copy",
+      "url": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents2/BEMAG_423_2199_000_Specification_Sheet.pdf",
+      "file": "bemag_4232199/specsheet.pdf",
+      "pages": 6,
+      "sha256": "0038ac3893eda3f3aee4ec7e695c8a9bb09d945b42a1ef88490e89e1096d5993"
+    },
+    "siemens_t3f": {
+      "title": "Siemens Canada dry-type three-phase ventilated high-efficiency transformers brochure (EM-LP-1612, 05-2018)",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:43706747-18c1-43e3-bdb9-efd6c99f92a9/ca-si-lv-en-dry-type-transformers-brochure-em-lp-1612.pdf",
+      "file": "siemens_drytype/brochure.pdf",
+      "pages": 6,
+      "sha256": "68a4668f92ebf0e0acf170f98966fdee8f19e81ddc70cf50948b9a4c9aaae5a1"
+    },
+    "cps_263353": {
+      "title": "Chicago Public Schools Infrastructure Handbook, Section 26 33 53 Static Uninterruptible Power Supply (CPS control 01_11/27/2018)",
+      "url": "https://www.cps.edu/globalassets/cps-pages/services-and-supports/school-facilities/facilities-standards/cps-infrastructure-handbook/electrical-new/26-33-53-static-uninterruptible-power-supply.pdf",
+      "file": "cps_263353/spec.pdf",
+      "pages": 16,
+      "sha256": "a41e6dcee6a395bddae618b45926b48edc6869f67e6b2906420ef14eb86931ee"
+    },
+    "eaton_93pm": {
+      "title": "Eaton 93PM UPS 10-400 kW product brochure (BR153033EN, January 2019), distributor-hosted copy",
+      "url": "https://inquirecontent2.ingrammicro.com/Manufacturer-Brochure/1053403748.pdf",
+      "file": "eaton_93pm/brochure.pdf",
+      "pages": 6,
+      "sha256": "2ff9c0f6b7c8e1b866cdaeafc9e44e9dfd15bddbaf606132291182374c92acdb"
+    },
+    "schneider_galaxyvs": {
+      "title": "Schneider Electric Galaxy VS UPS for external batteries, technical specifications UL, 20-150 kW 480 V (990-91140H)",
+      "url": "https://www.productinfo.schneider-electric.com/galaxyvs_ul/990-91140_master-galaxy-vs-technical-specifications-ul/English/990-91140H_EN.pdf",
+      "file": "schneider_galaxyvs/specs.pdf",
+      "pages": 80,
+      "sha256": "417240668ca5b873ba40dbda2474e910c65cb847e48ec626bc2b6bb06e6c23cf"
     }
   }
 }

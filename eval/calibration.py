@@ -14,7 +14,8 @@ handed to a person if any of its findings was.
 Roles, fixed before looking at the numbers:
   * dev       - sets the code was built or fixed on: Project Alpha, the real switchboard practice set, and every
                 Project Beta run after the first (fixes were made after seeing Beta's first run)
-  * held_out  - first look only: Project Beta's first run (frozen code) and the blind generator set
+  * held_out  - first look only: Project Beta's first run (frozen code) and the blind real sets (generator,
+                transformer, UPS)
 A change to the confidence table may be fitted on dev and must then be judged on held_out, never the reverse.
 """
 
@@ -37,8 +38,11 @@ GOLD = {  # spec path ending -> gold file
     "project_beta/spec/263213_engine_generators.md": "project_beta_compliance.json",
     "real/raw/uh_262413/spec.pdf": "real_swbd_compliance.json",
     "real/raw/cps_263213/spec.pdf#pages=5-17": "real_gen_compliance.json",
+    "real/raw/cps_262200/spec.pdf#pages=4-5": "real_xfmr_compliance.json",
+    "real/raw/cps_263353/spec.pdf#pages=6-9": "real_ups_compliance.json",
 }
 GAP_S = 3600  # runs of one set more than an hour apart are separate eval runs
+BLIND = {"real_gen_compliance.json", "real_xfmr_compliance.json", "real_ups_compliance.json"}  # first look only
 
 
 def _gold_for(spec: str) -> str | None:
@@ -84,7 +88,7 @@ def collect(runs_dir: Path) -> list[dict]:
         for f in env["result"]["findings"]:
             by_sec[scored_section(f["requirement"]["section"], keys)].append(f)
         first_beta = g == "project_beta_compliance.json" and e["_run"] == 1
-        role = "held_out" if g == "real_gen_compliance.json" or first_beta else "dev"
+        role = "held_out" if g in BLIND or first_beta else "dev"
         for sec, want in labels.items():
             fs = by_sec.get(sec)
             if not fs:

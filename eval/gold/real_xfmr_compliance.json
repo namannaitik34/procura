@@ -1,0 +1,173 @@
+{
+ "_about": "BLIND set on real public documents. Labels DRAFTED 2026-12-07 from the PDFs before any Procura run on this set, by the same assistant that wrote the prompts; to be reviewed against the PDFs by the project author before the code is frozen and hashed. Scored once and reported as scored. Two sellers, not three: the third planned seller sheet in each set could not be fetched (host unreachable, or it refuses automated downloads). Spec: Chicago Public Schools 26 22 00 Low-Voltage Transformers, pages 4-5 only (3.01 Manufacturers to 3.04.B), which hold every scored paragraph. The project's transformers are taken to be general purpose (3.03); K-factor, buck-boost and control transformers (3.04-3.06) are not scored.",
+ "_rules": {
+  "complies": "every detail of the paragraph is stated on the seller's pages and met as standard",
+  "deviates": "the pages state something that contradicts the paragraph",
+  "missing": "the pages say nothing about at least one detail of the paragraph",
+  "needs_review": "offered only as an option or 'available', partly stated, or stated in a way a buyer must confirm",
+  "strict": "As for the generator set: a paragraph whose details are only partly stated is labelled [missing, needs_review], never complies.",
+  "lists": "a list means any of those statuses is accepted; a paragraph takes the worst status of its requirements; deeper paragraph numbers count toward the scored paragraph above them",
+  "scope": "Only Part 3 product paragraphs a transformer catalogue can answer: 3.02 general requirements and 3.03 general purpose transformers, at the 15 kVA and larger sizes both catalogues cover (3.03.F.3, 3.03.I.2). Not scored: 3.01 manufacturer list, 3.03.B and C (voltages 'as indicated'), 3.04 onward."
+ },
+ "match": "prefix",
+ "spec": "data/real/raw/cps_262200/spec.pdf#pages=4-5",
+ "sellers": {
+  "jefferson_423": {
+   "name": "Jefferson Electric three-phase ventilated catalogue section (LIT901-0519), pages 1-6",
+   "docs": [
+    "data/real/raw/bemag_4232199/specsheet.pdf"
+   ]
+  },
+  "siemens_t3f": {
+   "name": "Siemens Canada dry-type ventilated transformer brochure (EM-LP-1612), pages 1-6",
+   "docs": [
+    "data/real/raw/siemens_drytype/brochure.pdf"
+   ]
+  }
+ },
+ "vendors": {
+  "jefferson_423": {
+   "3.02.A": [
+    "missing",
+    "needs_review"
+   ],
+   "3.02.B": [
+    "missing",
+    "needs_review"
+   ],
+   "3.02.C": [
+    "missing",
+    "needs_review"
+   ],
+   "3.02.D": "missing",
+   "3.02.E": "missing",
+   "3.02.F": "missing",
+   "3.02.G": "missing",
+   "3.02.H": "missing",
+   "3.03.A": [
+    "missing",
+    "needs_review"
+   ],
+   "3.03.D": [
+    "deviates",
+    "needs_review"
+   ],
+   "3.03.E": [
+    "deviates",
+    "needs_review"
+   ],
+   "3.03.F.3": [
+    "needs_review",
+    "deviates"
+   ],
+   "3.03.G": "complies",
+   "3.03.H": [
+    "missing",
+    "needs_review"
+   ],
+   "3.03.I.2": [
+    "needs_review",
+    "missing"
+   ],
+   "3.03.J": [
+    "missing",
+    "needs_review"
+   ],
+   "3.03.K": [
+    "needs_review",
+    "missing"
+   ],
+   "3.03.L": [
+    "missing",
+    "needs_review"
+   ]
+  },
+  "siemens_t3f": {
+   "3.02.A": [
+    "complies",
+    "needs_review"
+   ],
+   "3.02.B": [
+    "missing",
+    "needs_review"
+   ],
+   "3.02.C": [
+    "missing",
+    "needs_review"
+   ],
+   "3.02.D": "missing",
+   "3.02.E": "missing",
+   "3.02.F": "missing",
+   "3.02.G": [
+    "complies",
+    "needs_review"
+   ],
+   "3.02.H": "missing",
+   "3.03.A": [
+    "complies",
+    "needs_review"
+   ],
+   "3.03.D": "deviates",
+   "3.03.E": [
+    "needs_review",
+    "missing"
+   ],
+   "3.03.F.3": [
+    "complies",
+    "needs_review"
+   ],
+   "3.03.G": "complies",
+   "3.03.H": [
+    "needs_review",
+    "deviates",
+    "missing"
+   ],
+   "3.03.I.2": "missing",
+   "3.03.J": [
+    "missing",
+    "needs_review"
+   ],
+   "3.03.K": [
+    "needs_review",
+    "missing"
+   ],
+   "3.03.L": [
+    "missing",
+    "needs_review"
+   ]
+  }
+ },
+ "_notes": {
+  "jefferson_423": {
+   "3.02.A": "60 Hz and 'NEMA, ANSI, UL and CSA standards'; NEMA ST 20 and listing not stated in text",
+   "3.02.B": "altitude and ambient not stated",
+   "3.02.C": "'cores of high quality electrical steel' only",
+   "3.02.D": "varnish impregnation",
+   "3.02.E": "BIL 10 kV",
+   "3.02.F": "grounding strap",
+   "3.02.G": "vibration-absorbing mounts",
+   "3.02.H": "nameplate content",
+   "3.03.A": "ventilated general purpose; UL 506 / UL 1561 listing not stated",
+   "3.03.D": "150 C rise standard (115 C only as an order option) vs 115 C required",
+   "3.03.E": "aluminium windings standard, copper an option vs copper required",
+   "3.03.F.3": "2 up / 4 down to 300 kVA, but 2 up / 2 down at 500-1,000 kVA",
+   "3.03.G": "meets DOE-2016 Part 431 Subpart K",
+   "3.03.H": "'quiet operation' only; no dBA figure",
+   "3.03.I.2": "wall brackets available up to 75 kVA; floor and trapeze not stated",
+   "3.03.J": "NEMA 3R ventilated, grey ASA-61 finish; steel and lifting eyes not stated",
+   "3.03.K": "lugs up to 75 kVA, brackets available; weathershield not stated (3R anyway)",
+   "3.03.L": "NEMA TP 1 / TP 2 not stated"
+  },
+  "siemens_t3f": {
+   "3.02.A": "60 Hz, NEMA/ANSI/CSA, UL and cUL Listed; NEMA ST 20 not named",
+   "3.02.G": "'vibration isolation pads provide quiet operation'",
+   "3.03.A": "general purpose, ventilated, UL and cUL Listed",
+   "3.03.D": "150 C rise, 220 C insulation",
+   "3.03.E": "aluminium and copper both catalogued; brazed or welded terminations not stated",
+   "3.03.F.3": "480 V units: 2 @ 2.5% FCAN, 4 @ 2.5% FCBN",
+   "3.03.G": "meets DOE 2016 Part 431 Subpart K",
+   "3.03.H": "55 dB max on the 300 kVA sheet; not shown to be 3 dBA under NEMA ST 20",
+   "3.03.K": "lugs through 75 kVA"
+  }
+ }
+}

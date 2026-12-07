@@ -4,9 +4,11 @@
 #   .\run_eval.ps1 -Set beta    # Project Beta (held-out set)
 #   .\run_eval.ps1 -Set real_swbd   # real public switchboard documents (practice set; compliance only)
 #   .\run_eval.ps1 -Set real_gen    # real public generator documents (blind set; compliance only)
+#   .\run_eval.ps1 -Set real_xfmr   # real public transformer documents (blind set; compliance only)
+#   .\run_eval.ps1 -Set real_ups    # real public UPS documents (blind set; compliance only)
 # Results are saved to eval/results/ so they can be read later.
 
-param([ValidateSet("alpha", "beta", "real_swbd", "real_gen")][string]$Set = "alpha")
+param([ValidateSet("alpha", "beta", "real_swbd", "real_gen", "real_xfmr", "real_ups")][string]$Set = "alpha")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
