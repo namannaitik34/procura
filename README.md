@@ -917,6 +917,27 @@ is weak:
 **What this does not show.** One run each, the cheapest model, two sellers per set: read both as ±6 to 7 points.
 Raw outputs: `eval/results/real_xfmr_compliance_20261207_2027.txt`, `eval/results/real_ups_compliance_20261207_2040.txt`.
 
+**Fixed after the runs** (not in the frozen code; the scores above stay as scored). `procura/checks.py`, tested in
+`tests/test_checks.py` with the cases these runs got wrong:
+- **Tolerance windows are compared by code.** An input range the equipment must accept is met by a wider one
+  (+10%/-15% covers ±10%; 40-70 Hz covers 60 Hz ± 3 Hz); a regulation or distortion limit is met by a narrower one.
+  When the code and the model disagree, the finding goes to a person, as for every other code check. A "deviates" on
+  a window the code cannot line up (±10% against 408-552 V, no nominal voltage) is not trusted either.
+- **NEMA enclosure types are ranked by the protection they give** (NEMA 250): 3R meets Type 2, 4 does not meet 4X,
+  3R does not meet 12.
+- **"Available", "optional", "upon request" is an option, not a standard feature:** a "complies" resting on such a
+  quote goes to a person.
+- **Three evaluation rules added to the prompt:** options are not standard; "over the full range" must be stated for
+  the whole range; copy quotes as the text reads even when words run together.
+- **Spec coverage reads the PART title.** Chicago Public Schools numbers Products as PART 3, which the counter took for
+  Execution, so it printed "0 of 0" for the transformer spec; it now finds 38 of 45 normative paragraphs covered and
+  names the 7 others (the manufacturer list and 3.03.B).
+
+Replaying the saved findings of the three blind runs through the new code checks, free and after the fact (the same
+model answers, so this measures only the code; the prompt rules need a new run): transformers 29 → 32 of 36, false
+approvals 1 → 0; UPS 48 → 51 of 60, false approvals still 1 (the power-factor case, which only the prompt rule
+addresses); generators unchanged at 65 of 69. These are not blind scores; a new blind set is the honest test.
+
 ### Confidence calibration (2026-12-07)
 
 When Procura says 96%, is it right 96% of the time? `eval/calibration.py` checks every labelled real-model run in the

@@ -20,6 +20,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from ..checks import check_enclosure, check_window, is_window, option_only
 from ..coverage import spec_coverage
 from ..grounding import ground_source, normalize, verify_quote
 from ..ingest import Document
@@ -143,6 +144,12 @@ Rules:
   If you cannot quote supporting text, use status 'missing' or 'needs_review' and evidence_quote null.
 - submitted_value: the value as the submittal states it, including the unit.
 - Never assume a feature is included because it is common. Absence of evidence is 'missing'.
+- A feature offered as an option ("available", "optional", "upon request") is not standard: 'needs_review'.
+- A requirement that must hold "over the full range" (of loads, voltages) is met only if the submittal states it
+  for the whole range; a value stated for part of the range is 'needs_review'.
+- An operating range the equipment must accept (input voltage or frequency range) is met by a WIDER range; a limit
+  it must stay within (regulation, distortion) is met by a NARROWER one.
+- Copy evidence_quote exactly as the submittal's text reads, even when words run together without spaces.
 - Return one evaluation per req_id, in the order given.
 - substitute_offered = true when the seller offers a different product, brand, model or catalogue number than the
   one named (an analogue or equivalent), as opposed to stating a value that fails the requirement.
@@ -295,9 +302,36 @@ def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document],
         status = ComplianceStatus.NEEDS_REVIEW
     else:
         level = EvidenceLevel.TEXTUAL
+        req_full = f"{req.text} {req.value or ''}"
+        window = is_window(req_full, req.attribute or "")
+        code_ok, detail = (check_window(req_full, req.attribute or "", ev.submitted_value) if window
+                           else check_enclosure(req_full, ev.submitted_value, ev.evidence_quote))
+        if status == ComplianceStatus.COMPLIES and req.operator in {"present", "text", "in"} and \
+                option_only(req.text, ev.evidence_quote):
+            # "Wall brackets available for units up to 75 kVA": an option, not a standard feature (blind transformer
+            # run, 2026-12-07)
+            notes.append("The evidence offers this as an option ('available', 'optional'), not as standard; a person "
+                         "must confirm it is included.")
+            status = ComplianceStatus.NEEDS_REVIEW
+        elif code_ok is not None:
+            notes.append(f"Code check: {detail}.")
+            code_status = ComplianceStatus.COMPLIES if code_ok else ComplianceStatus.DEVIATES
+            if code_status != status:
+                notes.append(f"Model said '{status.value}' but the code check says '{code_status.value}'; "
+                             "flagged for a human.")
+                status = ComplianceStatus.NEEDS_REVIEW
+                level = EvidenceLevel.INFERRED
+            else:
+                level = EvidenceLevel.NORMALIZED
+        elif window and status == ComplianceStatus.DEVIATES:
+            # a window code cannot line up (a percent against volts with no nominal): a wider window is not a
+            # deviation, so a "deviates" here is not trusted
+            notes.append(f"A tolerance window the code could not compare ({detail or 'units differ'}); a wider "
+                         "window than required meets it, so a person must confirm the deviation.")
+            status = ComplianceStatus.NEEDS_REVIEW
         # The value-in-quote rule guards numbers (a misread "50 kA" must not slip through). Text values
         # such as "ICC-ES AC156, Ip = 1.5" are often reworded by the model; the verified quote is the evidence.
-        if req.operator in {">=", "<=", "=="} and ev.submitted_value and parse_quantities(ev.submitted_value, dec_sub):
+        elif req.operator in {">=", "<=", "=="} and ev.submitted_value and parse_quantities(ev.submitted_value, dec_sub):
             if not _value_in_quote(ev.submitted_value, ev.evidence_quote, dec_sub):
                 notes.append(f"Submitted value '{ev.submitted_value}' does not appear in the quoted evidence.")
                 level = EvidenceLevel.INFERRED

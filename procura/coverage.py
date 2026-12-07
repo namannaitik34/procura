@@ -27,7 +27,7 @@ from .grounding import _line_key, _running_lines, normalize
 from .ingest import Document
 from .units import parse_quantity
 
-_PART = re.compile(r"^\s*#*\s*PART\s+(\d+)\b", re.IGNORECASE)
+_PART = re.compile(r"^\s*#*\s*PART\s+(\d+)\b\W*(.*)$", re.IGNORECASE)
 _ARTICLE = re.compile(r"^\s*#*\s*(\d+\.\d+)\s+([A-Z].*)$")  # "2.2 RATINGS", not "2.5 mm"
 _LETTER = re.compile(r"^\s*([A-Z])\.\s+(.*)$")
 _NUMBER = re.compile(r"^\s*(\d{1,2})\.\s+(.*)$")
@@ -48,11 +48,24 @@ class Paragraph:
     pid: str
     label: str
     page: int
-    part: int | None
+    part: int | None  # the role of its PART: 1 general, 2 products, 3 execution (see _part_role)
     text: str
     article_title: str = ""
     kind: str = ""
     covered_by: list[str] | None = None
+
+
+def _part_role(number: int, title: str) -> int:
+    """CSI puts Products in PART 2 and Execution in PART 3, but some owners number differently (Chicago Public Schools:
+    PART 2 General, PART 3 Products, PART 4 Execution). The title decides; the number only when there is none."""
+    t = title.upper()
+    if "PRODUCT" in t:
+        return 2
+    if "EXECUTION" in t or "INSTALLATION" in t:
+        return 3
+    if "GENERAL" in t:
+        return 1
+    return number
 
 
 def split_paragraphs(spec: Document) -> list[Paragraph]:
@@ -83,8 +96,9 @@ def split_paragraphs(spec: Document) -> list[Paragraph]:
                 continue
             label = None
             if m := _PART.match(s):
-                part, article, letter, number, small, title = int(m.group(1)), "", "", "", "", ""
-                label = f"PART {part}"
+                part, article, letter, number, small, title = (_part_role(int(m.group(1)), m.group(2)),
+                                                               "", "", "", "", "")
+                label = f"PART {m.group(1)}"
             elif m := _ARTICLE.match(s):
                 article, letter, number, small, title = m.group(1), "", "", "", m.group(2)
                 label = article
