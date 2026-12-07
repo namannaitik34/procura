@@ -1,19 +1,23 @@
 {
- "_about": "Freeze record for the blind generator set. eval/run_compliance_eval.py refuses to score eval/gold/real_gen_compliance.json unless every path below is identical to this commit and has no uncommitted changes, and the model settings match. Labels were reviewed and approved by the project author before this freeze; no Procura run has been made on this set.",
- "commit": "0ea14a9a166008a4999a6b0753e7e9ed3c22f820",
+ "_about": "Freeze record for the blind generator set. eval/run_compliance_eval.py refuses to score eval/gold/real_gen_compliance.json unless every path below is identical to this commit with no uncommitted changes; it applies the settings below to the run and refuses if the shell sets them differently. Labels were reviewed and approved by the project author before any freeze; no Procura run has been made on this set.",
+ "_history": "First frozen at 0ea14a9 (record committed in 27a61c2) with claude-opus-5-5. Never run: a size check showed the full 29-page spec would give about 600 requirements, run past the 32K output limit of that code and cost well over the author's remaining budget. Re-frozen here before any run, with spec pages 5-17, batched evaluation, a hard spending cap and claude-haiku-5-5.",
+ "commit": "0239c2918808731ad6217f6cfba39d038632bc76",
  "frozen_at": "2026-12-07",
  "paths": {
-  "procura": "d1c016d6b9086ffc567b638376ce01c4a9cd6ced",
-  "eval/run_compliance_eval.py": "db206cba247352e99b7042fadf7036f2107ea068",
+  "procura": "24c54cfa9d4fd29cc92dd356a0713336c98fc06d",
+  "eval/run_compliance_eval.py": "006b5b227f1a4dc779f24deeece4dc0a50f98417",
   "eval/recheck_quotes.py": "c86239d5cb2bda04f44c81397062d557cf0bccb4",
   "eval/fetch_real_docs.py": "bc2c5411d4bb516372b7f8f231ecba89f0dae007",
   "data/real/sources.json": "4d753f43784cf39c34ff63593342f960fb2d103a",
-  "eval/gold/real_gen_compliance.json": "32a60d46e9d3e4fb4313642295ace7f02c05a9fd",
-  "pyproject.toml": "c7e6259176623438f49b3fecc9a83a21fc4d7f18"
+  "eval/gold/real_gen_compliance.json": "6a1302b88634d32ac244b67c8ac75ea45701f146",
+  "pyproject.toml": "c7e6259176623438f49b3fecc9a83a21fc4d7f18",
+  "run_eval.ps1": "fd298c920892e7193a885e0654adc15a485bcd10"
  },
  "settings": {
-  "PROCURA_MODEL": "claude-opus-5-5",
+  "PROCURA_BACKEND": "anthropic",
+  "PROCURA_MODEL": "claude-haiku-5-5",
   "PROCURA_EFFORT": "high",
-  "PROCURA_BACKEND": "anthropic"
+  "PROCURA_MAX_OUTPUT": "120000",
+  "PROCURA_MAX_COST_USD": "1.00"
  }
 }
