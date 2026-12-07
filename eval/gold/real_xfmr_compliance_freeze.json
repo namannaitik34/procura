@@ -1,0 +1,22 @@
+{
+ "_about": "Freeze record for the blind transformer set. eval/run_compliance_eval.py refuses to score eval/gold/real_xfmr_compliance.json unless every path below is identical to this commit with no uncommitted changes; it applies the settings below to the run and refuses if the shell sets them differently. Labels were reviewed and approved by the project author before this freeze; no Procura run has been made on this set.",
+ "commit": "f5f4d6df629b6749207eebd7a4d1b88f07cc33f0",
+ "frozen_at": "2026-12-07",
+ "paths": {
+  "procura": "2deb870b009ce829e539778a3461f772abb63e4b",
+  "eval/run_compliance_eval.py": "006b5b227f1a4dc779f24deeece4dc0a50f98417",
+  "eval/recheck_quotes.py": "c86239d5cb2bda04f44c81397062d557cf0bccb4",
+  "eval/fetch_real_docs.py": "bc2c5411d4bb516372b7f8f231ecba89f0dae007",
+  "data/real/sources.json": "9d3f5b2c774ac8d8f5652d3f4e76a723752c4e2b",
+  "eval/gold/real_xfmr_compliance.json": "5c78ff9f8a68eef7bc64d87e976b22a4f3261f90",
+  "pyproject.toml": "c7e6259176623438f49b3fecc9a83a21fc4d7f18",
+  "run_eval.ps1": "65f97934257d4c8d4fe18014c2c1d9f93165127e"
+ },
+ "settings": {
+  "PROCURA_BACKEND": "anthropic",
+  "PROCURA_MODEL": "claude-haiku-5-5",
+  "PROCURA_EFFORT": "high",
+  "PROCURA_MAX_OUTPUT": "120000",
+  "PROCURA_MAX_COST_USD": "1.00"
+ }
+}
