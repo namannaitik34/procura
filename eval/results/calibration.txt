@@ -16,18 +16,19 @@ Confidence calibration (eval/calibration.py), from eval/calibration_data.jsonl
   by status: deviates 98,  99.0% right; missing 108,  58.3% right; needs_review 42,  92.9% right; complies 292,  99.7% right
 
 == All cloud runs, held out
-  paragraphs 123  accuracy  96.7%; decided (not needs_review) 101, right  98.0%, mean stated confidence  77.9%, calibration error (ECE) 20.1 points
-  wrong 4, of which handed to a person 3; not handed off 92, right  98.9%; false approvals 1 (handed off 0)
-  with today's confidence table: mean stated  92.3%, calibration error 5.7 points
+  paragraphs 219  accuracy  89.5%; decided (not needs_review) 171, right  93.0%, mean stated confidence  80.7%, calibration error (ECE) 19.6 points
+  wrong 23, of which handed to a person 15; not handed off 146, right  94.5%; false approvals 3 (handed off 0)
+  with today's confidence table: mean stated  89.3%, calibration error 8.7 points
   decided answers by band  n   stated   observed   (as recorded)
   0.50-0.75                25    70.0%    96.0%
-  0.75-0.85                73    80.0%    98.6%
+  0.75-0.85               125    80.4%    96.8%
   0.85-0.94                 3    92.0%   100.0%
+  0.94-1.00                18    96.0%    61.1%
   decided answers by band  n   stated   observed   (today's table)
-  0.75-0.85                25    81.0%    96.0%
-  0.94-1.00                76    96.1%    98.7%
-  by evidence level: normalized 3 at  92.0% stated, 100.0% right; textual 93 at  71.4% stated,  98.9% right; none 25 at  70.0% stated,  96.0% right; inferred 2 at  35.0% stated,   0.0% right
-  by status: deviates 15, 100.0% right; missing 25,  96.0% right; needs_review 22,  90.9% right; complies 61,  98.4% right
+  0.75-0.85                77    81.0%    94.8%
+  0.94-1.00                94    96.1%    91.5%
+  by evidence level: normalized 3 at  92.0% stated, 100.0% right; textual 127 at  70.9% stated,  89.8% right; none 77 at  77.4% stated,  94.8% right; inferred 12 at  35.0% stated,  50.0% right
+  by status: deviates 26,  80.8% right; missing 77,  94.8% right; needs_review 48,  77.1% right; complies 68,  95.6% right
 
 == project_alpha_compliance | claude-opus-5-5 | dev
   paragraphs 252  accuracy  99.2%; decided (not needs_review) 223, right 100.0%, mean stated confidence  82.2%, calibration error (ECE) 17.8 points
@@ -98,4 +99,30 @@ Confidence calibration (eval/calibration.py), from eval/calibration_data.jsonl
   0.94-1.00                30    96.0%    93.3%
   by evidence level: textual 40 at  70.0% stated,  92.5% right; none 86 at  70.0% stated,  47.7% right
   by status: deviates 18,  94.4% right; missing 86,  47.7% right; needs_review 10,  90.0% right; complies 12,  91.7% right
+
+== real_ups_compliance | claude-haiku-5-5 | held_out
+  paragraphs 60  accuracy  80.0%; decided (not needs_review) 43, right  86.0%, mean stated confidence  84.5%, calibration error (ECE) 18.3 points
+  wrong 12, of which handed to a person 7; not handed off 36, right  86.1%; false approvals 1 (handed off 0)
+  with today's confidence table: mean stated  84.5%, calibration error 18.3 points
+  decided answers by band  n   stated   observed   (as recorded)
+  0.75-0.85                33    81.0%    93.9%
+  0.94-1.00                10    96.0%    60.0%
+  decided answers by band  n   stated   observed   (today's table)
+  0.75-0.85                33    81.0%    93.9%
+  0.94-1.00                10    96.0%    60.0%
+  by evidence level: textual 18 at  71.1% stated,  66.7% right; none 33 at  81.0% stated,  93.9% right; inferred 9 at  35.0% stated,  55.6% right
+  by status: deviates 5,  40.0% right; missing 33,  93.9% right; needs_review 17,  64.7% right; complies 5,  80.0% right
+
+== real_xfmr_compliance | claude-haiku-5-5 | held_out
+  paragraphs 36  accuracy  80.6%; decided (not needs_review) 27, right  85.2%, mean stated confidence  85.4%, calibration error (ECE) 19.6 points
+  wrong 7, of which handed to a person 5; not handed off 18, right  88.9%; false approvals 1 (handed off 0)
+  with today's confidence table: mean stated  85.4%, calibration error 19.6 points
+  decided answers by band  n   stated   observed   (as recorded)
+  0.75-0.85                19    81.0%    94.7%
+  0.94-1.00                 8    96.0%    62.5%
+  decided answers by band  n   stated   observed   (today's table)
+  0.75-0.85                19    81.0%    94.7%
+  0.94-1.00                 8    96.0%    62.5%
+  by evidence level: textual 16 at  68.0% stated,  62.5% right; none 19 at  81.0% stated,  94.7% right; inferred 1 at  35.0% stated, 100.0% right
+  by status: deviates 6,  66.7% right; missing 19,  94.7% right; needs_review 9,  66.7% right; complies 2,  50.0% right
 

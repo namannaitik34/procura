@@ -1,0 +1,26 @@
+Frozen code verified: commit f5f4d6df629b, frozen 2026-12-07; settings PROCURA_BACKEND=anthropic, PROCURA_MODEL=claude-haiku-5-5, PROCURA_EFFORT=high, PROCURA_MAX_OUTPUT=120000, PROCURA_MAX_COST_USD=1.00
+Model: claude-haiku-5-5  effort: high  time: 348 s
+Paragraphs scored:      60
+Status accuracy:        80.0%
+Problem recall:         97.4%
+Problem precision:      89.5%
+False approvals:        1
+Spec coverage:          35 of 36 normative paragraphs have at least one requirement; not covered, for review: 3.04.A
+Unverified evidence:    2 of 65 quotes (caught, not trusted)
+Independent re-check:   518 of 518 verified quotes confirmed by eval/recheck_quotes.py
+LLM calls / tokens:     5 / 59027 in, 99399 out
+Cost (USD):             0.0556
+Total LLM latency (s):  348.5
+Mismatches:
+  eaton_93pm             3.03.E want ['complies', 'needs_review'] got deviates
+  eaton_93pm             3.03.F want ['missing', 'needs_review'] got deviates
+  eaton_93pm             3.03.L.1 want ['complies'] got needs_review
+  eaton_93pm             3.05.F want ['complies', 'needs_review'] got missing
+  schneider_galaxyvs     3.03.E want ['complies', 'needs_review'] got deviates
+  schneider_galaxyvs     3.03.I want ['missing', 'needs_review'] got complies
+  schneider_galaxyvs     3.03.J want ['complies'] got needs_review
+  schneider_galaxyvs     3.03.K.1 want ['complies'] got needs_review
+  schneider_galaxyvs     3.03.L.1 want ['complies'] got needs_review
+  schneider_galaxyvs     3.03.R.2 want ['complies'] got needs_review
+  schneider_galaxyvs     3.03.R.3 want ['complies'] got needs_review
+  schneider_galaxyvs     3.03.V want ['complies'] got missing

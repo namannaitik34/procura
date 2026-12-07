@@ -869,6 +869,54 @@ as ±3 to 4 points. An Opus run on the same frozen labels can be added later wit
 
 Raw output: `eval/results/real_gen_compliance_20261207_1908.txt`.
 
+### Blind results on real public documents (transformers and UPS, 2026-12-07)
+
+Two more blind sets, made the same way: labels drafted from the PDFs before any run, approved by the project author,
+code and settings frozen (`eval/gold/real_xfmr_compliance_freeze.json`, `real_ups_compliance_freeze.json`, both at
+commit f5f4d6d), scored once on Haiku 5.5, published as scored. Two sellers per set, not three: the third planned
+sheet could not be fetched (one host was unreachable, one refuses automated downloads).
+
+| Set | Spec (Chicago Public Schools) | Sellers |
+|---|---|---|
+| `real_xfmr` | 26 22 00 Low-Voltage Transformers, pages 4-5 | Jefferson Electric ventilated catalogue section; Siemens Canada dry-type brochure |
+| `real_ups` | 26 33 53 Static UPS, pages 6-9 | Eaton 93PM brochure; Schneider Galaxy VS technical specifications, pages 27-43 |
+
+Planted by the real documents: both transformer catalogues list a 150 °C rise against the 115 °C asked for, and
+Jefferson's standard windings are aluminium against copper; both UPS sheets give under 5% output distortion on
+non-linear loads against 2.5%. The Schneider PDF has no spaces between words in its text layer
+("Overloadcapacity150%for1minute"), kept as it is.
+
+| Metric | Transformers | UPS | Generators (above) |
+|---|---|---|---|
+| Paragraphs scored | 36 | 60 | 69 |
+| Status accuracy | **80.6%** (29/36) | **80.0%** (48/60) | 94.2% |
+| Problem recall | 96.7% | 97.4% | 97.5% |
+| Problem precision | 96.0% | 89.5% | 96.3% |
+| **False approvals** | **1** | **1** | 1 |
+| Evidence quotes failing verification | 0 of 60 | 2 of 65 | 5 of 372 |
+| Independent quote re-check | 328 of 328 confirmed | 518 of 518 confirmed | 2,522 of 2,522 |
+| Cost / LLM time | $0.03 / 189 s (3 calls) | $0.06 / 348 s (5 calls) | $0.18 / 1,135 s |
+
+All planted problems above were caught. The new sets are harder than the generator set, and they show where Procura
+is weak:
+
+- **False approvals.** Jefferson 3.03.I.2: "Wall brackets available for units up to 75 kVA" was read as standard
+  wall mounting; an option is not a standard feature. Galaxy VS 3.03.I: the spec's power factor "over full range of
+  loads" was passed on a load power factor range (0.7 leading to 0.7 lagging); the input power factor is only stated
+  above 25% load.
+- **Wrong "deviates" on ranges and ratings (the safe direction, but stated with high confidence).** A wider input
+  voltage window (Eaton +10%/-15%, Galaxy VS 408-552 V) against "plus or minus 10 percent" was called a deviation,
+  though it covers the required window. A NEMA 3R enclosure against "indoor: Type 2" was called a deviation, though
+  3R exceeds Type 2. Both are comparisons code can do (tolerance windows, enclosure type order) rather than leave to
+  the model.
+- **Too cautious on the spaceless Schneider text.** Several values the sheet does state (±1% regulation, 150% for one
+  minute, 125% for ten minutes) went to "needs review", and one row of the efficiency table was not found.
+- **Label calls.** Siemens 3.02.A: the model said NEMA ST 20 is not named, which is true; the label had accepted
+  "complies or needs review". The score stays as scored.
+
+**What this does not show.** One run each, the cheapest model, two sellers per set: read both as ±6 to 7 points.
+Raw outputs: `eval/results/real_xfmr_compliance_20261207_2027.txt`, `eval/results/real_ups_compliance_20261207_2040.txt`.
+
 ### Confidence calibration (2026-12-07)
 
 When Procura says 96%, is it right 96% of the time? `eval/calibration.py` checks every labelled real-model run in the
@@ -890,6 +938,13 @@ They were then judged on the **held-out** runs: Beta's first frozen run and the 
 
 Every new value stays on the same side of the 0.6 hand-off line as before, so exactly the same findings go to a
 person. Only the number shown changes.
+
+**Update after the transformer and UPS blind sets.** Both were run on code that already had the new table, so they
+are a fresh held-out test of it, and it did worse there. Their 18 decided answers stated at 96% were right only 11
+times (the wrong range and enclosure "deviates" above). With them, the held-out set is 171 decided answers, right
+93.0%, stated 89.3%, calibration error **8.7 points** (it was 5.7 on the first held-out runs). Of 23 held-out wrong
+answers, 15 were handed to a person; 3 false approvals were not. The table is not refitted on these runs: they stay
+held out for the next change.
 
 What matters more than the number is whether the errors reach a person. Across all cloud runs, 50 of 54 wrong
 answers were handed to a person. Answers not handed off were right 99.3% (development) and 98.9% (held out) of the
@@ -919,6 +974,7 @@ python eval/calibration.py
 | Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
 | Compliance on real catalogues: 8-page spec + 3 sellers, 38 catalogue pages (4 calls) | **$1.95 to $2.41, 711 to 767 s** (3 runs, 2026-12-07) |
 | Same on Haiku 5.5 (`PROCURA_MODEL=claude-haiku-5-5`): 13-page spec + 3 sellers, 15 pages (16 calls) | **$0.18, 1,135 s** (blind generator run, 2026-12-07) |
+| Haiku 5.5, small spec section + 2 seller sheets (3 to 5 calls) | **$0.03 to $0.06, 3 to 6 min** (blind transformer and UPS runs, 2026-12-07) |
 | Spending cap | `PROCURA_MAX_COST_USD=1.00` stops before any call that could take the run past $1.00 |
 | Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |

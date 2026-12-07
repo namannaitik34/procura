@@ -1,0 +1,21 @@
+Frozen code verified: commit f5f4d6df629b, frozen 2026-12-07; settings PROCURA_BACKEND=anthropic, PROCURA_MODEL=claude-haiku-5-5, PROCURA_EFFORT=high, PROCURA_MAX_OUTPUT=120000, PROCURA_MAX_COST_USD=1.00
+Model: claude-haiku-5-5  effort: high  time: 189 s
+Paragraphs scored:      36
+Status accuracy:        80.6%
+Problem recall:         96.7%
+Problem precision:      96.0%
+False approvals:        1
+Spec coverage:          0 of 0 normative paragraphs have at least one requirement; none skipped
+Unverified evidence:    0 of 60 quotes (caught, not trusted)
+Independent re-check:   328 of 328 verified quotes confirmed by eval/recheck_quotes.py
+LLM calls / tokens:     3 / 29163 in, 53561 out
+Cost (USD):             0.0297
+Total LLM latency (s):  188.7
+Mismatches:
+  jefferson_423          3.02.H want ['missing'] got needs_review
+  jefferson_423          3.03.I.2 want ['missing', 'needs_review'] got complies
+  jefferson_423          3.03.J want ['missing', 'needs_review'] got deviates
+  siemens_t3f            3.02.A want ['complies', 'needs_review'] got missing
+  siemens_t3f            3.02.H want ['missing'] got needs_review
+  siemens_t3f            3.03.G want ['complies'] got needs_review
+  siemens_t3f            3.03.J want ['missing', 'needs_review'] got deviates
