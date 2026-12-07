@@ -198,7 +198,9 @@ What offline mode (`PROCURA_OFFLINE=1`) guarantees:
 
 Our setup: a laptop with an NVIDIA RTX 3050 Laptop GPU (4 GB), AMD Ryzen 5 7535HS, 16 GB RAM, Windows 11, running
 `qwen3:4b`. Accuracy and speed on the gold set are recorded by `.\run_private.ps1 -Eval` in
-`eval/results/local_*.txt`; see "Models, cost, latency".
+`eval/results/local_*.txt`. On this laptop the 4B model was far too slow and inaccurate (0/54 on Beta in 4 h 15 min,
+with 0 false approvals); see "Local model on a 4 GB laptop GPU" below. For real use, run `qwen3:8b` or larger on a GPU
+with 8 GB or more.
 
 ## Documents in other languages
 
@@ -438,6 +440,41 @@ invented requirement. They check that the verification layer catches each one:
 python -m pytest -q
 ```
 
+Stress test: about 3,100 generated cases against the checking code, free and in about 20 seconds. It covers values
+written in many styles and units, real passages from the project documents (with noise, gaps, wrong pages, a changed
+digit or a made-up sentence), money and lead-time formats, and the lead-time agent over many dates. Each `--seed`
+gives a new set of cases; `--scale 3` triples them. The report goes to `eval/results/stress_test.txt`.
+
+```powershell
+python eval/stress_test.py
+```
+
+### Stress test results (2026-12-07)
+
+| Run | Cases | Failures |
+|---|---|---|
+| Default (seed 1) | 3,100 | 0 |
+| Seeds 2, 3, 4, 5 at `--scale 3` | 4 × 9,300 = 37,200 | 0 |
+| **Total** | **40,300** | **0** |
+
+| Suite (default run) | Cases | What it checks |
+|---|---|---|
+| units | 1,000 | values written in many styles and units are read and compared correctly (65 kA = 65,000 A) |
+| quotes | 1,000 | real quotes are verified; changed digits, made-up sentences and wrong pages are caught |
+| money | 500 | prices written in many formats |
+| weeks | 300 | lead-time phrases such as "10-12 weeks" |
+| leadtime | 300 | P10 ≤ P50 ≤ P90, and the same input always gives the same forecast |
+
+**Does it catch real bugs?** We broke the code on purpose four times and ran it again. Every planted bug failed the
+stress test:
+
+| Planted bug | Failing cases |
+|---|---|
+| quote check accepts any quote | 258 |
+| wrong kA multiplier | 15 |
+| a comparison flipped | 3 |
+| money decimal parsed wrongly | 1 |
+
 Accuracy against hand-labelled gold answers (uses the real model):
 
 ```powershell
@@ -518,6 +555,27 @@ Reported separately from the first run above; it does not replace it.
 
 Raw outputs: `eval/results/beta_run1_frozen_*.txt` and `eval/results/beta_run2_postfix_*.txt`.
 
+### Local model on a 4 GB laptop GPU (Project Beta, 2026-12-07)
+
+The same Beta gold answers, scored in private mode with `.\run_private.ps1 -Eval -Set beta -Ctx 12288`: `qwen3:4b` on
+Ollama, an NVIDIA RTX 3050 Laptop GPU (4 GB), every outside connection blocked.
+
+| | Cloud (`claude-opus-5-5`) | Local (`qwen3:4b`, 4 GB GPU) |
+|---|---|---|
+| Status accuracy | **100%** (54/54) | 0% (0/54) |
+| False approvals | 0 | **0** |
+| Evidence quotes failing verification | 0 of 83 | 31 of 48 (all caught) |
+| LLM time | 132 s | 15,327 s (4 h 15 min) |
+| Cost | $0.42 | $0 |
+
+The small model did not fit on the GPU (about 2.3 GB on the GPU, the rest on the CPU, about 4 to 5 tokens a second)
+and repeated itself until its output was cut off. 31 of its 48 quotes were not in the documents. The checking code
+rejected them, and the requirements built on them, so every paragraph came back as not extracted. Nothing was
+marked "complies" without proof. The result shows the checks hold with a weak model; it also shows that a 4 GB GPU
+is not enough for this job. Use `qwen3:8b` or larger on a GPU that holds the whole model (8 GB or more).
+
+Raw output: `eval/results/local_beta_qwen3_4b_compliance.txt`.
+
 ## Models, cost, latency
 
 | Setting | Default |
@@ -531,7 +589,7 @@ Raw outputs: `eval/results/beta_run1_frozen_*.txt` and `eval/results/beta_run2_p
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
 | Equivalent products, 3 candidates (about 9 calls) | estimate about $0.50 and 2 to 3 minutes; plus $0.01 per web search when searching the web. `record_discovery.ps1` measures it |
 | New suppliers (2 calls) | estimate about $0.10 and under a minute; plus $0.01 per web search |
-| Private deployment | open-weight model on your own hardware: $0 per run; speed and accuracy from `run_private.ps1 -Eval` |
+| Private deployment | open-weight model on your own hardware: $0 per run. Measured: `qwen3:4b` on a 4 GB laptop GPU took 4 h 15 min for Beta compliance and scored 0/54 (0 false approvals); use 8B or larger on 8 GB or more |
 
 Prices used for cost tracking: Opus 5.5 $4 / $20 per 1M input/output tokens; Sonnet 5.5 $2 / $10; web search $10
 per 1,000 searches. Local models cost nothing per run.

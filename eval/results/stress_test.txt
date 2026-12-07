@@ -1,0 +1,8 @@
+Stress test  seed 1  scale 1.0  documents 17
+Passed 3100 of 3100 cases in 20.2 s
+
+units     1000 / 1000
+quotes    1000 / 1000
+money     500 / 500
+weeks     300 / 300
+leadtime  300 / 300

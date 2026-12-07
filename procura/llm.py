@@ -133,9 +133,14 @@ class LocalLLM:
 
         req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode("utf-8"),
                                      headers={"Content-Type": "application/json"})
+        timeout_s = int(os.getenv("PROCURA_LOCAL_TIMEOUT", "1800"))
         try:
-            with urllib.request.urlopen(req, timeout=int(os.getenv("PROCURA_LOCAL_TIMEOUT", "1800"))) as r:
+            with urllib.request.urlopen(req, timeout=timeout_s) as r:
                 return json.loads(r.read().decode("utf-8"))
+        except TimeoutError as e:  # the server is there but the answer is slow: say so, not "no server"
+            raise RuntimeError(f"local model '{self.model}' gave no answer within {timeout_s} s; the machine may be "
+                               "too slow for this context window: lower PROCURA_NUM_CTX (run_private.ps1 -Ctx) or "
+                               "raise PROCURA_LOCAL_TIMEOUT") from e
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
             if e.code == 404:

@@ -5,12 +5,14 @@
 #   .\run_private.ps1                  # start the web app at http://127.0.0.1:8765
 #   .\run_private.ps1 -Mcp             # start the MCP server (stdio) for Amber instead
 #   .\run_private.ps1 -Eval            # score the local model on the same gold answers as the cloud model
+#   .\run_private.ps1 -Eval -Set beta  # the same on Project Beta (the held-out set)
 #   .\run_private.ps1 -Model qwen3:4b  # pick the model (default: chosen from your GPU memory)
 #
 # Needs Ollama (https://ollama.com/download) installed once. The first run downloads the model (a few GB);
 # after that it works with the network unplugged.
 
-param([string]$Model = "", [int]$Port = 8765, [int]$Ctx = 32768, [switch]$Mcp, [switch]$Eval)
+param([string]$Model = "", [int]$Port = 8765, [int]$Ctx = 32768, [switch]$Mcp, [switch]$Eval,
+      [ValidateSet("alpha", "beta")][string]$Set = "alpha")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -60,8 +62,9 @@ $env:PYTHONIOENCODING = "utf-8"
 if ($Eval) {
     New-Item -ItemType Directory -Force eval\results | Out-Null
     $tag = $Model -replace "[^A-Za-z0-9]+", "_"
-    Write-Host "`n=== Compliance accuracy, local model $Model (same gold answers as the cloud run) ===" -ForegroundColor Cyan
-    python eval/run_compliance_eval.py 2>&1 | Tee-Object -FilePath "eval\results\local_${tag}_compliance.txt"
+    $out = if ($Set -eq "alpha") { "local_${tag}_compliance.txt" } else { "local_${Set}_${tag}_compliance.txt" }
+    Write-Host "`n=== [$Set] Compliance accuracy, local model $Model (same gold answers as the cloud run) ===" -ForegroundColor Cyan
+    python eval/run_compliance_eval.py --gold "eval/gold/project_${Set}_compliance.json" 2>&1 | Tee-Object -FilePath "eval\results\$out"
     exit $LASTEXITCODE
 }
 if ($Mcp) {
