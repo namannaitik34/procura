@@ -61,11 +61,15 @@ Two more checks make sure nothing slips through the gaps:
 
 | Evidence level | Meaning | Confidence |
 |---|---|---|
-| `exact` | verified quote, same value as spec, numeric check passes | 0.95 |
-| `normalized` | verified quote, numeric check passes after unit conversion | 0.92 |
-| `textual` | verified quote, qualitative requirement | 0.80 |
-| `none` | requirement not addressed (status `missing`) | 0.70 |
+| `exact` | verified quote, same value as spec, numeric check passes | 0.98 |
+| `normalized` | verified quote, numeric check passes after unit conversion | 0.98 |
+| `textual` | verified quote, qualitative requirement | 0.96 |
+| `none` | requirement not addressed (status `missing`) | 0.81 |
 | `inferred` | no verifiable quote, or model and code disagree | ≤ 0.40 → human |
+
+Confidence is set by code from the evidence level, and the numbers are measured, not chosen: see
+[Confidence calibration](#confidence-calibration-2026-12-07). A `needs_review` finding is capped at 0.40 and handed to
+a person.
 
 ## How bid leveling prices what a bid leaves out
 
@@ -865,6 +869,45 @@ as ±3 to 4 points. An Opus run on the same frozen labels can be added later wit
 
 Raw output: `eval/results/real_gen_compliance_20261207_1908.txt`.
 
+### Confidence calibration (2026-12-07)
+
+When Procura says 96%, is it right 96% of the time? `eval/calibration.py` checks every labelled real-model run in the
+log against the hand labels, one scored paragraph per seller, with no model calls. The records are committed
+(`eval/calibration_data.jsonl`, 663 paragraphs), so the report re-runs from a clean checkout. The full report is in
+`eval/results/calibration.txt`.
+
+The old table (0.95 / 0.92 / 0.80 / 0.70) was too modest: decided answers stated about 78% and were right about 98%.
+The new values were fitted on the **development** runs only:
+- Project Alpha, the real switchboard practice set, and Project Beta's later runs
+- each set weighted equally, and pulled part of the way back toward the old values
+
+They were then judged on the **held-out** runs: Beta's first frozen run and the blind generator set.
+
+| Decided answers (not needs_review) | n | Right | Stated, old table | Error, old | Stated, new table | Error, new |
+|---|---|---|---|---|---|---|
+| Held out | 101 | 98.0% | 77.9% | 20.1 points | 92.3% | **5.7 points** |
+| Development | 498 | 90.6% | 79.4% | 16.2 points | 93.0% | 7.4 points |
+
+Every new value stays on the same side of the 0.6 hand-off line as before, so exactly the same findings go to a
+person. Only the number shown changes.
+
+What matters more than the number is whether the errors reach a person. Across all cloud runs, 50 of 54 wrong
+answers were handed to a person. Answers not handed off were right 99.3% (development) and 98.9% (held out) of the
+time. Four errors went through without a hand-off. Two were false approvals: Generac's "brushless" in the blind set,
+and one in the practice set. The other two said "missing" where the label accepts the detail (the safe direction).
+
+The weak spot is `missing` on real documents. On the switchboard practice set, "missing" was right only 47.7% of the
+time: the model often called a detail missing when the label said it was there, or that a person must check.
+Calibrated on its own, that set gets worse (error 20.0 → 25.4 points). Nearly all of those answers were handed to a
+person, which is why they cost review time rather than wrong approvals. Pre-qualification has no labelled runs yet,
+so its table is unchanged.
+
+```powershell
+python eval/calibration.py
+```
+
+(`--collect` rebuilds the records from your own `runs/` folder.)
+
 ## Models, cost, latency
 
 | Setting | Default |
@@ -918,7 +961,7 @@ data/project_alpha/ synthetic spec + 3 vendor submittals, bids and company paper
 data/reference/     lead-time history, approval cycles, default pre-qualification criteria
 data/interfaces_example/ synthetic transformer, switchboard, generator and transfer switch data sheets
 data/library/       sample data sheets and supplier pages (invented) searched by discovery offline
-eval/               gold labels, eval runners, stress test, independent quote re-check
+eval/               gold labels, eval runners, stress test, independent quote re-check, confidence calibration
 Dockerfile, compose.yaml  container for the UI, CLI and MCP server
 tests/              offline tests
 ```

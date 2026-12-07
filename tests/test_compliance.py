@@ -59,7 +59,7 @@ def test_vendor_b_catches_deviations_and_model_errors(data_dir):
     assert f["2.2.C"]["evidence_level"] == "normalized"
     assert f["2.2.C"]["evidence"][0]["verified"] and f["2.2.C"]["evidence"][0]["page"] == 2
 
-    assert f["2.3.A"]["status"] == "deviates" and f["2.3.A"]["confidence"] == 0.8
+    assert f["2.3.A"]["status"] == "deviates" and f["2.3.A"]["confidence"] == 0.96
 
     # model said complies, code says 92 in > 90 in -> flagged, page corrected 3 -> 2
     assert f["2.4.B"]["status"] == "needs_review" and f["2.4.B"]["needs_human"]

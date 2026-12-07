@@ -158,12 +158,16 @@ Language: the submittal may be in any language, and not necessarily the spec's.
 # Confidence policy (evidence -> confidence). Tuned on Project Alpha, held fixed for eval.
 # ---------------------------------------------------------------------------
 
+# How often a finding at each evidence level turned out right against the hand labels (eval/calibration.py): fitted
+# on the development runs only, each labelled set weighted equally and shrunk toward the earlier values, then checked
+# on held-out runs (calibration error 20 -> 6 points). Every value stays on the same side of HUMAN_THRESHOLD as
+# before, so the same findings go to a person. Before calibration: 0.95 / 0.92 / 0.80 / 0.35 / 0.70.
 CONF = {
-    EvidenceLevel.EXACT: 0.95,
-    EvidenceLevel.NORMALIZED: 0.92,
-    EvidenceLevel.TEXTUAL: 0.80,
+    EvidenceLevel.EXACT: 0.98,
+    EvidenceLevel.NORMALIZED: 0.98,
+    EvidenceLevel.TEXTUAL: 0.96,
     EvidenceLevel.INFERRED: 0.35,
-    EvidenceLevel.NONE: 0.70,  # "missing": absence is harder to prove than presence
+    EvidenceLevel.NONE: 0.81,  # "missing": absence is harder to prove than presence (47.7% right on one real set)
 }
 HUMAN_THRESHOLD = 0.6
 EVAL_BATCH = 60  # requirements per evaluation call
