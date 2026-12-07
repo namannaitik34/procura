@@ -38,7 +38,7 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from .. import api
+from .. import api, reviews
 from ..ingest import load_document
 from ..llm import backend
 from ..offline import enforce_if_offline, is_offline
@@ -77,6 +77,7 @@ class Session:
         self.products: dict | None = None  # product discovery Envelope
         self.suppliers: dict | None = None  # vendor discovery Envelope
         self.leveling_stale = False  # compliance changed after bid leveling ran
+        self.reviews: dict[str, list[dict]] = {}  # "compliance:<vendor_id>" -> named reviewer decisions, in order
         self.docs = self._doc_index()
 
     # ---- buyer-added requirements ----
@@ -119,6 +120,19 @@ class Session:
                     return d["url"]
         return self.project.get("links", {}).get(doc_id)
 
+    def review_target(self, kind: str, vid: str) -> dict | None:
+        env = (self.compliance if kind == "compliance" else self.prequal if kind == "prequal" else {}).get(vid)
+        ok = env and env.get("specialist") in reviews.KINDS and "findings" in env.get("result", {})
+        return env if ok else None
+
+    def review_state(self) -> dict[str, dict[str, dict]]:
+        out: dict[str, dict[str, dict]] = {"compliance": {}, "prequal": {}}
+        for kind in out:
+            for vid in (self.compliance if kind == "compliance" else self.prequal):
+                if env := self.review_target(kind, vid):
+                    out[kind][vid] = reviews.reviewed(env, self.reviews.get(f"{kind}:{vid}", []))
+        return out
+
     def state(self) -> dict[str, Any]:
         p = self.project
         bids = [v for v in p["vendors"] if v.get("bid")]
@@ -135,6 +149,7 @@ class Session:
             "locked": not self.unlocked,
             "buyer_requirements": self.buyer_reqs, "pending_buyer": self.pending_buyer(),
             "leveling_stale": self.leveling_stale,
+            "reviews": self.review_state(),
             "can": {"replay": bool(p.get("snapshot")), "compliance": bool(p["vendors"]),
                     "leveling": bool(bids), "risk": bool(p.get("schedule")),
                     "prequal": any(v.get("prequal") for v in p["vendors"]), "discovery": True},
@@ -320,6 +335,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.products = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "products.json").exists() else None
             s.suppliers = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "suppliers.json").exists() else None
             s.docs = s._doc_index()
+            s.reviews = {}
             s.mode = "replay"
             s.risk = None
             if s.project.get("schedule"):  # delivery risk needs the project schedule
@@ -331,6 +347,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.compliance, s.leveling, s.risk, s.requirements, s.mode = {}, None, None, None, "live"
             s.prequal, s.products, s.suppliers = {}, None, None
             s.docs = s._doc_index()
+            s.reviews = {}
         return JSONResponse(s.state())
 
     def _need_key():
@@ -368,6 +385,42 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         s.compliance[v["vendor_id"]] = out
         s.mode = "live"
         return JSONResponse(s.state())
+
+    # ---------- named reviewer decisions ----------
+    async def review(request: Request, s: Session):
+        body = await request.json()
+        kind, vid = str(body.get("kind", "")), str(body.get("vendor_id", ""))
+        env = s.review_target(kind, vid)
+        if env is None:
+            return JSONResponse({"error": "No results to review for this seller."}, status_code=400)
+        try:
+            d = reviews.make_decision(env, str(body.get("item", "")), str(body.get("reviewer", "")),
+                                      str(body.get("action", "")), body.get("status") or None,
+                                      str(body.get("reason", "")))
+        except reviews.ReviewError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        with s.lock:
+            s.reviews.setdefault(f"{kind}:{vid}", []).append(d)
+        run_id = env.get("run_id")
+        if run_id and reviews._RUN_ID.match(run_id) and (reviews.log_dir() / f"{run_id}.json").exists():
+            with open(reviews.log_dir() / f"{run_id}.reviews.jsonl", "a", encoding="utf-8") as f:  # audit trail
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+        return JSONResponse(s.state())
+
+    async def export(request: Request, s: Session):
+        kind, vid = request.query_params.get("kind", ""), request.query_params.get("vendor_id", "")
+        env = s.review_target(kind, vid)
+        if env is None:
+            return JSONResponse({"error": "No results to export for this seller."}, status_code=400)
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = reviews.export_xlsx(env, s.reviews.get(f"{kind}:{vid}", []), Path(tmp) / "review.xlsx",
+                                       env.get("run_id"))
+            data = path.read_bytes()
+        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in vid)[:60] or "seller"
+        return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        headers={"Content-Disposition": f'attachment; filename="procura_{kind}_{safe}.xlsx"'})
 
     # ---------- buyer-added requirements ----------
     OPERATORS = {">=", "<=", "==", "present", "text"}
@@ -733,6 +786,8 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         Route("/api/requirements/add", per_session(add_requirement), **post),
         Route("/api/requirements/remove", per_session(remove_requirement), **post),
         Route("/api/run/buyer_checks", per_session(run_buyer_checks, guarded=True), **post),
+        Route("/api/review", per_session(review), **post),
+        Route("/api/export", per_session(export)),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])
 

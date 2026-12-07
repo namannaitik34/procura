@@ -337,11 +337,17 @@ def _finalize(req: Requirement, ev: _Eval | None, docs: dict[str, Document],
 
 
 def _recommend(findings: list[ComplianceFinding]) -> tuple[str, list[str]]:
-    crit_bad = [f.requirement.req_id for f in findings if f.requirement.critical
-                and f.status in (ComplianceStatus.DEVIATES, ComplianceStatus.MISSING)]
-    any_dev = any(f.status in (ComplianceStatus.DEVIATES, ComplianceStatus.MISSING) for f in findings)
-    review = sum(f.status == ComplianceStatus.NEEDS_REVIEW for f in findings)
-    if findings and review / len(findings) > 0.3:
+    return recommend_from([(f.status.value, f.requirement.critical, f.requirement.req_id) for f in findings])
+
+
+def recommend_from(items: list[tuple[str, bool, str]]) -> tuple[str, list[str]]:
+    """(status, critical, req_id) for each finding -> (recommendation, critical req_ids that deviate or are missing).
+    Shared with procura.reviews, which recomputes it from a person's final statuses."""
+    bad = {ComplianceStatus.DEVIATES.value, ComplianceStatus.MISSING.value}
+    crit_bad = [rid for st, crit, rid in items if crit and st in bad]
+    any_dev = any(st in bad for st, _, _ in items)
+    review = sum(st == ComplianceStatus.NEEDS_REVIEW.value for st, _, _ in items)
+    if items and review / len(items) > 0.3:
         return "needs_review", crit_bad
     if crit_bad:
         return "revise_and_resubmit", crit_bad

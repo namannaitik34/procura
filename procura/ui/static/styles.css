@@ -991,3 +991,21 @@ body { letter-spacing: 0; }
   .checks .step { flex: none; }
   .checks .step .lbl small { display: none; }
 }
+
+/* ---------- named reviewer decisions ---------- */
+.rv-mark { display: inline-block; margin-left: 6px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.rv-mark.open { color: var(--warning-text); font-weight: 600; }
+.rv-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;
+  padding-top: 10px; border-top: 1px solid rgba(127, 127, 127, .2); font-size: 12px; color: var(--ink-2); }
+.rv-sum b.ok { color: var(--good); }
+.rv-done { padding: 10px 12px; border-radius: 10px; background: rgba(127, 127, 127, .08); margin-bottom: 10px; }
+.rv-done p { margin: 6px 0 0; }
+.rv-form { display: flex; flex-direction: column; gap: 10px; }
+.rv-form .rv-over { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.rv-form .grow { flex: 1 1 220px; }
+.rv-form .field { display: flex; flex-direction: column; gap: 6px; }
+.rv-form .flabel { font-size: 12px; color: var(--muted); }
+.rv-form select { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 10px 12px; min-width: 150px; }
+.rv-form select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--accent-soft); }
+.rv-form .rv-over .btn { margin-bottom: 4px; }

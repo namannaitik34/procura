@@ -754,6 +754,54 @@ function renderBuyerPanel(vids) {
   </details>`;
 }
 
+/* ---------- named reviewer decisions (compliance and pre-qualification) ---------- */
+const FINAL = { compliance: ["complies", "deviates", "missing"], prequal: ["meets", "fails", "missing", "expires_early"] };
+const rvRun = (kind, vid) => ((S.reviews || {})[kind] || {})[vid];
+const rvItem = (kind, vid, item) => (rvRun(kind, vid)?.items || []).find((x) => x.item === item);
+const ACTION = { accept: "Accepted the model’s status", override: "Set by a person" };
+const stLabel = (k) => (STATUS[k] || [0, 0, k])[2];
+function reviewMark(kind, vid, item) {
+  const it = rvItem(kind, vid, item);
+  if (!it) return "";
+  if (it.decision) return `<span class="rv-mark" title="${esc(ACTION[it.decision.action])} (${esc(stLabel(it.decision.status))}): ${esc(it.decision.reviewer)}">✎ ${esc(it.decision.reviewer.split(" ")[0])}</span>`;
+  return it.needs_human ? '<span class="rv-mark open" title="Waiting for a person">open</span>' : "";
+}
+function reviewSummary(kind, vid) {
+  const r = rvRun(kind, vid);
+  if (!r) return "";
+  const n = r.items.filter((i) => i.needs_human).length;
+  return `<div class="rv-sum"><span>${r.open.length ? `<b>${r.open.length}</b> of ${n} hand-offs still open` : `<b class="ok">All ${n} hand-offs decided</b>`}${r.decided ? ` · ${r.decided} decided by ${esc(r.reviewers.join(", "))}` : ""}${r.final_recommendation && !r.open.length ? ` · final: ${esc(stLabel(r.final_recommendation))}` : ""}</span>
+    <a class="btn small" href="/api/export?kind=${kind}&vendor_id=${encodeURIComponent(vid)}" download title="Findings, evidence and every decision, as an Excel workbook">Excel</a></div>`;
+}
+function reviewBlock(kind, vid, item, status) {
+  const it = rvItem(kind, vid, item);
+  if (!it) return "";
+  const d = it.decision;
+  const done = d ? `<div class="rv-done"><b>${esc(ACTION[d.action])}</b> · ${pill(d.status)}<div class="meta">${esc(d.reviewer)} · ${esc(new Date(d.at).toLocaleString())}</div>${d.reason ? `<p>${esc(d.reason)}</p>` : ""}</div>` : "";
+  const who = esc(localStorage.getItem("procura_reviewer") || "");
+  const opts = FINAL[kind].map((k) => `<option value="${k}" ${it.final_status === k ? "selected" : ""}>${esc(stLabel(k))}</option>`).join("");
+  return `<div class="field-label">Reviewer’s decision ${it.needs_human && !d ? '<span class="appr">NEEDS SIGN-OFF</span>' : ""}</div>${done}
+    <form id="fReview" class="rv-form" data-kind="${kind}" data-vid="${esc(vid)}" data-item="${esc(item)}">
+      <label class="field"><span class="flabel">Your name</span><input name="reviewer" value="${who}" maxlength="80" required autocomplete="name"></label>
+      ${status !== "needs_review" ? `<div><button class="btn small" name="action" value="accept">Accept: ${esc(stLabel(status))}</button></div>` : ""}
+      <div class="rv-over"><label class="field"><span class="flabel">${status === "needs_review" ? "Final status" : "Or set the status"}</span><select name="status">${opts}</select></label>
+      <label class="field grow"><span class="flabel">Reason (required when you set the status)</span><input name="reason" maxlength="2000" placeholder="e.g. Catalogue page 4 confirms brushless PMG"></label>
+      <button class="btn small primary" name="action" value="override">Set status</button></div>
+      <p class="meta">Saved with your name and the time. A later decision on this item replaces this one; both stay in the log. The model’s own result is never changed.</p>
+    </form>`;
+}
+async function submitReview(form, action) {
+  const fd = new FormData(form), reviewer = (fd.get("reviewer") || "").trim();
+  if (reviewer) localStorage.setItem("procura_reviewer", reviewer);
+  const { kind, vid, item } = form.dataset;
+  try {
+    S = await call("POST", "/api/review", { kind, vendor_id: vid, item, reviewer, action, status: action === "override" ? fd.get("status") : null, reason: fd.get("reason") || "" });
+    render();
+    if (kind === "compliance") showFinding(vid, item); else showPrequal(vid, item);
+    toast("Decision saved.");
+  } catch (e) { toast(e.message); }
+}
+
 function renderCompliance() {
   const vids = S.project.vendors.map((v) => v.vendor_id).filter((v) => S.compliance[v]);
   if (!vids.length) return renderEmpty();
@@ -799,6 +847,7 @@ function renderCompliance() {
       <div class="counts">${c("complies", "meets")}${c("deviates", "fails")}${c("missing", "missing")}${c("needs_review", "review")}</div>
       <div class="conf">Confidence <span class="bar"><i style="width:${env.confidence * 100}%"></i></span> <b class="tabnum">${pct(env.confidence)}</b></div>
       <div class="meta" style="margin-top:8px">${res.critical_deviations.length} critical · ${env.meta.llm_calls} model call(s) · $${env.meta.cost_usd.toFixed(2)} · ${Math.round(env.meta.latency_s)} s</div>
+      ${reviewSummary("compliance", vid)}
     </div>`;
   }).join("");
 
@@ -807,7 +856,7 @@ function renderCompliance() {
     const cells = vids.map((vid) => {
       const f = cell[vid + "|" + r.req_id];
       if (!f) return `<td>${isBuyer(r) ? '<span class="pill s-neutral"><span class="dot"></span>Not checked yet</span>' : '<span class="meta">–</span>'}</td>`;
-      return `<td>${pill(f.status, "", `data-finding="${esc(vid)}|${esc(r.req_id)}" title="Click for evidence"`)}</td>`;
+      return `<td>${pill(f.status, "", `data-finding="${esc(vid)}|${esc(r.req_id)}" title="Click for evidence"`)}${reviewMark("compliance", vid, r.req_id)}</td>`;
     }).join("");
     return `<tr class="${isBuyer(r) ? "row-buyer" : ""}"><td class="sec">${isBuyer(r) ? `<span class="by">${esc(r.req_id)}</span>` : esc(r.section)}</td>
       <td class="req"><div class="req-attr">${esc(attrOf(r))}${r.critical ? '<span class="crit" title="Safety, rating, code listing, fit or seismic">CRITICAL</span>' : ""}${isBuyer(r) ? '<span class="tag-buyer">Added by the buyer</span>' : ""}${r.group === "eligibility" ? '<span class="tag-elig">Eligibility</span>' : ""}${r.allows_equivalent ? '<span class="tag-eq" title="The spec allows an equivalent product">≈ or equivalent</span>' : ""}</div>
@@ -851,7 +900,8 @@ function showFinding(vid, reqId) {
     <div class="field-label">Why</div><p>${esc(explOf(f))}</p>${other}
     <div class="field-label">Confidence</div>
     <div class="conf"><span class="bar"><i style="width:${f.confidence * 100}%"></i></span><b class="tabnum">${pct(f.confidence)}</b></div>
-    <p class="meta">Evidence level <b>${esc(f.evidence_level)}</b>: ${esc(LEVEL[f.evidence_level] || "")} Confidence is set by code from the evidence, never by the model.</p>`);
+    <p class="meta">Evidence level <b>${esc(f.evidence_level)}</b>: ${esc(LEVEL[f.evidence_level] || "")} Confidence is set by code from the evidence, never by the model.</p>
+    ${reviewBlock("compliance", vid, reqId, f.status)}`);
 }
 
 /* ---------- 2. leveling ---------- */
@@ -977,6 +1027,7 @@ function renderPrequal() {
       <div class="meta">${ok} of ${n} criteria met${r.bid_total_usd != null ? ` · bonding checked against ${money(r.bid_total_usd)}` : ""}</div>
       <ul class="why-list">${r.decision_reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${r.document_requests.length ? `<div class="sub-h">Documents to request <span class="appr">NEEDS SIGN-OFF</span></div><ul class="items">${r.document_requests.map((x) => `<li>${esc(pqAsk(x, r.vendor))}</li>`).join("")}</ul>` : ""}
+      ${reviewSummary("prequal", v.vendor_id)}
     </div>`;
   }).join("");
 
@@ -986,7 +1037,7 @@ function renderPrequal() {
     const cells = done.map((v) => {
       const f = S.prequal[v.vendor_id].result.findings.find((x) => x.criterion.crit_id === c.crit_id);
       if (!f) return "<td>–</td>";
-      return `<td>${pill(f.status, "", `data-pq="${esc(v.vendor_id)}|${esc(c.crit_id)}" title="Click for the proof"`)}${f.stated_value ? `<div class="pq-val">${esc(pqValue(c, f.stated_value))}</div>` : ""}</td>`;
+      return `<td>${pill(f.status, "", `data-pq="${esc(v.vendor_id)}|${esc(c.crit_id)}" title="Click for the proof"`)}${reviewMark("prequal", v.vendor_id, c.crit_id)}${f.stated_value ? `<div class="pq-val">${esc(pqValue(c, f.stated_value))}</div>` : ""}</td>`;
     }).join("");
     return `<tr><th scope="row"><div class="pq-crit">${esc(c.text)}${c.critical ? ' <span class="req-k">required</span>' : ""}</div>
       <div class="meta"><span class="tag muted">${esc(PQ_CAT[c.category] || c.category)}</span> ${esc(pqRequired(first, true))}</div></th>${cells}</tr>`;
@@ -1005,7 +1056,8 @@ function showPrequal(vid, cid) {
     ${f.needs_human ? '<div class="human"><b>A person decides this one</b></div>' : ""}
     <div class="sub-h">Why</div><p>${esc(f.explanation)}</p>
     <div class="sub-h">What the seller’s papers say</div><ul class="items">${ev}</ul>
-    <div class="sub-h">Criterion</div><p class="meta">${esc(c.crit_id)} · ${esc(PQ_CAT[c.category] || c.category)}${c.critical ? " · required for award" : " · not required for award"} ${c.source ? srcChip(c.source) : ""}</p>`);
+    <div class="sub-h">Criterion</div><p class="meta">${esc(c.crit_id)} · ${esc(PQ_CAT[c.category] || c.category)}${c.critical ? " · required for award" : " · not required for award"} ${c.source ? srcChip(c.source) : ""}</p>
+    ${reviewBlock("prequal", vid, cid, f.status)}`);
 }
 async function runPrequal() {
   if (S.locked) { tab = "upload"; render(); toast("Enter the access code to run live checks."); return; }
@@ -1477,6 +1529,7 @@ document.addEventListener("submit", (ev) => {
   else if (ev.target.matches("#fUnlock")) { ev.preventDefault(); unlock(ev.target); }
   else if (ev.target.matches("#fReq")) { ev.preventDefault(); addRequirement(ev.target); }
   else if (ev.target.matches("#fProducts,#fSuppliers")) { ev.preventDefault(); runDiscovery(ev.target); }
+  else if (ev.target.matches("#fReview")) { ev.preventDefault(); submitReview(ev.target, ev.submitter ? ev.submitter.value : "override"); }
 });
 $("#btnReplay").addEventListener("click", replay);
 $("#btnLive").addEventListener("click", () => (runCtl ? stopRun() : runLive()));

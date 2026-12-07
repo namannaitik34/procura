@@ -300,3 +300,33 @@ def run_vendor_discovery(
                                            "exclude": exclude or [], "searched_in": searcher.name,
                                            "queries": searcher.usage.queries}, out, llm.usage.since(m).log)
     return out
+
+
+# ------------------------------------------------------------------------------------------------ reviewer decisions
+def run_review(run_id: str, item: str | None = None, reviewer: str = "", action: str = "", status: str | None = None,
+               reason: str = "") -> dict[str, Any]:
+    """Record a named person's decision on one finding of a saved run (or, with no item, show the review state)."""
+    from . import reviews
+
+    try:
+        if item is None:
+            env = reviews.load_run(run_id)
+            return {"run_id": run_id, **reviews.reviewed(env, reviews.load_decisions(run_id))}
+        return {"run_id": run_id, **reviews.record_decision(run_id, item, reviewer, action, status, reason)}
+    except reviews.ReviewError as e:
+        return {"run_id": run_id, "error": str(e)}
+
+
+def run_export_review(run_id: str, out_path: str) -> dict[str, Any]:
+    """Write a saved run, with every reviewer decision on it, to an Excel workbook."""
+    from . import reviews
+
+    try:
+        env = reviews.load_run(run_id)
+        decisions = reviews.load_decisions(run_id)
+        path = reviews.export_xlsx(env, decisions, out_path, run_id)
+        rv = reviews.reviewed(env, decisions)
+    except reviews.ReviewError as e:
+        return {"run_id": run_id, "error": str(e)}
+    return {"run_id": run_id, "path": str(path), "open": rv["open"], "ready_to_sign": rv["ready_to_sign"],
+            "final_recommendation": rv.get("final_recommendation")}

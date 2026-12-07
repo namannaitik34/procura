@@ -189,6 +189,35 @@ def find_new_suppliers(trade: str, region: str = "", must_have: list[str] | None
     return api.run_vendor_discovery(trade, region, must_have, exclude, max_pages, max_vendors, library)
 
 
+@server.tool(
+    title="Record a reviewer's decision",
+    description=(
+        "Record what a named PERSON decided about one finding of a saved compliance or prequalification run "
+        "(run_id from that run's result). action 'accept': the model's status stands (not allowed when the model said "
+        "needs_review). action 'override': status is the person's final status (compliance: complies / deviates / "
+        "missing; prequal: meets / fails / missing / expires_early) and reason is required. Only call this with a "
+        "decision a person actually made and the name they gave; never decide on their behalf. Decisions are "
+        "appended to an audit log and never rewritten. With no item, returns what is still open. Returns the "
+        "reviewed state: final status per finding, open items, and (compliance) the final recommendation."
+    ),
+)
+def record_review_decision(run_id: str, item: str | None = None, reviewer: str = "", action: str = "",
+                           status: str | None = None, reason: str = "") -> dict[str, Any]:
+    return api.run_review(run_id, item, reviewer, action, status, reason)
+
+
+@server.tool(
+    title="Export a review to Excel",
+    description=(
+        "Write a saved compliance or prequalification run to an .xlsx workbook: a Summary sheet, a Findings sheet "
+        "(the requirement, the seller's value, the model's status, confidence, the verified quote and page, the "
+        "reviewer, decision, final status and reason side by side) and the full Decision log."
+    ),
+)
+def export_review_xlsx(run_id: str, out_path: str) -> dict[str, Any]:
+    return api.run_export_review(run_id, out_path)
+
+
 def main() -> None:
     from .offline import enforce_if_offline
 

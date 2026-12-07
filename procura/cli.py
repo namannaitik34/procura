@@ -71,6 +71,20 @@ def main(argv: list[str] | None = None) -> int:
                     '"links": [[source, load], ...], "utility_fault_mva": optional}')
     it.add_argument("--ratings", help="a previous interfaces result JSON: re-check its ratings without reading")
 
+    rv = sub.add_parser("review", help="record a named reviewer's decision on a finding of a saved run "
+                        "(with only the run id: show what is still open)")
+    rv.add_argument("run_id")
+    rv.add_argument("--item", help="req_id or crit_id of the finding")
+    rv.add_argument("--reviewer", default="", help="the person deciding, by name")
+    g = rv.add_mutually_exclusive_group()
+    g.add_argument("--accept", action="store_true", help="the model's status stands")
+    g.add_argument("--override", metavar="STATUS", help="set the final status (needs --reason)")
+    rv.add_argument("--reason", default="")
+
+    ex = sub.add_parser("export", help="write a saved run and its reviewer decisions to Excel")
+    ex.add_argument("run_id")
+    ex.add_argument("--out", required=True, help="e.g. review.xlsx")
+
     a = p.parse_args(argv)
     from .offline import enforce_if_offline
 
@@ -90,6 +104,17 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(out, sys.stdout, indent=2)
         print()
         return 0
+    if a.cmd in ("review", "export"):
+        if a.cmd == "export":
+            out = api.run_export_review(a.run_id, a.out)
+        elif a.item is None:
+            out = api.run_review(a.run_id)
+        else:
+            action = "override" if a.override else "accept" if a.accept else ""
+            out = api.run_review(a.run_id, a.item, a.reviewer, action, a.override, a.reason)
+        json.dump(out, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+        return 1 if "error" in out else 0
     if a.cmd == "interfaces":
         with open(a.project, encoding="utf-8") as f:
             proj = json.load(f)

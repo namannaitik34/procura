@@ -186,6 +186,50 @@ python -m procura.cli interfaces --project data/interfaces_example/project.json 
 It finds one conflict: generator G-1 (2000 kW at 0.8 pf, 3,007 A) feeds a 2600 A transfer switch. Leave out
 `--ratings` to have the model read the four data sheets instead (4 calls).
 
+## Reviewer sign-off and Excel export
+
+Every specialist hands to a person what it cannot prove (needs_human). For compliance and pre-qualification runs, that
+person's decision is recorded by name:
+
+- **Accept:** the model's status stands. You can't accept a finding the model left as needs_review; a person has to
+  pick a status for it.
+- **Set status:** the person picks the final status (complies / deviates / missing, or for pre-qualification meets /
+  fails / missing / expires too soon). A reason is required.
+
+Decisions go to `runs/<run_id>.reviews.jsonl`, appended and never rewritten. A later decision on the same item replaces
+the earlier one in the result, and both stay in the log. The model's own result is never changed, and if a re-run
+changes the model's status on an item, the old decision on it no longer applies. A compliance run is ready to sign
+when no hand-off is left open; its final recommendation is then recomputed from the person's statuses with the same
+rule the specialist uses.
+
+The Excel export has three sheets:
+- **Summary:** model vs final recommendation, open hand-offs, reviewers.
+- **Findings:** one row per requirement, with the spec's words, the seller's value, the model's status and confidence,
+  the verified quote and page, then the reviewer, decision, final status and reason.
+- **Decision log:** every decision, in order.
+
+It is written with no extra library. Text that starts with `=` is stored as text, so a quote from a document never
+becomes a formula.
+
+In the app, click any status, decide at the bottom of the panel, and use **Excel** on the seller's card. From the
+command line:
+
+```powershell
+python -m procura.cli review <run_id>
+```
+
+```powershell
+python -m procura.cli review <run_id> --item R-2.2.C-1 --reviewer "Asha Rao" --override deviates --reason "Sheet shows 50 kA"
+```
+
+```powershell
+python -m procura.cli export <run_id> --out review.xlsx
+```
+
+The reviewer name is what the person types: a record of who signed, not a login. Put the app behind your own sign-in
+(or `PROCURA_ACCESS_CODE`) if names must be proven. In the app, decisions are kept per browser session; when the run
+was saved under `runs/`, they are appended to its log too.
+
 ## How product discovery works
 
 When the chosen product is late or unavailable (in the demo, Westmark's switchboard quotes 44 to 48 weeks), the team
@@ -487,7 +531,8 @@ For a private deployment, use `run_private.ps1 -Mcp` as the command, or set
 `"env": { "PROCURA_OFFLINE": "1", "PROCURA_LOCAL_MODEL": "qwen3:4b" }` with Ollama running.
 
 MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `prequalify_vendor`,
-`predict_lead_time`, `assess_delivery_risk`, `check_interfaces`, `find_equivalent_products`, `find_new_suppliers`.
+`predict_lead_time`, `assess_delivery_risk`, `check_interfaces`, `find_equivalent_products`, `find_new_suppliers`,
+`record_review_decision`, `export_review_xlsx`.
 
 Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
 output to `runs/<run_id>.json`.
@@ -830,6 +875,8 @@ procura/
   api.py            entry points shared by CLI and MCP
   server.py         MCP server
   runlog.py         append-only action log
+  reviews.py        named reviewer decisions on a run, and the Excel export
+  xlsx.py           small .xlsx writer (no dependency)
   ui/               demo web UI (server.py, uploads.py + static/ page, no build step)
 demo/               project definition + recorded real-model run for replay
 data/project_alpha/ synthetic spec + 3 vendor submittals, bids and company papers (prequal/)
