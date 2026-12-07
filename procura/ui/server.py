@@ -38,7 +38,7 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from .. import api, reviews
+from .. import api, reviews, revisions
 from ..ingest import load_document
 from ..llm import backend
 from ..offline import enforce_if_offline, is_offline
@@ -78,6 +78,7 @@ class Session:
         self.suppliers: dict | None = None  # vendor discovery Envelope
         self.leveling_stale = False  # compliance changed after bid leveling ran
         self.reviews: dict[str, list[dict]] = {}  # "compliance:<vendor_id>" -> named reviewer decisions, in order
+        self.revisions: dict[str, dict] = {}  # vendor_id -> {"compare": ..., "new_env": compliance of revision B}
         self.docs = self._doc_index()
 
     # ---- buyer-added requirements ----
@@ -101,7 +102,8 @@ class Session:
 
     def _doc_index(self) -> dict[str, str]:
         p = self.project
-        rels = [p["spec"]] + [v[k] for v in p["vendors"] for k in ("submittal", "bid", "prequal") if v.get(k)]
+        rels = [p["spec"]] + [v[k] for v in p["vendors"] for k in ("submittal", "bid", "prequal", "revision",
+                                                                    "previous_submittal") if v.get(k)]
         if any(v.get("prequal") for v in p["vendors"]):
             rels.append(p.get("prequal_criteria") or "data/reference/prequal_criteria.json")
         rels += [p[k] for k in ("schedule", "procurement_log", "checklist") if p.get(k)]
@@ -150,6 +152,8 @@ class Session:
             "buyer_requirements": self.buyer_reqs, "pending_buyer": self.pending_buyer(),
             "leveling_stale": self.leveling_stale,
             "reviews": self.review_state(),
+            "revisions": {vid: {**r["compare"], "checked": r.get("new_env") is not None}
+                          for vid, r in self.revisions.items()},
             "can": {"replay": bool(p.get("snapshot")), "compliance": bool(p["vendors"]),
                     "leveling": bool(bids), "risk": bool(p.get("schedule")),
                     "prequal": any(v.get("prequal") for v in p["vendors"]), "discovery": True},
@@ -335,7 +339,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.products = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "products.json").exists() else None
             s.suppliers = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "suppliers.json").exists() else None
             s.docs = s._doc_index()
-            s.reviews = {}
+            s.reviews, s.revisions = {}, {}
             s.mode = "replay"
             s.risk = None
             if s.project.get("schedule"):  # delivery risk needs the project schedule
@@ -347,7 +351,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.compliance, s.leveling, s.risk, s.requirements, s.mode = {}, None, None, None, "live"
             s.prequal, s.products, s.suppliers = {}, None, None
             s.docs = s._doc_index()
-            s.reviews = {}
+            s.reviews, s.revisions = {}, {}
         return JSONResponse(s.state())
 
     def _need_key():
@@ -421,6 +425,104 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in vid)[:60] or "seller"
         return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Content-Disposition": f'attachment; filename="procura_{kind}_{safe}.xlsx"'})
+
+    # ---------- resubmittals: revision B against the current submittal ----------
+    def _vendor(s: Session, vid: str) -> dict | None:
+        return next((x for x in s.project["vendors"] if x["vendor_id"] == vid), None)
+
+    async def vendor_revision(request: Request, s: Session):
+        if _too_big(request):
+            return JSONResponse({"error": "Upload too large."}, status_code=413)
+        form = await request.form()
+        vid = str(form.get("vendor_id", ""))
+        try:
+            rev, url = (None, None) if form.get("mode") == "none" else \
+                await _file_or_link(form, "revision", "Revised submittal")
+            if rev is None and form.get("mode") != "none":
+                return JSONResponse({"error": "Choose the revised submittal, or paste a link."}, status_code=400)
+            with s.lock:
+                v = store.set_vendor_revision(s.project, vid, rev)
+                if url and v.get("revision"):
+                    s.project.setdefault("links", {})[Path(v["revision"]).stem] = url
+                    store.save(s.project)
+                s.revisions.pop(vid, None)
+                s.docs = s._doc_index()
+        except UploadError as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        return JSONResponse(s.state())
+
+    def _compare(s: Session, vid: str, new_env: dict | None) -> dict:
+        v = _vendor(s, vid)
+        old_docs, new_docs = [load_document(s.path(v["submittal"]))], [load_document(s.path(v["revision"]))]
+        old_env = s.compliance.get(vid)
+        if new_env is not None and old_env is not None:
+            out = revisions.compare_runs(old_env, new_env, s.reviews.get(f"compliance:{vid}", []), old_docs,
+                                         new_docs, old_env.get("run_id"))
+        else:
+            out = api.run_compare_revisions(old_submittals=[s.path(v["submittal"])],
+                                            new_submittals=[s.path(v["revision"])])
+        out["result"]["old_doc_id"], out["result"]["new_doc_id"] = old_docs[0].doc_id, new_docs[0].doc_id
+        return out
+
+    async def compare_revision(request: Request, s: Session):
+        """Free: the document diff and possible substitutions, no model call."""
+        vid = str((await request.json()).get("vendor_id", ""))
+        v = _vendor(s, vid)
+        if v is None or not v.get("revision"):
+            return JSONResponse({"error": "Upload this seller's revised submittal first."}, status_code=400)
+        out = await run_in_threadpool(_compare, s, vid, None)
+        s.revisions[vid] = {"compare": out, "new_env": None}
+        return JSONResponse(s.state())
+
+    async def check_revision(request: Request, s: Session):
+        """Paid: check revision B against the same requirement list, then compare requirement by requirement."""
+        if (err := _need_key()) is not None:
+            return err
+        vid = str((await request.json()).get("vendor_id", ""))
+        v, old_env = _vendor(s, vid), s.compliance.get(vid)
+        if v is None or not v.get("revision"):
+            return JSONResponse({"error": "Upload this seller's revised submittal first."}, status_code=400)
+        if old_env is None or old_env.get("specialist") != "spec_compliance":
+            return JSONResponse({"error": "Check the current submittal first, so there is something to compare "
+                                          "against."}, status_code=400)
+        reqs = old_env["result"].get("requirements_used") or [f["requirement"] for f in old_env["result"]["findings"]]
+        started = s.project
+        new_env = await run_in_threadpool(api.run_compliance, s.path(s.project["spec"]), [s.path(v["revision"])],
+                                          vid, s.project["package"], reqs, None,
+                                          bool(s.project.get("check_eligibility")))
+        if s.project is not started:
+            return JSONResponse({"error": "The project changed while this step ran, so its result was not kept."},
+                                status_code=409)
+        new_env["result"]["requirements_used"] = [f["requirement"] for f in new_env["result"]["findings"]]
+        out = await run_in_threadpool(_compare, s, vid, new_env)
+        s.revisions[vid] = {"compare": out, "new_env": new_env}
+        return JSONResponse(s.state())
+
+    async def adopt_revision(request: Request, s: Session):
+        """Revision B becomes the seller's submittal: its check replaces the old one, and the sign-offs that still
+        hold carry over. The old submittal stays in the project as previous_submittal."""
+        vid = str((await request.json()).get("vendor_id", ""))
+        v, r = _vendor(s, vid), s.revisions.get(vid)
+        if v is None or not r or r.get("new_env") is None:
+            return JSONResponse({"error": "Check revision B with the model first."}, status_code=400)
+        with s.lock:
+            old = v["submittal"]
+            for k in ("bid", "prequal"):
+                if v.get(k) == old:
+                    v[k] = v["revision"]  # the submittal also held the prices or the company papers
+            if v.get("previous_submittal") and s.project.get("source") == "upload":
+                (ROOT / v["previous_submittal"]).unlink(missing_ok=True)
+            v["previous_submittal"], v["submittal"] = old, v.pop("revision")
+            s.compliance[vid] = r["new_env"]
+            s.reviews[f"compliance:{vid}"] = [{k: x for k, x in d.items() if k != "note"}
+                                              for d in r["compare"]["result"]["carried_decisions"]]
+            s.revisions.pop(vid)
+            if s.leveling:
+                s.leveling_stale = True
+            s.docs = s._doc_index()
+            if s.project.get("source") == "upload":
+                store.save(s.project)
+        return JSONResponse(s.state())
 
     # ---------- buyer-added requirements ----------
     OPERATORS = {">=", "<=", "==", "present", "text"}
@@ -731,6 +833,7 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
                 store.remove_vendor(s.project, vid)
                 s.compliance.pop(vid, None)
                 s.prequal.pop(vid, None)
+                s.revisions.pop(vid, None)
                 s.docs = s._doc_index()
                 s.leveling, s.risk = None, None
         except UploadError as e:
@@ -787,6 +890,10 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
         Route("/api/requirements/remove", per_session(remove_requirement), **post),
         Route("/api/run/buyer_checks", per_session(run_buyer_checks, guarded=True), **post),
         Route("/api/review", per_session(review), **post),
+        Route("/api/upload/vendor_revision", per_session(vendor_revision, guarded=True), **post),
+        Route("/api/revision/compare", per_session(compare_revision), **post),
+        Route("/api/revision/check", per_session(check_revision, guarded=True), **post),
+        Route("/api/revision/adopt", per_session(adopt_revision), **post),
         Route("/api/export", per_session(export)),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])

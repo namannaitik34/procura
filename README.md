@@ -230,6 +230,40 @@ The reviewer name is what the person types: a record of who signed, not a login.
 (or `PROCURA_ACCESS_CODE`) if names must be proven. In the app, decisions are kept per browser session; when the run
 was saved under `runs/`, they are appended to its log too.
 
+## Resubmittals: what changed between revisions
+
+When a seller answers "revise and resubmit", revision B is compared with revision A, with no model call:
+
+- **Each requirement:** resolved, regressed (complied before, not now; or got worse), changed status, changed value,
+  unchanged, new or dropped. The worst news is listed first.
+- **The documents:** a line-by-line diff of the two submittals, with pages: lines added, removed and changed.
+- **Substitutions:** a changed line where the manufacturer, model or catalogue number differs, or a labelled line
+  (Manufacturer:, Model:, Cat. No.) has a new value. Ratings, voltages and standards changing are not substitutions.
+  A substitution always goes to a person, since most specs allow one only with the engineer's approval.
+- **Evidence that is gone:** revision A's verified quotes that revision B no longer contains, so a requirement can't
+  keep complying on a sentence the seller deleted.
+- **Sign-offs:** reviewer decisions on revision A carry forward only for requirements where nothing changed (same
+  status, same value, evidence still there). The rest are listed to review again, with the reason.
+
+Try it on the shipped example (Calder's revision B fixes the 65 kA rating and the copper bus, drops the
+arc-energy-reduction switch line and swaps the main breaker for a new catalogue number):
+
+```powershell
+python -m procura.cli revisions --old-doc data/project_alpha/submittals/vendor_b_calder.md --new-doc data/project_alpha/submittals/revisions/vendor_b_calder_rev_b.md
+```
+
+Add `--old <run_id or JSON> --new <run_id or JSON>` (the two compliance runs) for the per-requirement comparison and
+the sign-offs. MCP tool: `compare_submittal_revisions`.
+
+In the app, add a seller's **Resubmittal** on the Documents tab. On the Spec compliance tab:
+- **Compare documents** is free and needs no model.
+- **Check the resubmittal** runs one compliance check on revision B against the same requirement list, then compares
+  each requirement.
+- **Use the resubmittal** makes revision B the seller's submittal. Its check replaces the old one, and the sign-offs
+  that still hold carry over. The old file is kept as the previous submittal.
+
+The demo project ships Calder's revision B, so the document comparison can be tried with no key.
+
 ## How product discovery works
 
 When the chosen product is late or unavailable (in the demo, Westmark's switchboard quotes 44 to 48 weeks), the team
@@ -532,7 +566,7 @@ For a private deployment, use `run_private.ps1 -Mcp` as the command, or set
 
 MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `prequalify_vendor`,
 `predict_lead_time`, `assess_delivery_risk`, `check_interfaces`, `find_equivalent_products`, `find_new_suppliers`,
-`record_review_decision`, `export_review_xlsx`.
+`record_review_decision`, `export_review_xlsx`, `compare_submittal_revisions`.
 
 Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
 output to `runs/<run_id>.json`.
@@ -876,6 +910,7 @@ procura/
   server.py         MCP server
   runlog.py         append-only action log
   reviews.py        named reviewer decisions on a run, and the Excel export
+  revisions.py      resubmittal compare: per-requirement changes, document diff, substitutions, carried sign-offs
   xlsx.py           small .xlsx writer (no dependency)
   ui/               demo web UI (server.py, uploads.py + static/ page, no build step)
 demo/               project definition + recorded real-model run for replay

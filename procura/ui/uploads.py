@@ -371,11 +371,35 @@ class UploadStore:
         self.save(project)
         return v
 
+    def set_vendor_revision(self, project: dict, vendor_id: str, upload: tuple[bytes, str] | None) -> dict:
+        """A seller's resubmittal (revision B), kept beside the current submittal until a person adopts it.
+        upload None removes it."""
+        v = next((x for x in project["vendors"] if x["vendor_id"] == vendor_id), None)
+        if v is None or project.get("source") != "upload":
+            raise UploadError("Unknown seller.")
+        if v.get("revision"):
+            (REPO / v["revision"]).unlink(missing_ok=True)
+            v.pop("revision")
+        if upload:
+            d = self.base / project["project_id"]
+            rp = save_file(*upload, d / f"{vendor_id}_revision_new", DOC_TYPES, f"{v['name']} revision")
+            try:
+                check_document(rp, f"{v['name']} revision")
+            except Exception:
+                rp.unlink(missing_ok=True)
+                raise
+            n = 2
+            while (d / f"{vendor_id}_rev{n}{rp.suffix}").exists():
+                n += 1
+            v["revision"] = self._rel(rp.rename(d / f"{vendor_id}_rev{n}{rp.suffix}"))
+        self.save(project)
+        return v
+
     def remove_vendor(self, project: dict, vendor_id: str) -> None:
         v = next((x for x in project["vendors"] if x["vendor_id"] == vendor_id), None)
         if v is None or project.get("source") != "upload":
             raise UploadError("Unknown seller.")
-        for key in ("submittal", "bid", "prequal"):
+        for key in ("submittal", "bid", "prequal", "revision", "previous_submittal"):
             if v.get(key) and (key == "submittal" or v[key] != v["submittal"]):
                 (REPO / v[key]).unlink(missing_ok=True)  # absolute paths stay absolute under "/"
         project["vendors"].remove(v)

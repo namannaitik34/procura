@@ -992,6 +992,20 @@ body { letter-spacing: 0; }
   .checks .step .lbl small { display: none; }
 }
 
+/* ---------- resubmittals ---------- */
+.rv-card { margin-bottom: 14px; }
+.rv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.rv-head h3 { margin: 0 0 4px; }
+.rv-summary { margin: 12px 0 8px; }
+.rv-pair { display: grid; gap: 4px; margin: 8px 0; font-size: 13px; }
+.rv-pair .was, .rv-pair .now { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding: 6px 10px;
+  border-radius: 8px; }
+.rv-pair .was { background: rgba(220, 80, 80, .10); text-decoration: line-through; text-decoration-color: rgba(220, 80, 80, .5); }
+.rv-pair .now { background: rgba(60, 170, 110, .12); }
+.rv-pair .src { text-decoration: none; flex: none; }
+.rv-gone { margin-top: 4px; font-size: 12px; color: var(--warning-text); }
+.rv-table td { vertical-align: top; }
+
 /* ---------- named reviewer decisions ---------- */
 .rv-mark { display: inline-block; margin-left: 6px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
 .rv-mark.open { color: var(--warning-text); font-weight: 600; }

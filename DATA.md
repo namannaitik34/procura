@@ -11,6 +11,7 @@ real public documents listed in `data/real/sources.json` (see the last section),
 | `submittals/vendor_a_northbridge.md` | Submittal that meets the spec | Written by the team. Vendor and product line are **fictional**. |
 | `submittals/vendor_b_calder.md` | Submittal with seeded deviations (50 kA vs 65 kA, aluminum bus, 92 in height, 12-month warranty, Class 0.5 meter, 160 kA SPD, LSI vs LSIG trip, seismic cert "available upon request") | Written by the team. **Fictional** vendor. |
 | `submittals/vendor_c_westmark.md` | Mostly compliant submittal with traps: rating written as "65,000 A" (must normalize to 65 kA), missing arc-energy-reduction switch, Class 0.5 meter, vague warranty | Written by the team. **Fictional** vendor. |
+| `submittals/revisions/vendor_b_calder_rev_b.md` | Calder's resubmittal (revision B) for the revision-compare example: 65 kA fully rated and copper bus fixed, seismic certificate attached, arc-energy-reduction switch line dropped, main breaker changed to an insulated-case breaker with a new catalogue number (a planted substitution) | Written by the team. **Fictional** vendor. |
 
 | `bids/scope_checklist.json` | Leveling checklist (S1-S7) with estimator allowances | Written by the team. Allowances are **synthetic** estimates, labelled as such, used only as the second-choice plug. |
 | `bids/bid_vendor_a_northbridge.md` | Fully itemized bid, firm price | Written by the team. Trap: "offloading by others" buried in freight line and exclusions. |

@@ -190,6 +190,23 @@ def find_new_suppliers(trade: str, region: str = "", must_have: list[str] | None
 
 
 @server.tool(
+    title="Compare submittal revisions",
+    description=(
+        "What changed between revision A and revision B of one seller's submittal, with no model call. old/new: the "
+        "two compliance runs (run_id or Envelope JSON path): each requirement is resolved / regressed / changed / "
+        "value_changed / unchanged / new / dropped. old_submittals/new_submittals: the two revisions' documents: a "
+        "line diff with pages, possible product substitutions (manufacturer, model or catalogue number changed) and "
+        "revision A's verified evidence that revision B no longer contains. Reviewer sign-offs on revision A carry "
+        "forward only where nothing changed; the rest are listed to review again. Give either pair or both."
+    ),
+)
+def compare_submittal_revisions(old: str | None = None, new: str | None = None,
+                                old_submittals: list[str] | None = None,
+                                new_submittals: list[str] | None = None) -> dict[str, Any]:
+    return api.run_compare_revisions(old, new, old_submittals, new_submittals)
+
+
+@server.tool(
     title="Record a reviewer's decision",
     description=(
         "Record what a named PERSON decided about one finding of a saved compliance or prequalification run "

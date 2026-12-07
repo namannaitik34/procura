@@ -292,6 +292,29 @@ function papersForm(v) {
       <button type="button" class="btn" data-do="dlgclose">Cancel</button><button type="submit" class="btn primary">Save</button></footer></form>`;
 }
 
+function revisionForm(v) {
+  return `<form id="fRevision" class="dlg-form" data-vid="${esc(v.vendor_id)}" novalidate>
+    ${dlgHead("Resubmittal", esc(v.name))}
+    <p class="meta">The seller’s revised submittal (revision B). It sits beside the current one until you compare the two and choose to use it.</p>
+    ${v.revision ? `<p class="meta">Current resubmittal: ${srcChip({ doc_id: stemOf(v.revision) })}. Choose a new file to replace it.</p>` : ""}
+    ${dropzone("revision", "Revised submittal", { required: true })}
+    ${progressBar()}
+    <footer class="dlg-foot">${v.revision ? '<button type="button" class="btn" data-do="revremove" data-vid="' + esc(v.vendor_id) + '">Remove it</button>' : ""}<span class="grow"></span>
+      <button type="button" class="btn" data-do="dlgclose">Cancel</button><button type="submit" class="btn primary">Save</button></footer></form>`;
+}
+async function submitRevision(form, remove = false) {
+  if (busy || (!remove && !linksValid(form))) return;
+  if (!remove && !hasInput(form, "revision")) return missing(form, "revision", "Add the revised submittal: drop a file or paste a link.");
+  const fd = remove ? new FormData() : new FormData(form);
+  fd.set("vendor_id", form.dataset.vid);
+  if (remove) fd.set("mode", "none");
+  busy = true;
+  try {
+    S = await sendForm("/api/upload/vendor_revision", fd, progressLabel(form));
+    busy = false; closeDialog(); render(); toast(remove ? "Resubmittal removed." : "Resubmittal saved. Compare it on the Spec compliance tab.", true);
+  } catch (e) { busy = false; const b = form.querySelector(".upbar"); if (b) b.hidden = true; toast(e.message, true); }
+}
+
 function sellerForm() {
   const left = MAX_SELLERS - S.project.vendors.length;
   return `<form id="fVendor" class="dlg-form" novalidate>
@@ -417,7 +440,8 @@ function renderUpload() {
       ${warn}
       <dl class="sl-docs"><div><dt>Submittal</dt><dd>${chip(v.submittal)}</dd></div>
         <div><dt>Price offer</dt><dd>${price}<button class="linkbtn" data-do="price" data-vid="${esc(v.vendor_id)}" ${busy ? "disabled" : ""}>Change</button></dd></div>
-        <div><dt>Company papers</dt><dd>${papers}<button class="linkbtn" data-do="papers" data-vid="${esc(v.vendor_id)}" ${busy ? "disabled" : ""}>${v.prequal ? "Change" : "Add"}</button></dd></div></dl>
+        <div><dt>Company papers</dt><dd>${papers}<button class="linkbtn" data-do="papers" data-vid="${esc(v.vendor_id)}" ${busy ? "disabled" : ""}>${v.prequal ? "Change" : "Add"}</button></dd></div>
+        <div><dt>Resubmittal</dt><dd>${v.revision ? chip(v.revision) : '<span class="tag muted">None</span>'}${S.source === "upload" ? `<button class="linkbtn" data-do="revision" data-vid="${esc(v.vendor_id)}" ${busy ? "disabled" : ""}>${v.revision ? "Change" : "Add"}</button>` : ""}${v.revision ? '<button class="linkbtn" data-tab="compliance">Compare</button>' : ""}</dd></div></dl>
       <div class="sl-foot">${r ? pill(r.recommendation) : `<span class="meta ready">${ic("check")} Ready to check</span>`}${pq ? pill(pq.decision) : ""}</div></article>`;
   };
   const tile = full ? `<div class="add-tile full"><b>${MAX_SELLERS} sellers</b><small>That is the maximum. Remove one to add another.</small></div>`
@@ -621,6 +645,9 @@ document.addEventListener("click", (e) => {
     case "newproject": leaveRun().then((ok) => ok && openDialog(projectForm(true))); break;
     case "price": if (v) openDialog(priceForm(v)); break;
     case "papers": if (v) openDialog(papersForm(v)); break;
+    case "revision": if (v) openDialog(revisionForm(v)); break;
+    case "revremove": if (v && confirm("Remove this seller’s resubmittal?")) submitRevision(t.closest("form"), true); break;
+    case "revcompare": case "revcheck": case "revadopt": if (v) revisionAction(t.dataset.do, v); break;
     case "runprequal": runPrequal(); break;
     case "usetitle":
       if (v) call("POST", "/api/upload/rename_vendor", { vendor_id: v.vendor_id, name: v.doc_title })
@@ -754,6 +781,56 @@ function renderBuyerPanel(vids) {
   </details>`;
 }
 
+/* ---------- resubmittals: revision B against the current submittal ---------- */
+const CHANGE = { regressed: ["critical", "▼", "Got worse"], resolved: ["good", "▲", "Resolved"], changed: ["warning", "↔", "Status changed"],
+  value_changed: ["neutral", "≠", "Value changed"], new: ["neutral", "+", "New"], dropped: ["neutral", "–", "Dropped"], unchanged: ["neutral", "=", "Unchanged"] };
+const changePill = (k) => { const [t, i, l] = CHANGE[k] || ["neutral", "•", k]; return `<span class="pill s-${t}"><span class="dot"></span><span class="ic" aria-hidden="true">${i}</span>${l}</span>`; };
+async function revisionAction(what, v) {
+  if (busy || runCtl) return;
+  if (what === "revcheck" && !confirm(`Check ${v.name}’s resubmittal against the same requirements?\n\nOne model call, about the cost of one compliance check. Then each requirement is compared with the current submittal.`)) return;
+  if (what === "revadopt" && !confirm(`Use the resubmittal as ${v.name}’s submittal?\n\nIts check replaces the current one. Sign-offs on requirements that did not change carry over; the rest need a new look.${S.leveling ? " Bid leveling will need to run again." : ""}`)) return;
+  busy = true; render();
+  try {
+    S = await call("POST", { revcompare: "/api/revision/compare", revcheck: "/api/revision/check", revadopt: "/api/revision/adopt" }[what], { vendor_id: v.vendor_id });
+    toast({ revcompare: "Compared.", revcheck: "Resubmittal checked and compared.", revadopt: "The resubmittal is now this seller’s submittal." }[what]);
+  } catch (e) { toast(e.message, true); }
+  busy = false; render();
+}
+function renderRevisions() {
+  const vs = S.project.vendors.filter((v) => v.revision || S.revisions?.[v.vendor_id]);
+  if (!vs.length) return "";
+  const line = (x) => `<span class="rvl-text">${esc(x.text)}</span>${srcChip({ doc_id: x.doc_id, page: x.page })}`;
+  const one = (v) => {
+    const r = S.revisions?.[v.vendor_id]?.result, cmp = S.revisions?.[v.vendor_id];
+    const canCheck = S.has_key && S.compliance[v.vendor_id] && !S.locked;
+    const btns = `<div class="btns-row">
+      <button class="btn small" data-do="revcompare" data-vid="${esc(v.vendor_id)}" ${busy || !v.revision ? "disabled" : ""} title="Line-by-line, with possible substitutions. No model call.">Compare documents</button>
+      <button class="btn small primary" data-do="revcheck" data-vid="${esc(v.vendor_id)}" ${busy || !canCheck || !v.revision ? "disabled" : ""} title="${canCheck ? "One model call: check the resubmittal against the same requirements" : !S.compliance[v.vendor_id] ? "Check the current submittal first" : "Needs a model on this server"}">Check the resubmittal</button>
+      ${cmp?.checked ? `<button class="btn small" data-do="revadopt" data-vid="${esc(v.vendor_id)}" ${busy ? "disabled" : ""}>Use the resubmittal</button>` : ""}</div>`;
+    if (!r) return `<div class="card rv-card"><div class="rv-head"><div><h3>${esc(v.name)}</h3><div class="meta">Resubmittal ${srcChip({ doc_id: stemOf(v.revision) })} against ${srcChip({ doc_id: stemOf(v.submittal) })}</div></div>${btns}</div></div>`;
+    const d = r.documents, subs = d?.substitutions || [];
+    const items = (r.items || []).filter((i) => i.change !== "unchanged");
+    const reqRows = items.map((i) => `<tr><td class="sec">${esc(i.section || "")}</td><td>${esc(i.attribute || i.req_id)}${i.critical ? ' <span class="crit">CRITICAL</span>' : ""}
+        ${i.evidence_removed ? `<div class="rv-gone">Evidence from the last revision is gone: “${esc(i.evidence_removed[0].quote)}”</div>` : ""}</td>
+      <td>${changePill(i.change)}</td><td>${i.old_status ? pill(i.old_status) : "–"}<div class="meta">${esc(i.old_value || "")}</div></td>
+      <td>${i.new_status ? pill(i.new_status) : "–"}<div class="meta">${esc(i.new_value || "")}</div></td></tr>`).join("");
+    return `<div class="card rv-card"><div class="rv-head"><div><h3>${esc(v.name)}</h3><div class="meta">Resubmittal ${srcChip({ doc_id: r.new_doc_id })} against ${srcChip({ doc_id: r.old_doc_id })}</div></div>${btns}</div>
+      ${r.summary ? `<p class="rv-summary">${esc(r.summary)}</p>` : ""}
+      ${r.new_recommendation ? `<div class="kv">Recommendation <span>${pill(r.old_recommendation)}</span> → <span>${pill(r.new_recommendation)}</span></div>` : ""}
+      ${subs.length ? `<div class="human"><b>Possible substitution${subs.length > 1 ? "s" : ""}: a person decides</b><ul>${subs.map((x) => `<li>${esc(x.substitution)}<div class="rv-pair"><div class="was">${line(x.old)}</div><div class="now">${line(x.new)}</div></div></li>`).join("")}</ul></div>` : ""}
+      ${reqRows ? `<div class="sub-h">Requirements that changed</div><div class="table-scroll"><table class="matrix rv-table"><thead><tr><th>¶</th><th>Requirement</th><th>Change</th><th>Before</th><th>Now</th></tr></thead><tbody>${reqRows}</tbody></table></div>` : ""}
+      ${r.review_again?.length ? `<div class="sub-h">Sign-offs to look at again</div><ul class="items">${r.review_again.map((a) => `<li><b>${esc(a.item)}</b> · ${esc(a.reviewer)} had set ${esc(stLabel(a.was))}; ${esc(a.why)}</li>`).join("")}</ul>` : ""}
+      ${r.carried_decisions?.length ? `<p class="meta">${r.carried_decisions.length} sign-off(s) carry over unchanged when you use the resubmittal.</p>` : ""}
+      ${d ? `<details class="more"><summary>What changed in the document <span class="meta">${d.counts.changed} changed · ${d.counts.added} added · ${d.counts.removed} removed</span></summary>
+        ${d.changed.map((c) => `<div class="rv-pair"><div class="was">${line(c.old)}</div><div class="now">${line(c.new)}</div></div>`).join("")}
+        ${d.added.map((a) => `<div class="rv-pair"><div class="now">${line(a)}</div></div>`).join("")}
+        ${d.removed.map((a) => `<div class="rv-pair"><div class="was">${line(a)}</div></div>`).join("")}</details>` : ""}
+      ${!cmp.checked ? `<p class="meta">This compares the documents only. <b>Check the resubmittal</b> to see what each change does to every requirement.</p>` : ""}
+    </div>`;
+  };
+  return `<div class="section-title">Resubmittals <span class="meta">· revision B against the current submittal</span></div>${vs.map(one).join("")}`;
+}
+
 /* ---------- named reviewer decisions (compliance and pre-qualification) ---------- */
 const FINAL = { compliance: ["complies", "deviates", "missing"], prequal: ["meets", "fails", "missing", "expires_early"] };
 const rvRun = (kind, vid) => ((S.reviews || {})[kind] || {})[vid];
@@ -866,6 +943,7 @@ function renderCompliance() {
   const chip = (k, label) => `<button class="chip ${filter === k ? "on" : ""}" data-filter="${k}">${label}</button>`;
   return `${kpis}
     <div class="grid3">${cards}</div>
+    ${renderRevisions()}
     ${renderBuyerPanel(vids)}
     <div class="filters">${chip("all", `All (${all.length})`)}${chip("problems", "Any seller has an issue")}${chip("critical", "Critical problems")}${nb ? chip("buyer", `Added by the buyer (${nb})`) : ""}${ne ? chip("eligibility", `Eligibility (${ne})`) : ""}</div>
     <div class="table-scroll"><table class="matrix"><thead><tr><th>¶</th><th>Requirement</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="9" class="meta">Nothing matches this filter.</td></tr>`}</tbody></table></div>`;
@@ -1525,6 +1603,7 @@ document.addEventListener("submit", (ev) => {
   if (ev.target.matches("#fProject,#fVendor")) { ev.preventDefault(); submitUpload(ev.target); }
   else if (ev.target.matches("#fPrice")) { ev.preventDefault(); submitPrice(ev.target); }
   else if (ev.target.matches("#fPapers")) { ev.preventDefault(); submitPapers(ev.target); }
+  else if (ev.target.matches("#fRevision")) { ev.preventDefault(); submitRevision(ev.target); }
   else if (ev.target.matches(".rename")) { ev.preventDefault(); saveRename(ev.target); }
   else if (ev.target.matches("#fUnlock")) { ev.preventDefault(); unlock(ev.target); }
   else if (ev.target.matches("#fReq")) { ev.preventDefault(); addRequirement(ev.target); }

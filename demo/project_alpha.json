@@ -21,6 +21,7 @@
       "vendor_id": "vendor_b_calder",
       "name": "Calder Power Systems",
       "submittal": "data/project_alpha/submittals/vendor_b_calder.md",
+      "revision": "data/project_alpha/submittals/revisions/vendor_b_calder_rev_b.md",
       "bid": "data/project_alpha/bids/bid_vendor_b_calder.md",
       "prequal": "data/project_alpha/prequal/prequal_vendor_b_calder.md"
     },

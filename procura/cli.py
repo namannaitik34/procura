@@ -85,6 +85,12 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("run_id")
     ex.add_argument("--out", required=True, help="e.g. review.xlsx")
 
+    rs = sub.add_parser("revisions", help="what changed between two revisions of a seller's submittal (no model call)")
+    rs.add_argument("--old", help="compliance run id or Envelope JSON for revision A")
+    rs.add_argument("--new", help="compliance run id or Envelope JSON for revision B")
+    rs.add_argument("--old-doc", action="append", default=[], help="revision A submittal document (repeatable)")
+    rs.add_argument("--new-doc", action="append", default=[], help="revision B submittal document (repeatable)")
+
     a = p.parse_args(argv)
     from .offline import enforce_if_offline
 
@@ -104,6 +110,11 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(out, sys.stdout, indent=2)
         print()
         return 0
+    if a.cmd == "revisions":
+        out = api.run_compare_revisions(a.old, a.new, a.old_doc or None, a.new_doc or None)
+        json.dump(out, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+        return 1 if "error" in out else 0
     if a.cmd in ("review", "export"):
         if a.cmd == "export":
             out = api.run_export_review(a.run_id, a.out)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -330,3 +331,43 @@ def run_export_review(run_id: str, out_path: str) -> dict[str, Any]:
         return {"run_id": run_id, "error": str(e)}
     return {"run_id": run_id, "path": str(path), "open": rv["open"], "ready_to_sign": rv["ready_to_sign"],
             "final_recommendation": rv.get("final_recommendation")}
+
+
+# ------------------------------------------------------------------------------------------------ resubmittals
+def _load_run_or_file(ref: str) -> tuple[dict, str | None]:
+    """A saved run id (runs/<id>.json) or a path to an Envelope JSON file."""
+    from . import reviews
+
+    if reviews._RUN_ID.match(ref or ""):
+        return reviews.load_run(ref), ref
+    with open(ref, encoding="utf-8") as f:
+        env = json.load(f)
+    return env, env.get("run_id")
+
+
+def run_compare_revisions(old: str | None = None, new: str | None = None, old_submittals: list[str] | None = None,
+                          new_submittals: list[str] | None = None) -> dict[str, Any]:
+    """Revision A vs revision B of one seller's submittal. old/new: compliance run ids or Envelope JSON paths;
+    old_submittals/new_submittals: the documents of each revision (for the document diff, substitutions and evidence
+    that is gone). Either pair alone works. No model call."""
+    from . import reviews, revisions
+
+    old_docs = [load_document(p) for p in old_submittals] if old_submittals else None
+    new_docs = [load_document(p) for p in new_submittals] if new_submittals else None
+    try:
+        if old and new:
+            old_env, old_id = _load_run_or_file(old)
+            new_env, _ = _load_run_or_file(new)
+            decisions = reviews.load_decisions(old_id) if old_id else []
+            return revisions.compare_runs(old_env, new_env, decisions, old_docs, new_docs, old_id)
+        if old_docs and new_docs:
+            docs = revisions.diff_documents(old_docs, new_docs)
+            subs = docs["substitutions"]
+            return {"specialist": revisions.SPECIALIST, "result": {"documents": docs}, "sources": [],
+                    "confidence": 1.0, "needs_human": bool(subs),
+                    "human_review_reasons": [f"Possible substitution ({s['new']['doc_id']} p{s['new']['page']}): "
+                                             f"{s['substitution']}" for s in subs],
+                    "meta": {"model": None, "llm_calls": 0, "cost_usd": 0.0}}
+    except (reviews.ReviewError, ValueError, OSError) as e:
+        return {"error": str(e)}
+    return {"error": "Give both compliance runs (old and new), or the documents of both revisions, or all four."}
