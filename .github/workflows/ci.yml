@@ -1,0 +1,53 @@
+# Runs on every push and pull request. Free: no API key, no secrets, no paid model calls.
+# The offline tests use a fake model; the stress test drives the checking code with generated cases.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.10" }   # oldest version pyproject.toml allows
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }  # the PowerShell launchers' platform
+    env:
+      PYTHONIOENCODING: utf-8
+      ANTHROPIC_API_KEY: ""                         # prove nothing here needs a key
+    steps:
+      # Actions pinned to commit SHAs (checkout v7.0.1, setup-python v7.1.0).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Byte-compile every module
+        run: python -m compileall -q procura eval demo
+
+      - name: Offline tests (fake model, no network)
+        run: python -m pytest -q
+
+      - name: Stress test (about 3,100 generated cases)
+        run: python eval/stress_test.py --seed 1

@@ -1,0 +1,6 @@
+activity_id,activity_name,equipment_tag,start,finish,total_float_days
+B100,Set and connect engine generators,GEN-B1,2028-01-17,2028-02-04,0
+B110,Set paralleling switchboard,SWBD-B1,2027-12-06,2027-12-17,10
+B120,Set pad-mounted transformer,XFMR-B1,2027-10-04,2027-10-15,15
+B130,Install UPS modules,UPS-B1,2027-10-04,2027-10-22,10
+M900,Energize edge data center,,2028-03-06,2028-03-06,0

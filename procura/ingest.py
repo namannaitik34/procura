@@ -3,6 +3,9 @@
 Supported inputs:
   * .pdf             - text layer extracted page by page (pypdf)
   * .md / .txt       - pages separated by a line like `=== PAGE 2 ===` or a form feed
+
+A page range can follow the path: `catalog.pdf#pages=12-20` (or `#pages=5`). Only those pages are read and shown to
+the model, and they keep their real page numbers, so every citation still points at the right page of the file.
 """
 
 from __future__ import annotations
@@ -12,6 +15,20 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 PAGE_MARKER = re.compile(r"^\s*=+\s*PAGE\s+(\d+)\s*=+\s*$", re.IGNORECASE | re.MULTILINE)
+PAGE_RANGE = re.compile(r"#pages=(\d+)(?:-(\d+))?$", re.IGNORECASE)
+
+
+def split_page_range(path: str | Path) -> tuple[Path, tuple[int, int] | None]:
+    """'file.pdf#pages=12-20' -> (Path('file.pdf'), (12, 20)); a path without a range -> (path, None)."""
+    s = str(path)
+    m = PAGE_RANGE.search(s)
+    if not m:
+        return Path(s), None
+    first = int(m.group(1))
+    last = int(m.group(2) or first)
+    if first < 1 or last < first:
+        raise ValueError(f"Bad page range in {s!r}: pages count from 1 and the range must not run backwards.")
+    return Path(s[: m.start()]), (first, last)
 
 
 @dataclass
@@ -20,6 +37,7 @@ class Document:
     title: str
     path: str
     pages: list[str] = field(default_factory=list)
+    page_range: tuple[int, int] | None = None  # pages outside it are blank and never shown to the model
 
     @property
     def page_count(self) -> int:
@@ -35,6 +53,8 @@ class Document:
         """Render for an LLM prompt with explicit page tags it must cite."""
         parts = [f'<document doc_id="{self.doc_id}" title="{self.title}">']
         for i, text in enumerate(self.pages, start=1):
+            if self.page_range and not self.page_range[0] <= i <= self.page_range[1]:
+                continue
             parts.append(f'<page n="{i}">\n{text.strip()}\n</page>')
         parts.append("</document>")
         out = "\n".join(parts)
@@ -91,7 +111,7 @@ def decode_text(data: bytes) -> str:
 
 
 def load_document(path: str | Path, doc_id: str | None = None) -> Document:
-    p = Path(path)
+    p, page_range = split_page_range(path)
     if not p.exists():
         raise FileNotFoundError(p)
     doc_id = doc_id or p.stem
@@ -112,4 +132,13 @@ def load_document(path: str | Path, doc_id: str | None = None) -> Document:
         title = _title_from_text(text, p.stem)
     else:
         raise ValueError(f"Unsupported file type: {suffix}")
-    return Document(doc_id=doc_id, title=title, path=str(p), pages=pages)
+    if page_range:
+        first, last = page_range
+        if last > len(pages):
+            raise ValueError(f"{p.name} has {len(pages)} pages; the range {first}-{last} runs past the end.")
+        # keep real page numbers: blank every page outside the range instead of renumbering
+        pages = [t if first <= i <= last else "" for i, t in enumerate(pages, start=1)]
+        title = _title_from_text(pages[first - 1], p.stem)  # never quote a page outside the range, even as a title
+        if not any(t.strip() for t in pages):
+            raise ValueError(f"{p.name} pages {first}-{last} have no text layer. OCR them first; Procura will not guess.")
+    return Document(doc_id=doc_id, title=title, path=str(p), pages=pages, page_range=page_range)

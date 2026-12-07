@@ -90,3 +90,19 @@ def test_live_run_full_chain(client, monkeypatch):
 
     s = client.post("/api/run/risk").json()
     assert s["risk"]["result"]["items"][0]["tag"] == "XFMR-1"
+
+
+def test_beta_demo_replays(client):
+    s = client.get("/api/state").json()
+    assert [d["id"] for d in s["demos"]] == ["alpha", "beta"] and s["demo_id"] == "alpha"
+    s = client.post("/api/project/demo", json={"demo": "beta"}).json()
+    assert s["demo_id"] == "beta" and s["can"]["replay"] and s["can"]["risk"] and s["can"]["prequal"]
+    s = client.post("/api/replay").json()
+    assert set(s["compliance"]) == {"vendor_d_harrowgate", "vendor_e_kestrel", "vendor_f_brightwater"}
+    assert s["leveling"]["result"]["recommended_vendor_id"] == "vendor_f_brightwater"
+    # Beta's own schedule and procurement log: the generators are the item most at risk
+    tags = [i["tag"] for i in s["risk"]["result"]["items"]]
+    assert "GEN-B1" in tags and "XFMR-B1" in tags
+    # back to Alpha, which still has its delivery risk
+    s = client.post("/api/project/demo", json={"demo": "alpha"}).json()
+    assert s["demo_id"] == "alpha" and client.post("/api/replay").json()["risk"] is not None

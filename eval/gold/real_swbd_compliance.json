@@ -1,0 +1,254 @@
+{
+  "_about": "PRACTICE set on real public documents (not blind). Spec: University of Houston master spec 26 24 13 Low Voltage Switchboards (rev. 2018-01-29). Sellers: three manufacturers' public catalogue or brochure pages, used as the 'submittal'. Labels DRAFTED 2026-12-07 from the PDFs before any Procura run, by the same assistant that wrote the prompts; Reviewed against the PDFs by the project author on 2026-12-07 and accepted without changes, before the first scored run. Only Part 2 products paragraphs plus 1.3.A and 1.4.A-C are scored: a catalogue cannot answer submittal, delivery or installation paragraphs. Fetch the PDFs first: python eval/fetch_real_docs.py",
+  "_rules": {
+    "complies": "the seller's pages state the requirement is met as standard",
+    "deviates": "the pages state something that contradicts the requirement",
+    "missing": "the pages say nothing about it",
+    "needs_review": "offered only as an option or 'available', partly stated, or needs the project drawings; the buyer must confirm it is ordered",
+    "lists": "a list means any of those statuses is accepted; a paragraph takes the worst status of its requirements; deeper paragraph numbers (2.2.F.2.e) count toward the scored paragraph (2.2.F.2)"
+  },
+  "_label_review": {
+    "date": "2026-12-07",
+    "when": "after scored run 1 (eval/results/real_swbd_compliance_20261207_1622.txt), whose numbers are reported as scored with the original labels",
+    "why": "run 1 called these paragraphs 'deviates' with quoted evidence; each claim was checked against the PDF by hand and found correct, so the original labels were too lenient. No label was changed toward the model without that check.",
+    "changes": [
+      {
+        "seller": "eaton_powrline",
+        "paragraph": "2.2.G",
+        "was": [
+          "needs_review",
+          "complies"
+        ],
+        "now": [
+          "deviates",
+          "needs_review"
+        ],
+        "evidence": "Eaton PXR trip unit ground (earth) fault time is 0.1-0.5 s (PDF page 5); the spec asks for instantaneous to 60 cycles (1 s)."
+      },
+      {
+        "seller": "siemens_smp",
+        "paragraph": "2.2.B",
+        "was": [
+          "needs_review",
+          "missing"
+        ],
+        "now": [
+          "deviates",
+          "needs_review"
+        ],
+        "evidence": "SMP 'Entry Cable only (top or bottom)' (PDF page 8): no bus stubs for busway, which 2.2.B.1-2 require where busway is shown."
+      },
+      {
+        "seller": "siemens_smp",
+        "paragraph": "2.2.C",
+        "was": [
+          "needs_review",
+          "complies"
+        ],
+        "now": [
+          "deviates",
+          "needs_review"
+        ],
+        "evidence": "SMP bus-links sit at the top or bottom of the section (PDF page 7); 2.2.C.1 puts the main horizontal bus at the back."
+      }
+    ]
+  },
+  "match": "prefix",
+  "spec": "data/real/raw/uh_262413/spec.pdf",
+  "sellers": {
+    "eaton_powrline": {
+      "name": "Eaton Pow-R-Line C (consulting guide Tab 21, pages 1-17)",
+      "docs": [
+        "data/real/raw/usesi_515260/catalog.pdf#pages=1-17"
+      ]
+    },
+    "siemens_smp": {
+      "name": "Siemens Sentron SMP (Canada catalogue section 11, pages 7-14)",
+      "docs": [
+        "data/real/raw/siemens_swbd/catalog.pdf#pages=7-14"
+      ]
+    },
+    "squared_qed": {
+      "name": "Square D QED family brochure (pages 1-13; page 14 is a distributor contact page)",
+      "docs": [
+        "data/real/raw/squared_qed/brochure.pdf#pages=1-13"
+      ]
+    }
+  },
+  "vendors": {
+    "eaton_powrline": {
+      "1.3.A": [
+        "missing",
+        "needs_review"
+      ],
+      "1.4.A": [
+        "complies",
+        "needs_review"
+      ],
+      "1.4.B": "complies",
+      "1.4.C": [
+        "missing",
+        "needs_review"
+      ],
+      "2.2.A": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.B": [
+        "missing",
+        "needs_review"
+      ],
+      "2.2.C": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.D": [
+        "complies",
+        "needs_review"
+      ],
+      "2.2.E": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.F.2": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.F.3": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.F.4": [
+        "complies",
+        "needs_review"
+      ],
+      "2.2.F.5": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.G": [
+        "deviates",
+        "needs_review"
+      ]
+    },
+    "siemens_smp": {
+      "1.3.A": [
+        "missing",
+        "needs_review",
+        "deviates"
+      ],
+      "1.4.A": "complies",
+      "1.4.B": [
+        "deviates",
+        "missing"
+      ],
+      "1.4.C": [
+        "missing",
+        "deviates",
+        "needs_review"
+      ],
+      "2.2.A": [
+        "deviates",
+        "needs_review"
+      ],
+      "2.2.B": [
+        "deviates",
+        "needs_review"
+      ],
+      "2.2.C": [
+        "deviates",
+        "needs_review"
+      ],
+      "2.2.D": [
+        "complies",
+        "needs_review"
+      ],
+      "2.2.E": [
+        "needs_review",
+        "deviates"
+      ],
+      "2.2.F.2": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.F.3": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.F.4": [
+        "missing",
+        "deviates"
+      ],
+      "2.2.F.5": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.G": [
+        "needs_review",
+        "complies"
+      ]
+    },
+    "squared_qed": {
+      "1.3.A": [
+        "missing",
+        "needs_review"
+      ],
+      "1.4.A": "complies",
+      "1.4.B": [
+        "complies",
+        "needs_review"
+      ],
+      "1.4.C": [
+        "missing",
+        "needs_review"
+      ],
+      "2.2.A": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.B": [
+        "missing",
+        "needs_review"
+      ],
+      "2.2.C": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.D": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.E": [
+        "needs_review",
+        "complies"
+      ],
+      "2.2.F.2": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.F.3": [
+        "needs_review",
+        "missing"
+      ],
+      "2.2.F.4": [
+        "complies",
+        "needs_review"
+      ],
+      "2.2.F.5": [
+        "missing",
+        "needs_review"
+      ],
+      "2.2.G": [
+        "missing",
+        "needs_review"
+      ]
+    }
+  },
+  "_notes": {
+    "siemens_smp 1.4.B": "The SMP pages are CSA certified (CAN/CSA-22.2 No. 31); UL 891 and a UL service-entrance label are never stated. A real problem a buyer must catch.",
+    "siemens_smp 2.2.A": "SMP is front-accessible only, rear-aligned and wall-supported; the spec asks for a free-standing board with front and rear (or side) access.",
+    "siemens_smp 2.2.F.4": "SMP mains are MCCBs up to 1200 A and branches MCCB or fusible; no bolted pressure switches are offered on these pages.",
+    "eaton_powrline 2.2.C": "Standard bus is tin-plated aluminum; silver-plated copper is available. Temperature rise only as 'meet UL and NEMA standards'.",
+    "squared_qed 1.4.B": "UL 891 appears in the brochure's guide-spec standards list (page 13); a service-entrance label is not stated for QED-2."
+  }
+}

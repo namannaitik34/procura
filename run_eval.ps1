@@ -2,9 +2,11 @@
 # (never echoed, never written to disk) unless ANTHROPIC_API_KEY is already set.
 #   .\run_eval.ps1              # Project Alpha (development set)
 #   .\run_eval.ps1 -Set beta    # Project Beta (held-out set)
+#   .\run_eval.ps1 -Set real_swbd   # real public switchboard documents (practice set; compliance only)
+#   .\run_eval.ps1 -Set real_gen    # real public generator documents (blind set; compliance only)
 # Results are saved to eval/results/ so they can be read later.
 
-param([ValidateSet("alpha", "beta")][string]$Set = "alpha")
+param([ValidateSet("alpha", "beta", "real_swbd", "real_gen")][string]$Set = "alpha")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -49,6 +51,15 @@ if ("$auth" -ne "OK") {
 Write-Host "Key accepted by Anthropic (free test). Starting the evaluation." -ForegroundColor Green
 $env:PYTHONIOENCODING = "utf-8"
 New-Item -ItemType Directory -Force eval\results | Out-Null
+if ($Set -like "real_*") {
+    python eval/fetch_real_docs.py
+    if ($LASTEXITCODE -ne 0) { Write-Host "The real documents are missing or changed; not scoring." -ForegroundColor Red; exit 1 }
+    $stamp = Get-Date -Format "yyyyMMdd_HHmm"
+    Write-Host "`n=== [$Set] Compliance accuracy on real public documents (4 model calls) ===" -ForegroundColor Cyan
+    python eval/run_compliance_eval.py --gold "eval/gold/${Set}_compliance.json" 2>&1 | Tee-Object -FilePath "eval\results\${Set}_compliance_${stamp}.txt"
+    Write-Host "`nDone. Results saved in eval\results\. You can close this tab; the key goes with it." -ForegroundColor Green
+    exit 0
+}
 $prefix = if ($Set -eq "alpha") { "" } else { "beta_" }
 
 Write-Host "`n=== [$Set] Compliance accuracy (4 model calls) ===" -ForegroundColor Cyan

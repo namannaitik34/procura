@@ -1,5 +1,7 @@
 # Procura: procurement specialist agents for construction
 
+[![CI](https://github.com/namannaitik34/procura/actions/workflows/ci.yml/badge.svg)](https://github.com/namannaitik34/procura/actions/workflows/ci.yml)
+
 Kaya Amber hackathon, **Track 03: Vertical Agents** (Student division).
 
 **Live demo: https://procura-17wy.onrender.com**. The recorded run opens instantly at
@@ -440,6 +442,10 @@ invented requirement. They check that the verification layer catches each one:
 python -m pytest -q
 ```
 
+**CI** (`.github/workflows/ci.yml`) runs on every push and pull request, on Ubuntu with Python 3.10 and 3.13 and on
+Windows with Python 3.13: install, byte-compile every module, the offline tests and the stress test. It has no API
+key and no secrets, so it makes no paid model calls; the actions are pinned to commit SHAs.
+
 Stress test: about 3,100 generated cases against the checking code, free and in about 20 seconds. It covers values
 written in many styles and units, real passages from the project documents (with noise, gaps, wrong pages, a changed
 digit or a made-up sentence), money and lead-time formats, and the lead-time agent over many dates. Each `--seed`
@@ -576,6 +582,76 @@ is not enough for this job. Use `qwen3:8b` or larger on a GPU that holds the who
 
 Raw output: `eval/results/local_beta_qwen3_4b_compliance.txt`.
 
+### Real public documents (practice set: switchboards, 2026-12-07)
+
+Alpha and Beta are documents we wrote, so their scores show the pipeline works as designed, not how it does on real
+paperwork. This set uses only public documents nobody on the team wrote:
+
+| Role | Document | Pages used |
+|---|---|---|
+| Spec | University of Houston master spec, Section 26 24 13 Low Voltage Switchboards (rev. 2018-01-29) | 1-8 |
+| Seller 1 | Eaton Consulting Application Guide, Tab 21 Switchboards (Pow-R-Line C), April 2018 | 1-17 |
+| Seller 2 | Siemens Canada catalogue, Section 11 Switchboards (Sentron SMP) | 7-14 |
+| Seller 3 | Square D QED family of switchboards brochure (2019) | 1-13 |
+
+The PDFs are not in this repository; `python eval/fetch_real_docs.py` downloads them and checks each SHA-256 against
+`data/real/sources.json`. A catalogue stands in for a submittal, so this is harder than a real project: catalogues
+describe a product line and options, not one configured board. Run it with `.\run_eval.ps1 -Set real_swbd`.
+
+**Labels.** 14 spec paragraphs × 3 sellers = 42, written from the PDFs before any run and reviewed by the team
+(`eval/gold/real_swbd_compliance.json`, with the rules). Only Part 2 products paragraphs and 1.3.A, 1.4.A-C are
+scored: a catalogue cannot answer submittal, delivery or installation paragraphs. Planted by the real documents,
+not by us: the Siemens pages are CSA certified (the spec needs a UL 891 service-entrance label), front-access only
+(the spec needs front and rear access), and offer no bolted pressure switches.
+
+**This is a practice set, not a blind one.** We ran it, fixed general bugs it exposed, and ran it again. Every run is
+reported as scored:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Labels | as written | 3 corrected (below) | same as run 2 |
+| Status accuracy | 57.1% (24/42) | 61.9% (26/42) | 59.5% (25/42) |
+| Problem recall | 95.2% | 100% | **100%** |
+| Problem precision | 54.5% | 58.3% | 60.0% |
+| **False approvals** | **1** | **0** | **0** |
+| Evidence quotes failing verification | 0 of 123 | 0 of 170 | 0 of 168 |
+| Spec requirements dropped (quote not found) | 2 | 3 | **0** of 148 |
+| Cost / LLM time | $1.95 / 767 s | $2.40 / 712 s | $2.41 / 711 s |
+
+**What each run found, and what changed:**
+
+- **Run 1: one false approval.** Paragraph 1.3.A lists 11 standards; extraction kept only NEMA AB-1. Square D lists
+  AB 1, so the paragraph came out "complies", although Square D never names ANSI C37.20, NEMA SG-5 and four
+  others. Fix: every item of a list becomes its own requirement. Run 1 also dropped two spec requirements safely: the
+  PDF splits "cross-sectional" and "quick-break" at a line break, and the matcher removed the real hyphen. Fix: a
+  hyphen at a line break is now tried both as a real hyphen and as a soft one.
+- **Label corrections after run 1.** Run 1 called three paragraphs "deviates" with quoted evidence. We checked each
+  against the PDF by hand and the model was right; our labels were too lenient: Eaton's ground-fault time only goes
+  to 0.5 s (the spec asks for up to 60 cycles), Siemens SMP takes cable entry only (no busway stubs), and its
+  bus-links sit at the top or bottom, not at the back. The old label, new label and evidence are recorded in the
+  label file. Run 1 stays scored against the original labels.
+- **Run 2: the list fix went too far.** "Produced by one of the following" four manufacturers was split into four
+  requirements, so Eaton passed as Cutler-Hammer but was "missing" GE, Square D and Siemens. Three requirements
+  were also dropped because they run from the foot of one page to the top of the next. Fixes: a choice list stays one
+  requirement (operator `in`), and a quote may span two pages once the running header and footer are taken out.
+- **Run 3: both fixes held.** All 148 spec requirements verified, the manufacturer paragraph passed, no false
+  approvals, every real problem caught.
+
+**Where the remaining gap is.** 15 of the 17 mismatches in run 3 are one disagreement. Each UH paragraph packs 8 to 12
+details (the bolted pressure switch paragraph alone asks for a fuse interlock, three padlocks, arc chambers, a
+blown-fuse light and more). A catalogue states the headline and not the details, so Procura marks the unstated
+details "missing"; our labels accepted "needs review" or "complies" when the headline was met. A buyer asks the
+seller either way. The model also varies between runs of the same code: two paragraphs changed answer between runs
+2 and 3, so read a single run as ±2 to 3 points.
+
+**What this set does not show.** It is the set the fixes were made on, so it is not a fair accuracy estimate. That is
+the job of the blind set (`real_gen`: Chicago Public Schools 26 32 13 Engine Generators against Cummins, Generac and
+Kohler spec sheets), which will be scored once, with the code frozen first. The list and page-break changes also
+came after the Alpha and Beta runs above; those numbers are from the earlier code.
+
+Raw outputs: `eval/results/real_swbd_compliance_20261207_1622.txt` (run 1), `..._1650.txt` (run 2),
+`..._1755.txt` (run 3).
+
 ## Models, cost, latency
 
 | Setting | Default |
@@ -585,6 +661,7 @@ Raw output: `eval/results/local_beta_qwen3_4b_compliance.txt`.
 | Calls per vendor | compliance: 1 (+1 per spec for extraction, reused across vendors); leveling: 1 per bid |
 | Compliance, 3 vendors (4 calls) | **$0.45, 138 s** total LLM time, about $0.15 / 45 s per vendor (measured 2026-11-26) |
 | Full chain: compliance + leveling, 3 vendors (7 calls) | **$0.66, 201 s** (Alpha, 2026-11-26); **$0.56, 169 s** (Beta, 2026-11-29) |
+| Compliance on real catalogues: 8-page spec + 3 sellers, 38 catalogue pages (4 calls) | **$1.95 to $2.41, 711 to 767 s** (3 runs, 2026-12-07) |
 | Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
 | Equivalent products, 3 candidates (about 9 calls) | estimate about $0.50 and 2 to 3 minutes; plus $0.01 per web search when searching the web. `record_discovery.ps1` measures it |
@@ -596,7 +673,8 @@ per 1,000 searches. Local models cost nothing per run.
 
 ## Data
 
-See [DATA.md](DATA.md). All project documents are synthetic, and vendors are fictional and labelled as such.
+See [DATA.md](DATA.md). The demo projects (Alpha, Beta) are synthetic, and their vendors are fictional and labelled
+as such. The real-document evaluation uses public PDFs that are downloaded and hash-checked, not stored here.
 
 ## Layout
 

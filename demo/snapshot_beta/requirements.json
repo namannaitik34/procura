@@ -1,0 +1,869 @@
+{
+  "specialist": "spec_requirements",
+  "version": "0.1.0",
+  "result": {
+    "spec_doc_id": "263213_engine_generators",
+    "requirements": [
+      {
+        "req_id": "R-1.3.A-1",
+        "section": "1.3.A",
+        "text": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+        "attribute": "Product data with fuel consumption at 25/50/75/100% load",
+        "operator": "present",
+        "value": null,
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.B-1",
+        "section": "1.3.B",
+        "text": "EPA emissions certificate of conformity for the engine.",
+        "attribute": "EPA emissions certificate of conformity",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.3.B",
+          "row": null,
+          "url": null,
+          "quote": "EPA emissions certificate of conformity for the engine.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.C-1",
+        "section": "1.3.C",
+        "text": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+        "attribute": "Sound data per ISO 8528-10 at 7 m",
+        "operator": "present",
+        "value": "7 m (23 ft)",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.3.C",
+          "row": null,
+          "url": null,
+          "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.3.D-1",
+        "section": "1.3.D",
+        "text": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+        "attribute": "Seismic certificate included in submittal",
+        "operator": "present",
+        "value": null,
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.3.D",
+          "row": null,
+          "url": null,
+          "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.4.A-1",
+        "section": "1.4.A",
+        "text": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+        "attribute": "Warranty duration",
+        "operator": ">=",
+        "value": "5 years or 1,500 operating hours",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.4.A",
+          "row": null,
+          "url": null,
+          "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-1.4.A-2",
+        "section": "1.4.A",
+        "text": "covering parts, labor and travel",
+        "attribute": "Warranty coverage",
+        "operator": "text",
+        "value": "parts, labor and travel",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 1,
+          "section": "1.4.A",
+          "row": null,
+          "url": null,
+          "quote": "covering parts, labor and travel",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-1",
+        "section": "2.1.A",
+        "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+        "attribute": "Standby rating",
+        "operator": ">=",
+        "value": "2,000 kWe",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-2",
+        "section": "2.1.A",
+        "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+        "attribute": "Rated power factor",
+        "operator": "==",
+        "value": "0.8",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-3",
+        "section": "2.1.A",
+        "text": "480Y/277 V",
+        "attribute": "Voltage",
+        "operator": "==",
+        "value": "480Y/277 V",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "480Y/277 V",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-4",
+        "section": "2.1.A",
+        "text": "3-phase",
+        "attribute": "Phase",
+        "operator": "==",
+        "value": "3-phase",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "3-phase",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.A-5",
+        "section": "2.1.A",
+        "text": "1800 rpm",
+        "attribute": "Engine speed",
+        "operator": "==",
+        "value": "1800 rpm",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.A",
+          "row": null,
+          "url": null,
+          "quote": "1800 rpm",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.B-1",
+        "section": "2.1.B",
+        "text": "Engine certified to EPA Tier 2 for emergency stationary use.",
+        "attribute": "EPA emissions tier",
+        "operator": "==",
+        "value": "Tier 2",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.B",
+          "row": null,
+          "url": null,
+          "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.C-1",
+        "section": "2.1.C",
+        "text": "NFPA 110 Type 10, Level 1",
+        "attribute": "NFPA 110 classification",
+        "operator": "==",
+        "value": "Type 10, Level 1",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.C",
+          "row": null,
+          "url": null,
+          "quote": "NFPA 110 Type 10, Level 1",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.C-2",
+        "section": "2.1.C",
+        "text": "start and accept rated load within 10 seconds",
+        "attribute": "Start and load acceptance time",
+        "operator": "<=",
+        "value": "10 seconds",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.C",
+          "row": null,
+          "url": null,
+          "quote": "start and accept rated load within 10 seconds",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.D-1",
+        "section": "2.1.D",
+        "text": "Accept 100 percent of rated load in a single step.",
+        "attribute": "Single-step load acceptance",
+        "operator": ">=",
+        "value": "100 percent",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.D",
+          "row": null,
+          "url": null,
+          "quote": "Accept 100 percent of rated load in a single step.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.1.E-1",
+        "section": "2.1.E",
+        "text": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+        "attribute": "Steady-state voltage regulation",
+        "operator": "<=",
+        "value": "plus or minus 0.5 percent",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.1.E",
+          "row": null,
+          "url": null,
+          "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.A-1",
+        "section": "2.2.A",
+        "text": "Insulation class H",
+        "attribute": "Alternator insulation class",
+        "operator": "==",
+        "value": "H",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.2.A",
+          "row": null,
+          "url": null,
+          "quote": "Insulation class H",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.A-2",
+        "section": "2.2.A",
+        "text": "temperature rise not exceeding 105 deg C at the standby rating",
+        "attribute": "Alternator temperature rise",
+        "operator": "<=",
+        "value": "105 deg C",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.2.A",
+          "row": null,
+          "url": null,
+          "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.2.B-1",
+        "section": "2.2.B",
+        "text": "Excitation by permanent magnet generator (PMG).",
+        "attribute": "Excitation type",
+        "operator": "==",
+        "value": "PMG",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.2.B",
+          "row": null,
+          "url": null,
+          "quote": "Excitation by permanent magnet generator (PMG).",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.A-1",
+        "section": "2.3.A",
+        "text": "Sound-attenuated, weather-protective enclosure.",
+        "attribute": "Enclosure type",
+        "operator": "text",
+        "value": "Sound-attenuated, weather-protective",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Sound-attenuated, weather-protective enclosure.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.A-2",
+        "section": "2.3.A",
+        "text": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+        "attribute": "Sound level at 7 m, full load",
+        "operator": "<=",
+        "value": "75 dBA",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.3.A",
+          "row": null,
+          "url": null,
+          "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.B-1",
+        "section": "2.3.B",
+        "text": "Sub-base fuel tank, UL 142 double-wall",
+        "attribute": "Fuel tank listing and construction",
+        "operator": "==",
+        "value": "UL 142 double-wall",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.3.B",
+          "row": null,
+          "url": null,
+          "quote": "Sub-base fuel tank, UL 142 double-wall",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.3.B-2",
+        "section": "2.3.B",
+        "text": "sized for not less than 24 hours of operation at 100 percent load",
+        "attribute": "Fuel tank runtime",
+        "operator": ">=",
+        "value": "24 hours",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 2,
+          "section": "2.3.B",
+          "row": null,
+          "url": null,
+          "quote": "sized for not less than 24 hours of operation at 100 percent load",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.4.A-1",
+        "section": "2.4.A",
+        "text": "Microprocessor controller with Modbus TCP communication to the building management system.",
+        "attribute": "Controller communication protocol",
+        "operator": "==",
+        "value": "Modbus TCP",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "2.4.A",
+          "row": null,
+          "url": null,
+          "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.5.A-1",
+        "section": "2.5.A",
+        "text": "Generator set listed to UL 2200.",
+        "attribute": "Generator set listing",
+        "operator": "==",
+        "value": "UL 2200",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "2.5.A",
+          "row": null,
+          "url": null,
+          "quote": "Generator set listed to UL 2200.",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.6.A-1",
+        "section": "2.6.A",
+        "text": "Generator set and tank certified per ICC-ES AC156",
+        "attribute": "Seismic certification standard",
+        "operator": "==",
+        "value": "ICC-ES AC156",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "2.6.A",
+          "row": null,
+          "url": null,
+          "quote": "Generator set and tank certified per ICC-ES AC156",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-2.6.A-2",
+        "section": "2.6.A",
+        "text": "component importance factor Ip = 1.5",
+        "attribute": "Component importance factor",
+        "operator": "==",
+        "value": "Ip = 1.5",
+        "critical": true,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "2.6.A",
+          "row": null,
+          "url": null,
+          "quote": "component importance factor Ip = 1.5",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-3.1.A-1",
+        "section": "3.1.A",
+        "text": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+        "attribute": "Factory load test duration",
+        "operator": ">=",
+        "value": "4 hours",
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "3.1.A",
+          "row": null,
+          "url": null,
+          "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+          "verified": true
+        }
+      },
+      {
+        "req_id": "R-3.1.A-2",
+        "section": "3.1.A",
+        "text": "with a certified test report",
+        "attribute": "Certified factory test report",
+        "operator": "present",
+        "value": null,
+        "critical": false,
+        "source": {
+          "doc_id": "263213_engine_generators",
+          "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+          "page": 3,
+          "section": "3.1.A",
+          "row": null,
+          "url": null,
+          "quote": "with a certified test report",
+          "verified": true
+        }
+      }
+    ],
+    "rejected": [
+      "2.1.A: requirement quote not found in spec (quote missing or too short to verify); dropped"
+    ]
+  },
+  "sources": [
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "EPA emissions certificate of conformity for the engine.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "covering parts, labor and travel",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "3-phase",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.B",
+      "row": null,
+      "url": null,
+      "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "NFPA 110 Type 10, Level 1",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "start and accept rated load within 10 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.D",
+      "row": null,
+      "url": null,
+      "quote": "Accept 100 percent of rated load in a single step.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.E",
+      "row": null,
+      "url": null,
+      "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "Insulation class H",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Excitation by permanent magnet generator (PMG).",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound-attenuated, weather-protective enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Sub-base fuel tank, UL 142 double-wall",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "sized for not less than 24 hours of operation at 100 percent load",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set listed to UL 2200.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set and tank certified per ICC-ES AC156",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "component importance factor Ip = 1.5",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "with a certified test report",
+      "verified": true
+    }
+  ],
+  "confidence": 0.97,
+  "needs_human": true,
+  "human_review_reasons": [
+    "2.1.A: requirement quote not found in spec (quote missing or too short to verify); dropped"
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 2261,
+    "output_tokens": 3028,
+    "cost_usd": 0.0696,
+    "latency_s": 21.66,
+    "llm_calls": 1,
+    "started_at": "2026-11-29T12:38:39.018985+00:00"
+  }
+}

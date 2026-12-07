@@ -1,0 +1,1356 @@
+{
+  "specialist": "bid_leveling",
+  "version": "0.1.0",
+  "result": {
+    "package": "26 32 13 Engine Generators - GEN-B1, Project Beta",
+    "vendors": [
+      {
+        "vendor_id": "vendor_f_brightwater",
+        "vendor_name": "Brightwater Energy",
+        "base_bid_usd": 1345000.0,
+        "line_items_sum_usd": 1345000.0,
+        "adjustments": [
+          {
+            "kind": "compliance_cure",
+            "description": "4-hour factory load test in lieu of standard 2-hour test (cures R-3.1.A-1)",
+            "amount_usd": 7800.0,
+            "basis": "bidder's own alternate price",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- 4-hour factory load test in lieu of standard 2-hour test: add $7,800",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "adjusted_total_usd": 1352800.0,
+        "unpriced_gaps": [
+          "cure for R-2.4.A-1: Modbus TCP gateway for the controller, unpriced (price on request) (bidder gave no price)"
+        ],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "2,000 kWe diesel generator set with enclosure and sub-base tank per spec 26 32 13 (base equipment)",
+            "status": "included",
+            "bid_amount_usd": 1228000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 1 | BW-2.0S generator set, enclosure, UL 142 sub-base tank | $1,228,000 |",
+                "verified": true
+              }
+            ],
+            "note": "Generator set with enclosure and UL 142 sub-base tank priced. Known deviations apply: sound data basis, BACnet/IP controller protocol, 2-hour factory test."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded",
+            "status": "included",
+            "bid_amount_usd": 21000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 2 | Freight to site, offloaded | $21,000 |",
+                "verified": true
+              }
+            ],
+            "note": "Freight to site and offloading priced."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and commissioning",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 3 | Startup, commissioning and 4-hour on-site load bank test | $34,800 |",
+                "verified": true
+              }
+            ],
+            "note": "Startup and commissioning priced together with the load bank test."
+          },
+          {
+            "scope_id": "S4",
+            "description": "On-site 4-hour load bank test with load bank rental",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 3 | Startup, commissioning and 4-hour on-site load bank test | $34,800 |",
+                "verified": true
+              }
+            ],
+            "note": "4-hour on-site load bank test priced. Load bank rental is not stated separately, but it is implied by the test line."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Owner training",
+            "status": "included",
+            "bid_amount_usd": 5000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 5 | Owner training, 1 day | $5,000 |",
+                "verified": true
+              }
+            ],
+            "note": "Owner training is limited to 1 day."
+          },
+          {
+            "scope_id": "S6",
+            "description": "First fill of diesel fuel",
+            "status": "included",
+            "bid_amount_usd": 11200.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+                "verified": true
+              }
+            ],
+            "note": "First fill of diesel fuel priced."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Seismic certification documentation per spec 2.6",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- Seismic certification documentation per AC156 included.",
+                "verified": true
+              }
+            ],
+            "note": "Seismic certification documentation per AC156 included."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Base bid includes only the standard 2-hour factory test; the 4-hour factory test is an added-cost alternate.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- 4-hour factory load test in lieu of standard 2-hour test: add $7,800",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Modbus TCP controller communication is not in the base bid; it is an unpriced adder.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- Modbus TCP gateway for the controller: available, price on request",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Lead time runs from approved submittals, not from order.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- Lead time 40-44 weeks after approved submittals.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Payment terms require 25% with order and 75% on delivery.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- Payment: 25% with order, 75% on delivery.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "payment_terms",
+            "severity": "medium",
+            "description": "Advance payment required: 25% with order, 75% on delivery",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "- Payment: 25% with order, 75% on delivery.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "non_compliance",
+            "severity": "medium",
+            "description": "deviations cured by priced alternates: R-3.1.A-1",
+            "sources": []
+          }
+        ],
+        "lead_time_weeks": [
+          40.0,
+          44.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_f_brightwater",
+          "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "- Lead time 40-44 weeks after approved submittals.",
+          "verified": true
+        },
+        "validity_days": 60,
+        "compliance_recommendation": "approve_as_noted",
+        "critical_deviations": [],
+        "award_eligibility": "conditional",
+        "eligibility_reason": "deviations cured by priced alternates: R-3.1.A-1",
+        "rank": 1
+      },
+      {
+        "vendor_id": "vendor_d_harrowgate",
+        "vendor_name": "Harrowgate Power Ltd.",
+        "base_bid_usd": 1412000.0,
+        "line_items_sum_usd": 1412000.0,
+        "adjustments": [
+          {
+            "kind": "scope_gap",
+            "description": "S6 First fill of diesel fuel (by_others)",
+            "amount_usd": 11200.0,
+            "basis": "median of other bidders' prices: Brightwater Energy $11,200",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "First fill of fuel by others.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "compliance_cure",
+            "description": "Add for alternator with 105 deg C temperature rise in lieu of 125 deg C (cures R-2.2.A-2)",
+            "amount_usd": 16800.0,
+            "basis": "bidder's own alternate price",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "OPTION A: Alternator with 105 deg C temperature rise in lieu of 125 deg C ... add $16,800",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "adjusted_total_usd": 1440000.0,
+        "unpriced_gaps": [],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "2,000 kWe diesel generator set with enclosure and sub-base tank per spec 26 32 13 (base equipment)",
+            "status": "included",
+            "bid_amount_usd": 1286500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "HG-2000D generator set, enclosure, 26 hr sub-base tank",
+                "verified": true
+              }
+            ],
+            "note": "Priced line 1; base alternator is 125 deg C rise (deviation R-2.2.A-2), cured only by Option A."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded",
+            "status": "included",
+            "bid_amount_usd": 24000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Freight to jobsite, offloading included",
+                "verified": true
+              }
+            ],
+            "note": "Priced line 2, offloading included."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and commissioning",
+            "status": "included",
+            "bid_amount_usd": 18000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Startup and commissioning",
+                "verified": true
+              }
+            ],
+            "note": "Priced line 3; factory authorization not explicitly stated."
+          },
+          {
+            "scope_id": "S4",
+            "description": "On-site 4-hour load bank test with load bank rental",
+            "status": "included",
+            "bid_amount_usd": 9500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "On-site load bank test, 4 hours, load bank included",
+                "verified": true
+              }
+            ],
+            "note": "Priced line 4, load bank included."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Owner training",
+            "status": "included",
+            "bid_amount_usd": 4000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Owner training, 1 day",
+                "verified": true
+              }
+            ],
+            "note": "Priced line 5, 1 day."
+          },
+          {
+            "scope_id": "S6",
+            "description": "First fill of diesel fuel",
+            "status": "by_others",
+            "bid_amount_usd": null,
+            "adjustment_usd": 11200.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Brightwater Energy $11,200",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "First fill of fuel by others.",
+                "verified": true
+              }
+            ],
+            "note": "First fill of fuel is by others."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Seismic certification documentation per spec 2.6",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Seismic certification documentation included.",
+                "verified": true
+              }
+            ],
+            "note": "Stated included in terms; not separately priced."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Excludes fuel polishing.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Excludes fuel polishing, permits and utility fees.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Excludes permits.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Excludes fuel polishing, permits and utility fees.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Excludes utility fees.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Excludes fuel polishing, permits and utility fees.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "short_validity",
+            "severity": "medium",
+            "description": "Bid valid only 30 days",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Quotation valid 30 days.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "non_compliance",
+            "severity": "medium",
+            "description": "deviations cured by priced alternates: R-2.2.A-2",
+            "sources": []
+          }
+        ],
+        "lead_time_weeks": [
+          50.0,
+          54.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_d_harrowgate",
+          "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "Delivery: 50-54 weeks after receipt of order.",
+          "verified": true
+        },
+        "validity_days": 30,
+        "compliance_recommendation": "revise_and_resubmit",
+        "critical_deviations": [
+          "R-2.2.A-2"
+        ],
+        "award_eligibility": "conditional",
+        "eligibility_reason": "deviations cured by priced alternates: R-2.2.A-2",
+        "rank": 2
+      },
+      {
+        "vendor_id": "vendor_e_kestrel",
+        "vendor_name": "Kestrel Generator Systems",
+        "base_bid_usd": 1171000.0,
+        "line_items_sum_usd": 1171000.0,
+        "adjustments": [
+          {
+            "kind": "scope_gap",
+            "description": "S2 Freight to jobsite, delivered and offloaded (excluded)",
+            "amount_usd": 22500.0,
+            "basis": "median of other bidders' prices: Harrowgate Power Ltd. $24,000, Brightwater Energy $21,000",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Pricing is FOB factory; freight is not included.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "2  Freight to jobsite, offloading included ....................... $24,000",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 2 | Freight to site, offloaded | $21,000 |",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S4 On-site 4-hour load bank test with load bank rental (by_others)",
+            "amount_usd": 9500.0,
+            "basis": "median of other bidders' prices: Harrowgate Power Ltd. $9,500",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Load bank testing by others.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_d_harrowgate",
+                "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "4  On-site load bank test, 4 hours, load bank included ........... $9,500",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "scope_gap",
+            "description": "S6 First fill of diesel fuel (by_others)",
+            "amount_usd": 11200.0,
+            "basis": "median of other bidders' prices: Brightwater Energy $11,200",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "First fill of fuel by others.",
+                "verified": true
+              },
+              {
+                "doc_id": "bid_vendor_f_brightwater",
+                "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "compliance_cure",
+            "description": "24-hour sub-base tank in lieu of 18-hour tank (cures R-2.3.B-2)",
+            "amount_usd": 38500.0,
+            "basis": "bidder's own alternate price",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "24-hour sub-base tank in lieu of 18-hour: add $38,500",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "compliance_cure",
+            "description": "Extended comprehensive warranty to 5 years / 1,500 hours (parts, labor and travel coverage not explicitly stated) (cures R-1.4.A-1)",
+            "amount_usd": 62000.0,
+            "basis": "bidder's own alternate price",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Extended comprehensive warranty to 5 years / 1,500 hours: add $62,000",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "adjusted_total_usd": 1314700.0,
+        "unpriced_gaps": [],
+        "lines": [
+          {
+            "scope_id": "S1",
+            "description": "2,000 kWe diesel generator set with enclosure and sub-base tank per spec 26 32 13 (base equipment)",
+            "status": "clarified",
+            "bid_amount_usd": 1151500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "the generator set with enclosure and 18-hour sub-base tank at $1,151,500",
+                "verified": true
+              }
+            ],
+            "note": "Offered unit is the KGS-1750 (1,750 kWe standby, below 2,000 kWe spec) with an 18-hour tank instead of 24-hour; multiple known technical deviations."
+          },
+          {
+            "scope_id": "S2",
+            "description": "Freight to jobsite, delivered and offloaded",
+            "status": "excluded",
+            "bid_amount_usd": null,
+            "adjustment_usd": 22500.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Harrowgate Power Ltd. $24,000, Brightwater Energy $21,000",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Pricing is FOB factory; freight is not included.",
+                "verified": true
+              }
+            ],
+            "note": "FOB factory; freight to jobsite and offloading not included."
+          },
+          {
+            "scope_id": "S3",
+            "description": "Factory-authorized startup and commissioning",
+            "status": "included",
+            "bid_amount_usd": 16500.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "commissioning (3 days) at $16,500",
+                "verified": true
+              }
+            ],
+            "note": "Startup and commissioning, 3 days, priced in base."
+          },
+          {
+            "scope_id": "S4",
+            "description": "On-site 4-hour load bank test with load bank rental",
+            "status": "by_others",
+            "bid_amount_usd": null,
+            "adjustment_usd": 9500.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Harrowgate Power Ltd. $9,500",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Load bank testing by others.",
+                "verified": true
+              }
+            ],
+            "note": "Load bank test and rental by others."
+          },
+          {
+            "scope_id": "S5",
+            "description": "Owner training",
+            "status": "included",
+            "bid_amount_usd": 3000.0,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "one owner training session at $3,000",
+                "verified": true
+              }
+            ],
+            "note": "One training session only."
+          },
+          {
+            "scope_id": "S6",
+            "description": "First fill of diesel fuel",
+            "status": "by_others",
+            "bid_amount_usd": null,
+            "adjustment_usd": 11200.0,
+            "plug_method": "other_bidders",
+            "plug_basis": "median of other bidders' prices: Brightwater Energy $11,200",
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "First fill of fuel by others.",
+                "verified": true
+              }
+            ],
+            "note": "First fill of diesel by others."
+          },
+          {
+            "scope_id": "S7",
+            "description": "Seismic certification documentation per spec 2.6",
+            "status": "included",
+            "bid_amount_usd": null,
+            "adjustment_usd": 0.0,
+            "plug_method": "none",
+            "plug_basis": null,
+            "evidence": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 1,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Seismic certification documentation is included.",
+                "verified": true
+              }
+            ],
+            "note": "Stated as included, but known deviations show the submittal lists the certificate as 'available upon request' and omits Ip = 1.5; confirm."
+          }
+        ],
+        "risks": [
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Price subject to engine manufacturer's surcharge at time of shipment (open-ended escalation).",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Pricing is subject to the engine manufacturer's surcharge in effect at time of shipment.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "hidden_exclusion",
+            "severity": "medium",
+            "description": "Exclusion outside the leveling checklist: Lead time clock starts only after submittal approval.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Lead time 36-40 weeks after approval of submittals.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "escalation",
+            "severity": "high",
+            "description": "Price can change after award: Price subject to engine manufacturer's surcharge in effect at time of shipment. Adjusted total excludes this exposure.",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Pricing is subject to the engine manufacturer's surcharge in effect at time of shipment.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "payment_terms",
+            "severity": "medium",
+            "description": "Advance payment required: 30% with order, 70% net 30 after delivery",
+            "sources": [
+              {
+                "doc_id": "bid_vendor_e_kestrel",
+                "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+                "page": 2,
+                "section": null,
+                "row": null,
+                "url": null,
+                "quote": "Terms: 30% with order, 70% net 30 after delivery.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "kind": "non_compliance",
+            "severity": "high",
+            "description": "uncured critical deviations: Seismic certificate included in submittal deviates (Available upon request) [spec 1.3.D]; Standby rating deviates (1,750 kWe standby) [spec 2.1.A]; Alternator temperature rise deviates (125 deg C) [spec 2.2.A]; Excitation type deviates (AREP auxiliary winding) [spec 2.2.B]; Component importance factor missing (not stated) [spec 2.6.A]",
+            "sources": []
+          }
+        ],
+        "lead_time_weeks": [
+          36.0,
+          40.0
+        ],
+        "lead_time_source": {
+          "doc_id": "bid_vendor_e_kestrel",
+          "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+          "page": 2,
+          "section": null,
+          "row": null,
+          "url": null,
+          "quote": "Lead time 36-40 weeks after approval of submittals.",
+          "verified": true
+        },
+        "validity_days": 45,
+        "compliance_recommendation": "revise_and_resubmit",
+        "critical_deviations": [
+          "R-1.3.D-1",
+          "R-2.1.A-1",
+          "R-2.2.A-2",
+          "R-2.2.B-1",
+          "R-2.3.B-2",
+          "R-2.6.A-2"
+        ],
+        "award_eligibility": "ineligible",
+        "eligibility_reason": "uncured critical deviations: Seismic certificate included in submittal deviates (Available upon request) [spec 1.3.D]; Standby rating deviates (1,750 kWe standby) [spec 2.1.A]; Alternator temperature rise deviates (125 deg C) [spec 2.2.A]; Excitation type deviates (AREP auxiliary winding) [spec 2.2.B]; Component importance factor missing (not stated) [spec 2.6.A]",
+        "rank": 3
+      }
+    ],
+    "recommended_vendor_id": "vendor_f_brightwater",
+    "runner_up_vendor_id": "vendor_d_harrowgate",
+    "award_reasons": [
+      "Brightwater Energy has the lowest leveled total of the technically acceptable bids: $1,352,800 (base $1,345,000 + $7,800 adjustments).",
+      "Award is CONDITIONAL: deviations cured by priced alternates: R-3.1.A-1.",
+      "Unpriced items to settle before award: cure for R-2.4.A-1: Modbus TCP gateway for the controller, unpriced (price on request) (bidder gave no price).",
+      "Runner-up Harrowgate Power Ltd. at $1,440,000 (+$87,200, conditional).",
+      "Quoted lead time 40-44 weeks; check against the need-by date with the delivery-risk specialist.",
+      "Kestrel Generator Systems excluded although its base bid is the lowest: uncured critical deviations: Seismic certificate included in submittal deviates (Available upon request) [spec 1.3.D]; Standby rating deviates (1,750 kWe standby) [spec 2.1.A]; Alternator temperature rise deviates (125 deg C) [spec 2.2.A]; Excitation type deviates (AREP auxiliary winding) [spec 2.2.B]; Component importance factor missing (not stated) [spec 2.6.A]."
+    ],
+    "spread_usd": 87200.0
+  },
+  "sources": [
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "TOTAL, ITEMS 1-6 ................................................ $1,412,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "1  HG-2000D generator set, enclosure, 26 hr sub-base tank ......... $1,286,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2  Freight to jobsite, offloading included ....................... $24,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "3  Startup and commissioning ..................................... $18,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "4  On-site load bank test, 4 hours, load bank included ........... $9,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "5  Owner training, 1 day ......................................... $4,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "6  Extended warranty to 5 years / 1,500 hours comprehensive ...... $70,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "First fill of fuel by others.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "OPTION A: Alternator with 105 deg C temperature rise in lieu of 125 deg C ... add $16,800",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "total of $1,171,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "the generator set with enclosure and 18-hour sub-base tank at $1,151,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "commissioning (3 days) at $16,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "one owner training session at $3,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Pricing is FOB factory; freight is not included.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2  Freight to jobsite, offloading included ....................... $24,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 2 | Freight to site, offloaded | $21,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Load bank testing by others.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_d_harrowgate",
+      "doc_title": "HARROWGATE POWER LTD. - QUOTATION HPQ-90412 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "4  On-site load bank test, 4 hours, load bank included ........... $9,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "First fill of fuel by others.",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "24-hour sub-base tank in lieu of 18-hour: add $38,500",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Proposal KGS-P-2207 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Extended comprehensive warranty to 5 years / 1,500 hours: add $62,000",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "**Bid total: $1,345,000**",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 1 | BW-2.0S generator set, enclosure, UL 142 sub-base tank | $1,228,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 2 | Freight to site, offloaded | $21,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 3 | Startup, commissioning and 4-hour on-site load bank test | $34,800 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 4 | First fill of diesel fuel | $11,200 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 5 | Owner training, 1 day | $5,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "| 6 | Extended 5-year comprehensive warranty | $45,000 |",
+      "verified": true
+    },
+    {
+      "doc_id": "bid_vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Bid BWE-Q-6631 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "- 4-hour factory load test in lieu of standard 2-hour test: add $7,800",
+      "verified": true
+    }
+  ],
+  "confidence": 0.85,
+  "needs_human": true,
+  "human_review_reasons": [
+    "Award recommendations commit money; an estimator must sign off.",
+    "Kestrel Generator Systems: price escalation clause, exposure not quantified",
+    "Brightwater Energy: unpriced gaps: cure for R-2.4.A-1: Modbus TCP gateway for the controller, unpriced (price on request) (bidder gave no price)"
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 13493,
+    "output_tokens": 7032,
+    "cost_usd": 0.1946,
+    "latency_s": 54.63,
+    "llm_calls": 3,
+    "started_at": "2026-11-29T12:41:23.752884+00:00"
+  }
+}

@@ -7,3 +7,6 @@ runs/
 .env
 uploads/
 video/out/
+
+# Real public PDFs: fetched by eval/fetch_real_docs.py, not redistributed
+data/real/raw/

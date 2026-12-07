@@ -1,0 +1,46 @@
+{
+  "name": "Project Beta - Edge Data Center",
+  "short": "Beta · Generators",
+  "note": "Held-out test project: the prompts never saw it",
+  "package": "Engine generators GEN-B1 - spec 26 32 13",
+  "leveling_tag": "GEN-B1",
+  "as_of": "2026-11-29",
+  "spec": "data/project_beta/spec/263213_engine_generators.md",
+  "checklist": "data/project_beta/bids/scope_checklist.json",
+  "schedule": "data/project_beta/schedule.csv",
+  "procurement_log": "data/project_beta/procurement_log.csv",
+  "vendors": [
+    {
+      "vendor_id": "vendor_d_harrowgate",
+      "name": "Harrowgate Power Ltd.",
+      "submittal": "data/project_beta/submittals/vendor_d_harrowgate.md",
+      "bid": "data/project_beta/bids/bid_vendor_d_harrowgate.md",
+      "prequal": "data/project_beta/prequal/prequal_vendor_d_harrowgate.md"
+    },
+    {
+      "vendor_id": "vendor_e_kestrel",
+      "name": "Kestrel Generator Systems",
+      "submittal": "data/project_beta/submittals/vendor_e_kestrel.md",
+      "bid": "data/project_beta/bids/bid_vendor_e_kestrel.md",
+      "prequal": "data/project_beta/prequal/prequal_vendor_e_kestrel.md"
+    },
+    {
+      "vendor_id": "vendor_f_brightwater",
+      "name": "Brightwater Energy",
+      "submittal": "data/project_beta/submittals/vendor_f_brightwater.md",
+      "bid": "data/project_beta/bids/bid_vendor_f_brightwater.md",
+      "prequal": "data/project_beta/prequal/prequal_vendor_f_brightwater.md"
+    }
+  ],
+  "snapshot": {
+    "dir": "demo/snapshot_beta",
+    "label": "Recorded run - Claude Opus 5.5, 2026-11-29"
+  },
+  "prequal_required_through": "2028-03-31",
+  "discovery": {
+    "item": "Diesel engine generator set, 2,000 kWe standby, 480Y/277 V",
+    "trade": "Diesel generator set manufacturers and dealers",
+    "region": "",
+    "must_have": []
+  }
+}

@@ -1,6 +1,7 @@
 # Data
 
-No confidential client data is used. Everything in `data/` was written by the team for this project.
+No confidential client data is used. Everything in `data/` was written by the team for this project, except the
+real public documents listed in `data/real/sources.json` (see the last section), which are downloaded, not stored.
 
 ## Project Alpha (development set)
 
@@ -76,6 +77,8 @@ use different units (kWe, MW, kVA, dBA, deg C, hours, gallons).
 | `bids/bid_vendor_d_harrowgate.md` | First fill of fuel by others, hidden exclusions (fuel polishing, permits), 30-day validity, priced cure for the alternator |
 | `bids/bid_vendor_e_kestrel.md` | Lowest bid, written as prose. FOB factory, load bank and fuel by others, engine surcharge clause, 30% with order |
 | `bids/bid_vendor_f_brightwater.md` | Startup and load bank priced as one combined line (not a clean unit price), unpriced Modbus adder |
+| `schedule.csv`, `procurement_log.csv` | Added 2026-12-07 for the demo's delivery-risk tab. Generators (GEN-B1) have zero float and an award still pending, so they are the item most likely late; the transformer, switchboard and UPS have fictional placed orders. Not part of the frozen held-out score. |
+| `prequal/prequal_vendor_*.md` | Added 2026-12-07 for the demo's pre-qualification tab. **Fictional** company papers. Traps: Harrowgate's $1,250,000 single-project bonding is below its $1,440,000 leveled bid; Kestrel has $1,000,000 liability cover, TRIR 3.4, an EMR of 0.95 on its form but 1.08 in its carrier letter, insurance ending 12/31/2027 and financials "available upon request"; Brightwater passes. Not part of the frozen held-out score. |
 
 **How it was kept honest:**
 - Written on 2026-11-29, after the Alpha results, by the same author as the prompts. A set written by a teammate who
@@ -90,3 +93,26 @@ use different units (kWe, MW, kVA, dBA, deg C, hours, gallons).
   model extracted "75 dBA" without the distance). The unexpected failure was the dot-leader price list in
   Harrowgate's bid. Both were fixed afterwards, with regression tests in `tests/test_beta_regressions.py`. The
   first-run numbers stay in the README as the held-out result.
+
+## Real public documents (`data/real/`)
+
+Used only for evaluation. The PDFs belong to their owners and are **not stored in this repository**:
+`data/real/sources.json` lists each document's public link, page count and SHA-256, and `python
+eval/fetch_real_docs.py` downloads them into `data/real/raw/` (git-ignored) and refuses a file whose hash changed.
+Fetched 2026-12-07.
+
+| Set | Role | Spec | Seller documents |
+|---|---|---|---|
+| `real_swbd` | Practice: run, fixed, re-run; every run reported | University of Houston 26 24 13 Low Voltage Switchboards | Eaton Pow-R-Line C consulting guide (distributor-hosted copy; Eaton's own server refused automated download), Siemens Canada catalogue section 11, Square D QED brochure (distributor-hosted copy) |
+| `real_gen` | Blind: to be scored once, code frozen first | Chicago Public Schools 26 32 13 Engine Generators (2025) | Cummins Centum QSK38, Generac SD1500 and Kohler KD2000-F spec sheets, from the makers' own sites |
+
+**Labels.** `eval/gold/real_swbd_compliance.json` was drafted from the PDFs before any run, reviewed by the team, and
+corrected once after run 1 (three paragraphs; the old label, new label and PDF evidence are kept in the file under
+`_label_review`). Its rules: *complies* when the pages state it as standard; *deviates* when they contradict it;
+*missing* when they say nothing; *needs review* when it is only an option, partly stated, or depends on the
+drawings. The blind set's labels are still to be written, by a person who has not seen any run on it.
+
+**Known limits.** A catalogue is not a project submittal: it describes a product line and its options, so many
+requirements can only be "needs review" or "missing". The Square D brochure's last page (a distributor's contact
+page) is left out with a page range. The labels were drafted by the same team that wrote the prompts.
+

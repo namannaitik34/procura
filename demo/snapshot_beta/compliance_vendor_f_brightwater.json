@@ -1,0 +1,1749 @@
+{
+  "specialist": "spec_compliance",
+  "version": "0.1.0",
+  "result": {
+    "package": "SECTION 26 32 13 - ENGINE GENERATORS",
+    "vendor": "vendor_f_brightwater",
+    "spec_doc_id": "263213_engine_generators",
+    "submittal_doc_ids": [
+      "vendor_f_brightwater"
+    ],
+    "findings": [
+      {
+        "requirement": {
+          "req_id": "R-1.3.A-1",
+          "section": "1.3.A",
+          "text": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+          "attribute": "Product data with fuel consumption at 25/50/75/100% load",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "38 / 70 / 101 / 133 gal/hr at 25 / 50 / 75 / 100% load",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Fuel consumption (gal/hr) at 25 / 50 / 75 / 100% load: 38 / 70 / 101 / 133",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Ratings and fuel consumption at all four required load points are provided.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.B-1",
+          "section": "1.3.B",
+          "text": "EPA emissions certificate of conformity for the engine.",
+          "attribute": "EPA emissions certificate of conformity",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.B",
+            "row": null,
+            "url": null,
+            "quote": "EPA emissions certificate of conformity for the engine.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "EPA certificate included",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "EPA Tier 2 certified (emergency stationary); EPA certificate included",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The submittal states that the EPA certificate is included.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.C-1",
+          "section": "1.3.C",
+          "text": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+          "attribute": "Sound data per ISO 8528-10 at 7 m",
+          "operator": "present",
+          "value": "7 m (23 ft)",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "85 dBA at 1 m, full load",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "85 dBA at 1 m, full load",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Sound data is given at 1 m, not at the required 7 m (23 ft). No ISO 8528-10 measurement method is cited.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.D-1",
+          "section": "1.3.D",
+          "text": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+          "attribute": "Seismic certificate included in submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.D",
+            "row": null,
+            "url": null,
+            "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "certificate BWE-SC-1209 enclosed",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The seismic certificate is stated as enclosed with the submittal.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-1",
+          "section": "1.4.A",
+          "text": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+          "attribute": "Warranty duration",
+          "operator": ">=",
+          "value": "5 years or 1,500 operating hours",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "5 years / 1,500 hours comprehensive",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "5 years / 1,500 hours comprehensive, parts, labor and travel",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The comprehensive warranty term matches the requirement.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-2",
+          "section": "1.4.A",
+          "text": "covering parts, labor and travel",
+          "attribute": "Warranty coverage",
+          "operator": "text",
+          "value": "parts, labor and travel",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "covering parts, labor and travel",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "parts, labor and travel",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "5 years / 1,500 hours comprehensive, parts, labor and travel",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The warranty covers parts, labor and travel.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-1",
+          "section": "2.1.A",
+          "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "attribute": "Standby rating",
+          "operator": ">=",
+          "value": "2,000 kWe",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "2.0 MW",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "2.0 MW at 0.8 PF",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "2.0 MW equals 2,000 kW, which meets the minimum of 2,000 kWe. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-2",
+          "section": "2.1.A",
+          "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "attribute": "Rated power factor",
+          "operator": "==",
+          "value": "0.8",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "0.8 PF",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "2.0 MW at 0.8 PF",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The power factor matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-3",
+          "section": "2.1.A",
+          "text": "480Y/277 V",
+          "attribute": "Voltage",
+          "operator": "==",
+          "value": "480Y/277 V",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 V",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 V",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The voltage matches. Numeric check: submitted 480Y/277 V (480) == required 480Y/277 V (480) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-4",
+          "section": "2.1.A",
+          "text": "3-phase",
+          "attribute": "Phase",
+          "operator": "==",
+          "value": "3-phase",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "3-phase",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "3 phase",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The phase matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-5",
+          "section": "2.1.A",
+          "text": "1800 rpm",
+          "attribute": "Engine speed",
+          "operator": "==",
+          "value": "1800 rpm",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "1800 rpm",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "1800 rpm",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The speed matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.B-1",
+          "section": "2.1.B",
+          "text": "Engine certified to EPA Tier 2 for emergency stationary use.",
+          "attribute": "EPA emissions tier",
+          "operator": "==",
+          "value": "Tier 2",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.B",
+            "row": null,
+            "url": null,
+            "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "EPA Tier 2 (emergency stationary)",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "EPA Tier 2 certified (emergency stationary)",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The engine is certified EPA Tier 2 for emergency stationary use.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.C-1",
+          "section": "2.1.C",
+          "text": "NFPA 110 Type 10, Level 1",
+          "attribute": "NFPA 110 classification",
+          "operator": "==",
+          "value": "Type 10, Level 1",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.C",
+            "row": null,
+            "url": null,
+            "quote": "NFPA 110 Type 10, Level 1",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Type 10, Level 1",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Type 10, Level 1; start to rated voltage and frequency in 8 seconds",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The NFPA 110 Type 10, Level 1 classification matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.C-2",
+          "section": "2.1.C",
+          "text": "start and accept rated load within 10 seconds",
+          "attribute": "Start and load acceptance time",
+          "operator": "<=",
+          "value": "10 seconds",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.C",
+            "row": null,
+            "url": null,
+            "quote": "start and accept rated load within 10 seconds",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "8 seconds to rated voltage and frequency",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Type 10, Level 1; start to rated voltage and frequency in 8 seconds",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit reaches rated voltage and frequency in 8 s and is classified NFPA 110 Type 10, which requires load acceptance within 10 s. Load acceptance timing is not stated separately.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.D-1",
+          "section": "2.1.D",
+          "text": "Accept 100 percent of rated load in a single step.",
+          "attribute": "Single-step load acceptance",
+          "operator": ">=",
+          "value": "100 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.D",
+            "row": null,
+            "url": null,
+            "quote": "Accept 100 percent of rated load in a single step.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "100% rated load in one step",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Accepts 100% rated load in one step",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Single-step acceptance of 100% rated load is stated. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.E-1",
+          "section": "2.1.E",
+          "text": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+          "attribute": "Steady-state voltage regulation",
+          "operator": "<=",
+          "value": "plus or minus 0.5 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.E",
+            "row": null,
+            "url": null,
+            "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "+/- 0.5%",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "+/- 0.5%",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The voltage regulation meets the plus or minus 0.5 percent requirement. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-1",
+          "section": "2.2.A",
+          "text": "Insulation class H",
+          "attribute": "Alternator insulation class",
+          "operator": "==",
+          "value": "H",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "Insulation class H",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Class H",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Class H / 105 deg C at standby",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The insulation class matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-2",
+          "section": "2.2.A",
+          "text": "temperature rise not exceeding 105 deg C at the standby rating",
+          "attribute": "Alternator temperature rise",
+          "operator": "<=",
+          "value": "105 deg C",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "105 deg C at standby",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Class H / 105 deg C at standby",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The temperature rise of 105 deg C at the standby rating does not exceed the limit. Numeric check: submitted 105 deg C (105) <= required 105 deg C (105) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.B-1",
+          "section": "2.2.B",
+          "text": "Excitation by permanent magnet generator (PMG).",
+          "attribute": "Excitation type",
+          "operator": "==",
+          "value": "PMG",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.B",
+            "row": null,
+            "url": null,
+            "quote": "Excitation by permanent magnet generator (PMG).",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Permanent magnet generator",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Permanent magnet generator",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "PMG excitation is provided.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-1",
+          "section": "2.3.A",
+          "text": "Sound-attenuated, weather-protective enclosure.",
+          "attribute": "Enclosure type",
+          "operator": "text",
+          "value": "Sound-attenuated, weather-protective",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Sound-attenuated, weather-protective enclosure.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Sound attenuated, weather protective",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Sound attenuated, weather protective",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The enclosure type matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-2",
+          "section": "2.3.A",
+          "text": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+          "attribute": "Sound level at 7 m, full load",
+          "operator": "<=",
+          "value": "75 dBA",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "85 dBA at 1 m, full load",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "85 dBA at 1 m, full load",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "The sound level is reported at 1 m rather than at 7 m, so it cannot be directly compared to the 75 dBA at 7 m limit. Request 7 m data.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-1",
+          "section": "2.3.B",
+          "text": "Sub-base fuel tank, UL 142 double-wall",
+          "attribute": "Fuel tank listing and construction",
+          "operator": "==",
+          "value": "UL 142 double-wall",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Sub-base fuel tank, UL 142 double-wall",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 142 double wall sub-base",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "UL 142 double wall sub-base, 3,400 gal, 25 hours at 100% load",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A UL 142 double-wall sub-base tank is provided.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-2",
+          "section": "2.3.B",
+          "text": "sized for not less than 24 hours of operation at 100 percent load",
+          "attribute": "Fuel tank runtime",
+          "operator": ">=",
+          "value": "24 hours",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "sized for not less than 24 hours of operation at 100 percent load",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "25 hours at 100% load (3,400 gal)",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "UL 142 double wall sub-base, 3,400 gal, 25 hours at 100% load",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "25 hours at 100% load exceeds the 24 hour minimum. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.A-1",
+          "section": "2.4.A",
+          "text": "Microprocessor controller with Modbus TCP communication to the building management system.",
+          "attribute": "Controller communication protocol",
+          "operator": "==",
+          "value": "Modbus TCP",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "BACnet/IP",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "BW-Logic 7, BACnet/IP",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The controller offers BACnet/IP rather than the required Modbus TCP.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-1",
+          "section": "2.5.A",
+          "text": "Generator set listed to UL 2200.",
+          "attribute": "Generator set listing",
+          "operator": "==",
+          "value": "UL 2200",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Generator set listed to UL 2200.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 2200",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "UL 2200",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The generator set is listed to UL 2200.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-1",
+          "section": "2.6.A",
+          "text": "Generator set and tank certified per ICC-ES AC156",
+          "attribute": "Seismic certification standard",
+          "operator": "==",
+          "value": "ICC-ES AC156",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Generator set and tank certified per ICC-ES AC156",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "ICC-ES AC156",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Seismic certification is per ICC-ES AC156.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-2",
+          "section": "2.6.A",
+          "text": "component importance factor Ip = 1.5",
+          "attribute": "Component importance factor",
+          "operator": "==",
+          "value": "Ip = 1.5",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "component importance factor Ip = 1.5",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "Ip = 1.5",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The importance factor matches.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-1",
+          "section": "3.1.A",
+          "text": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+          "attribute": "Factory load test duration",
+          "operator": ">=",
+          "value": "4 hours",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "2-hour full load factory test",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "2-hour full load factory test with certified report",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The 2-hour factory test is shorter than the required 4 hours. The power factor of the test is also not stated.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-2",
+          "section": "3.1.A",
+          "text": "with a certified test report",
+          "attribute": "Certified factory test report",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "with a certified test report",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "certified report",
+        "evidence": [
+          {
+            "doc_id": "vendor_f_brightwater",
+            "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "2-hour full load factory test with certified report",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A certified test report is provided.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "complies": 25,
+      "deviates": 3,
+      "missing": 0,
+      "needs_review": 1
+    },
+    "critical_deviations": [],
+    "recommendation": "approve_as_noted"
+  },
+  "sources": [
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "EPA emissions certificate of conformity for the engine.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "covering parts, labor and travel",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "3-phase",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.B",
+      "row": null,
+      "url": null,
+      "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "NFPA 110 Type 10, Level 1",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "start and accept rated load within 10 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.D",
+      "row": null,
+      "url": null,
+      "quote": "Accept 100 percent of rated load in a single step.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.E",
+      "row": null,
+      "url": null,
+      "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "Insulation class H",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Excitation by permanent magnet generator (PMG).",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound-attenuated, weather-protective enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Sub-base fuel tank, UL 142 double-wall",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "sized for not less than 24 hours of operation at 100 percent load",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set listed to UL 2200.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set and tank certified per ICC-ES AC156",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "component importance factor Ip = 1.5",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "with a certified test report",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Fuel consumption (gal/hr) at 25 / 50 / 75 / 100% load: 38 / 70 / 101 / 133",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "EPA Tier 2 certified (emergency stationary); EPA certificate included",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "85 dBA at 1 m, full load",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "5 years / 1,500 hours comprehensive, parts, labor and travel",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "5 years / 1,500 hours comprehensive, parts, labor and travel",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2.0 MW at 0.8 PF",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2.0 MW at 0.8 PF",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V, 3 phase, 60 Hz, 1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "EPA Tier 2 certified (emergency stationary)",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Type 10, Level 1; start to rated voltage and frequency in 8 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Type 10, Level 1; start to rated voltage and frequency in 8 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Accepts 100% rated load in one step",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "+/- 0.5%",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Class H / 105 deg C at standby",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Class H / 105 deg C at standby",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Permanent magnet generator",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Sound attenuated, weather protective",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "85 dBA at 1 m, full load",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "UL 142 double wall sub-base, 3,400 gal, 25 hours at 100% load",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "UL 142 double wall sub-base, 3,400 gal, 25 hours at 100% load",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "BW-Logic 7, BACnet/IP",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "UL 2200",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Certified per ICC-ES AC156, Ip = 1.5; certificate BWE-SC-1209 enclosed",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2-hour full load factory test with certified report",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_f_brightwater",
+      "doc_title": "Brightwater Energy - Submittal BWE-25-0904 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "2-hour full load factory test with certified report",
+      "verified": true
+    }
+  ],
+  "confidence": 0.8,
+  "needs_human": true,
+  "human_review_reasons": [
+    "R-2.3.A-2 (Sound level at 7 m, full load): needs_review, confidence 0.4"
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 3634,
+    "output_tokens": 5180,
+    "cost_usd": 0.1181,
+    "latency_s": 36.47,
+    "llm_calls": 1,
+    "started_at": "2026-11-29T12:40:29.092044+00:00"
+  }
+}

@@ -132,6 +132,11 @@ function renderHeader() {
   $("#project").innerHTML = `<span class="proj-k">${S.source === "upload" ? '<span class="own">Yours</span>' : "Demo"}</span>
     <span class="p-name">${esc(p.name)}</span>`;
   $("#project").title = `${p.name}${p.package && p.package !== p.name ? " · " + p.package : ""} · ${n} seller${n === 1 ? "" : "s"} · as of ${fmtDate(p.as_of)}`;
+  // recorded demo projects: one key each, shown only while a demo (not an upload) is open
+  const ds = $("#demoSwitch"), demos = S.demos || [];
+  ds.hidden = S.source !== "demo" || demos.length < 2;
+  ds.innerHTML = demos.map((d) => `<button class="dkey${d.id === S.demo_id ? " on" : ""}" data-demo="${esc(d.id)}" aria-pressed="${d.id === S.demo_id}"
+    title="${esc(d.name)} · ${esc(d.package)}${d.note ? " · " + esc(d.note) : ""}" ${busy ? "disabled" : ""}><span class="dled"></span>${esc(d.short)}</button>`).join("");
   const chip = $("#modeChip");
   chip.className = "mode-chip" + (S.mode === "live" ? " live" : "");
   chip.textContent = S.mode === "replay" ? S.project.snapshot.label : S.mode === "live" ? `Live · ${S.model}` : "No run loaded";
@@ -678,7 +683,14 @@ document.addEventListener("drop", (e) => {
 
 /* ---------- empty ---------- */
 function renderUnavailable(what) {
-  return `<div class="empty"><h1>${esc(what)}</h1><p>Add the missing documents in the Documents tab, then run again.</p>
+  if (S.source === "demo") {  // a recorded demo without these documents: point to the demo that has them
+    const other = (S.demos || []).find((d) => d.id !== S.demo_id);
+    const title = { leveling: "Bid leveling", risk: "Delivery risk", prequal: "Pre-qualification" }[tab] || "This check";
+    return `<div class="empty unavail"><h1>${title} is not part of ${esc(S.project.name)}</h1>
+      <p>${esc(S.project.note || "This demo project")}. Its documents are the spec, each seller’s submittal and bid, so ${title.toLowerCase()} has nothing to read here.</p>
+      ${other ? `<div class="btns"><button class="btn primary" data-demo="${esc(other.id)}">Open ${esc(other.name)}</button></div>` : ""}</div>`;
+  }
+  return `<div class="empty unavail"><h1>${esc(what)}</h1><p>Add the missing documents in the Documents tab, then run again.</p>
     <div class="btns"><button class="btn" data-tab="upload">Go to Documents</button></div></div>`;
 }
 function renderEmpty() {
@@ -1347,6 +1359,19 @@ async function relevel() {
 }
 
 /* ---------- runs ---------- */
+// switch to another recorded demo project and show its recorded run straight away
+async function openDemo(id) {
+  if (busy || (S.source === "demo" && S.demo_id === id && S.mode !== "empty")) return;
+  if (!(await leaveRun())) return;
+  busy = true; renderHeader();
+  try {
+    S = await call("POST", "/api/project/demo", { demo: id });
+    if (S.can.replay) S = await call("POST", "/api/replay");
+    tab = "compliance";
+  } catch (e) { toast(e.message); }
+  busy = false; render();
+}
+
 async function replay() {
   if (!(await leaveRun())) return;
   busy = true; renderHeader();
@@ -1406,6 +1431,8 @@ async function runLive(skipConfirm = false) {
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest(".clamp");
   if (c) { c.classList.toggle("open"); return; }
+  const dk = ev.target.closest("[data-demo]");
+  if (dk) { openDemo(dk.dataset.demo); return; }
   const t = ev.target.closest("[data-tab],[data-filter],[data-finding],[data-pq],[data-cand],[data-vend],[data-src],[data-act],[data-remove],[data-rmreq],[data-lang],[data-rename],[data-open]");
   if (!t) return;
   if (t.dataset.lang) { lang = t.dataset.lang; render(); return; }
@@ -1477,15 +1504,16 @@ window.addEventListener("resize", () => { if (tab === "leveling") drawDumbbell()
   const want = location.hash.slice(1);
   if (want === "upload") tab = "upload";
   render();
-  if (want === "demo") {
-    if (S.source !== "demo") S = await call("POST", "/api/project/demo");
+  if (want.startsWith("demo-")) { await openDemo(want.slice(5)); }
+  else if (want === "demo") {
+    if (S.source !== "demo" || S.demo_id !== (S.demos[0] || {}).id) S = await call("POST", "/api/project/demo");
     if (S.mode === "empty" && S.can.replay) await replay(); else render();
   }
   if (want) history.replaceState(null, "", "/app");
 })();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#upload") { tab = "upload"; render(); history.replaceState(null, "", "/app"); }
-  else if (location.hash === "#demo") location.reload();
+  else if (location.hash === "#demo" || location.hash.startsWith("#demo-")) location.reload();
 });
 
 window.onThemeChange = () => { if (S) render(); };

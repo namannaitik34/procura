@@ -1,5 +1,8 @@
-# Records the vendor pre-qualification step for the demo project with the real model, so "Load recorded run" shows it.
-# One model call per seller (3 calls, about $0.20). Writes demo/snapshot/prequal_<vendor_id>.json.
+# Records the vendor pre-qualification step for a demo project with the real model, so "Load recorded run" shows it.
+# One model call per seller (3 calls, about $0.20). Writes prequal_<vendor_id>.json into that project's snapshot folder.
+# Usage: .\record_prequal.ps1          (Project Alpha)
+#        .\record_prequal.ps1 beta     (Project Beta)
+param([string]$Project = "alpha")
 # The key is read with a hidden prompt, kept only in this process, and never written to disk.
 
 $ErrorActionPreference = "Stop"
@@ -15,4 +18,4 @@ if (-not $env:ANTHROPIC_API_KEY) {
 $deps = Join-Path $env:USERPROFILE ".procura\deps"
 if (Test-Path $deps) { $env:PYTHONPATH = "$deps;$PSScriptRoot" } else { $env:PYTHONPATH = "$PSScriptRoot" }
 
-python demo/record_prequal.py
+python demo/record_prequal.py $Project

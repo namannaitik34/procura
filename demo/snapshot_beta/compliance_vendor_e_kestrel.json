@@ -1,0 +1,1716 @@
+{
+  "specialist": "spec_compliance",
+  "version": "0.1.0",
+  "result": {
+    "package": "SECTION 26 32 13 - ENGINE GENERATORS",
+    "vendor": "vendor_e_kestrel",
+    "spec_doc_id": "263213_engine_generators",
+    "submittal_doc_ids": [
+      "vendor_e_kestrel"
+    ],
+    "findings": [
+      {
+        "requirement": {
+          "req_id": "R-1.3.A-1",
+          "section": "1.3.A",
+          "text": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+          "attribute": "Product data with fuel consumption at 25/50/75/100% load",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "128 gal/hr at 100% load only",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Fuel consumption at 100% load is 128 gal/hr.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Fuel consumption is given only at 100% load. The 25, 50 and 75 percent load data required by the spec are not provided.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.B-1",
+          "section": "1.3.B",
+          "text": "EPA emissions certificate of conformity for the engine.",
+          "attribute": "EPA emissions certificate of conformity",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.B",
+            "row": null,
+            "url": null,
+            "quote": "EPA emissions certificate of conformity for the engine.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "EPA certificate provided in package",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "the EPA certificate is provided in this package",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The submittal states the EPA certificate is included in the package.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.C-1",
+          "section": "1.3.C",
+          "text": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+          "attribute": "Sound data per ISO 8528-10 at 7 m",
+          "operator": "present",
+          "value": "7 m (23 ft)",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.C",
+            "row": null,
+            "url": null,
+            "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "78 dBA at 7 m (23 ft) per ISO 8528-10",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The weather-protective enclosure is rated 78 dBA at 7 m (23 ft) at full load per ISO 8528-10.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Sound data is provided per ISO 8528-10 at 7 m (23 ft). The level itself is evaluated separately under R-2.3.A-2.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.3.D-1",
+          "section": "1.3.D",
+          "text": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+          "attribute": "Seismic certificate included in submittal",
+          "operator": "present",
+          "value": null,
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.3.D",
+            "row": null,
+            "url": null,
+            "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "Available upon request",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic certification is available upon request.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The spec explicitly states that 'available on request' is not acceptable. The certificate must be included with the submittal.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-1",
+          "section": "1.4.A",
+          "text": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+          "attribute": "Warranty duration",
+          "operator": ">=",
+          "value": "5 years or 1,500 operating hours",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "2 years or 1,000 hours",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Warranty: standard 2 years or 1,000 hours.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The offered warranty of 2 years or 1,000 hours is less than the required 5 years or 1,500 hours.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-1.4.A-2",
+          "section": "1.4.A",
+          "text": "covering parts, labor and travel",
+          "attribute": "Warranty coverage",
+          "operator": "text",
+          "value": "parts, labor and travel",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 1,
+            "section": "1.4.A",
+            "row": null,
+            "url": null,
+            "quote": "covering parts, labor and travel",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "Warranty coverage for parts, labor and travel is not stated.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-1",
+          "section": "2.1.A",
+          "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "attribute": "Standby rating",
+          "operator": ">=",
+          "value": "2,000 kWe",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "1,750 kWe standby",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The 1,750 kWe rating is below the required minimum of 2,000 kWe.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-2",
+          "section": "2.1.A",
+          "text": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+          "attribute": "Rated power factor",
+          "operator": "==",
+          "value": "0.8",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "0.8 power factor",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit is rated at 0.8 power factor as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-3",
+          "section": "2.1.A",
+          "text": "480Y/277 V",
+          "attribute": "Voltage",
+          "operator": "==",
+          "value": "480Y/277 V",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "480Y/277 V",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "480Y/277 V",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "exact",
+        "confidence": 0.95,
+        "explanation": "The voltage matches the requirement. Numeric check: submitted 480Y/277 V (480) == required 480Y/277 V (480) -> pass.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-4",
+          "section": "2.1.A",
+          "text": "3-phase",
+          "attribute": "Phase",
+          "operator": "==",
+          "value": "3-phase",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "3-phase",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "three phase",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit is three phase as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.A-5",
+          "section": "2.1.A",
+          "text": "1800 rpm",
+          "attribute": "Engine speed",
+          "operator": "==",
+          "value": "1800 rpm",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.A",
+            "row": null,
+            "url": null,
+            "quote": "1800 rpm",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "1800 rpm",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The speed of 1800 rpm matches the requirement.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.B-1",
+          "section": "2.1.B",
+          "text": "Engine certified to EPA Tier 2 for emergency stationary use.",
+          "attribute": "EPA emissions tier",
+          "operator": "==",
+          "value": "Tier 2",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.B",
+            "row": null,
+            "url": null,
+            "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "EPA Tier 2",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "EPA Tier 2 certified for emergency stationary applications",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The engine is EPA Tier 2 certified for emergency stationary use.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.C-1",
+          "section": "2.1.C",
+          "text": "NFPA 110 Type 10, Level 1",
+          "attribute": "NFPA 110 classification",
+          "operator": "==",
+          "value": "Type 10, Level 1",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.C",
+            "row": null,
+            "url": null,
+            "quote": "NFPA 110 Type 10, Level 1",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "NFPA 110 Type 10, Level 1",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "meets NFPA 110 Type 10, Level 1",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The submittal states compliance with NFPA 110 Type 10, Level 1.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.C-2",
+          "section": "2.1.C",
+          "text": "start and accept rated load within 10 seconds",
+          "attribute": "Start and load acceptance time",
+          "operator": "<=",
+          "value": "10 seconds",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.C",
+            "row": null,
+            "url": null,
+            "quote": "start and accept rated load within 10 seconds",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "within 10 seconds",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "reaching rated voltage and frequency and accepting load within 10 seconds",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit reaches rated voltage and frequency and accepts load within 10 seconds, as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.D-1",
+          "section": "2.1.D",
+          "text": "Accept 100 percent of rated load in a single step.",
+          "attribute": "Single-step load acceptance",
+          "operator": ">=",
+          "value": "100 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.D",
+            "row": null,
+            "url": null,
+            "quote": "Accept 100 percent of rated load in a single step.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "100% in a single step",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "accept 100% of rated load in a single step.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit accepts 100% of rated load in a single step as required. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.1.E-1",
+          "section": "2.1.E",
+          "text": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+          "attribute": "Steady-state voltage regulation",
+          "operator": "<=",
+          "value": "plus or minus 0.5 percent",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.1.E",
+            "row": null,
+            "url": null,
+            "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "plus or minus 0.5%",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 1,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Steady-state voltage regulation is plus or minus 0.5%.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "Voltage regulation meets the plus or minus 0.5 percent requirement. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-1",
+          "section": "2.2.A",
+          "text": "Insulation class H",
+          "attribute": "Alternator insulation class",
+          "operator": "==",
+          "value": "H",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "Insulation class H",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "class H",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The alternator has class H insulation",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The alternator has Class H insulation as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.A-2",
+          "section": "2.2.A",
+          "text": "temperature rise not exceeding 105 deg C at the standby rating",
+          "attribute": "Alternator temperature rise",
+          "operator": "<=",
+          "value": "105 deg C",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.A",
+            "row": null,
+            "url": null,
+            "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "125 deg C",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "a 125 deg C temperature rise at the standby rating",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 125 deg C temperature rise exceeds the 105 deg C maximum. Numeric check: submitted 125 deg C (125) <= required 105 deg C (105) -> fail.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.2.B-1",
+          "section": "2.2.B",
+          "text": "Excitation by permanent magnet generator (PMG).",
+          "attribute": "Excitation type",
+          "operator": "==",
+          "value": "PMG",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.2.B",
+            "row": null,
+            "url": null,
+            "quote": "Excitation by permanent magnet generator (PMG).",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "AREP auxiliary winding",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Excitation is by AREP",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The unit uses AREP auxiliary winding excitation instead of the specified PMG.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-1",
+          "section": "2.3.A",
+          "text": "Sound-attenuated, weather-protective enclosure.",
+          "attribute": "Enclosure type",
+          "operator": "text",
+          "value": "Sound-attenuated, weather-protective",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Sound-attenuated, weather-protective enclosure.",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "weather-protective enclosure",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The weather-protective enclosure is rated 78 dBA",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "The enclosure is stated as weather-protective, but the submittal does not say it is sound-attenuated.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.A-2",
+          "section": "2.3.A",
+          "text": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+          "attribute": "Sound level at 7 m, full load",
+          "operator": "<=",
+          "value": "75 dBA",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.A",
+            "row": null,
+            "url": null,
+            "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "78 dBA at 7 m (23 ft)",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The weather-protective enclosure is rated 78 dBA at 7 m (23 ft) at full load per ISO 8528-10.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "normalized",
+        "confidence": 0.92,
+        "explanation": "The 78 dBA sound level exceeds the 75 dBA maximum. Numeric check: submitted 78 dBA (78) <= required 75 dBA (75) -> fail.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-1",
+          "section": "2.3.B",
+          "text": "Sub-base fuel tank, UL 142 double-wall",
+          "attribute": "Fuel tank listing and construction",
+          "operator": "==",
+          "value": "UL 142 double-wall",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "Sub-base fuel tank, UL 142 double-wall",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 142 double wall",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The sub-base tank is UL 142 double wall",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The sub-base tank is UL 142 double wall as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.3.B-2",
+          "section": "2.3.B",
+          "text": "sized for not less than 24 hours of operation at 100 percent load",
+          "attribute": "Fuel tank runtime",
+          "operator": ">=",
+          "value": "24 hours",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 2,
+            "section": "2.3.B",
+            "row": null,
+            "url": null,
+            "quote": "sized for not less than 24 hours of operation at 100 percent load",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "18 hours at full load (2,300 gallons)",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "giving 18 hours at full load",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The tank runtime of 18 hours is less than the required 24 hours at 100 percent load.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.4.A-1",
+          "section": "2.4.A",
+          "text": "Microprocessor controller with Modbus TCP communication to the building management system.",
+          "attribute": "Controller communication protocol",
+          "operator": "==",
+          "value": "Modbus TCP",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.4.A",
+            "row": null,
+            "url": null,
+            "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+            "verified": true
+          }
+        },
+        "status": "deviates",
+        "submitted_value": "Modbus RTU (RS-485)",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Controller: KGS-Panel 4 with Modbus RTU (RS-485).",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The controller offers Modbus RTU over RS-485, not the required Modbus TCP.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.5.A-1",
+          "section": "2.5.A",
+          "text": "Generator set listed to UL 2200.",
+          "attribute": "Generator set listing",
+          "operator": "==",
+          "value": "UL 2200",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.5.A",
+            "row": null,
+            "url": null,
+            "quote": "Generator set listed to UL 2200.",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "UL 2200 listed",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "The generator set is UL 2200 listed.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The generator set is UL 2200 listed as required.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-1",
+          "section": "2.6.A",
+          "text": "Generator set and tank certified per ICC-ES AC156",
+          "attribute": "Seismic certification standard",
+          "operator": "==",
+          "value": "ICC-ES AC156",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "Generator set and tank certified per ICC-ES AC156",
+            "verified": true
+          }
+        },
+        "status": "needs_review",
+        "submitted_value": "Seismic certification available upon request (standard not stated)",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Seismic certification is available upon request.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.4,
+        "explanation": "ICC-ES AC156 is not cited. Seismic certification is only offered on request, so it is not demonstrated that both the generator set and the tank are certified.",
+        "needs_human": true
+      },
+      {
+        "requirement": {
+          "req_id": "R-2.6.A-2",
+          "section": "2.6.A",
+          "text": "component importance factor Ip = 1.5",
+          "attribute": "Component importance factor",
+          "operator": "==",
+          "value": "Ip = 1.5",
+          "critical": true,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "2.6.A",
+            "row": null,
+            "url": null,
+            "quote": "component importance factor Ip = 1.5",
+            "verified": true
+          }
+        },
+        "status": "missing",
+        "submitted_value": null,
+        "evidence": [],
+        "evidence_level": "none",
+        "confidence": 0.7,
+        "explanation": "The component importance factor Ip = 1.5 is not addressed.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-1",
+          "section": "3.1.A",
+          "text": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+          "attribute": "Factory load test duration",
+          "operator": ">=",
+          "value": "4 hours",
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "4 hours at 100% load and 0.8 PF",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Factory testing: 4 hours at 100% load and 0.8 PF with certified report.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "The factory test of 4 hours at 100% load and 0.8 PF meets the requirement. Numeric check skipped: value could not be parsed into a quantity with units.",
+        "needs_human": false
+      },
+      {
+        "requirement": {
+          "req_id": "R-3.1.A-2",
+          "section": "3.1.A",
+          "text": "with a certified test report",
+          "attribute": "Certified factory test report",
+          "operator": "present",
+          "value": null,
+          "critical": false,
+          "source": {
+            "doc_id": "263213_engine_generators",
+            "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+            "page": 3,
+            "section": "3.1.A",
+            "row": null,
+            "url": null,
+            "quote": "with a certified test report",
+            "verified": true
+          }
+        },
+        "status": "complies",
+        "submitted_value": "certified report",
+        "evidence": [
+          {
+            "doc_id": "vendor_e_kestrel",
+            "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+            "page": 2,
+            "section": null,
+            "row": null,
+            "url": null,
+            "quote": "Factory testing: 4 hours at 100% load and 0.8 PF with certified report.",
+            "verified": true
+          }
+        ],
+        "evidence_level": "textual",
+        "confidence": 0.8,
+        "explanation": "A certified test report is stated to be provided.",
+        "needs_human": false
+      }
+    ],
+    "summary": {
+      "complies": 16,
+      "deviates": 9,
+      "missing": 2,
+      "needs_review": 2
+    },
+    "critical_deviations": [
+      "R-1.3.D-1",
+      "R-2.1.A-1",
+      "R-2.2.A-2",
+      "R-2.2.B-1",
+      "R-2.3.B-2",
+      "R-2.6.A-2"
+    ],
+    "recommendation": "revise_and_resubmit"
+  },
+  "sources": [
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Product data including ratings and fuel consumption at 25, 50, 75 and 100 percent of standby load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.B",
+      "row": null,
+      "url": null,
+      "quote": "EPA emissions certificate of conformity for the engine.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.C",
+      "row": null,
+      "url": null,
+      "quote": "Sound data measured per ISO 8528-10 at 7 m (23 ft) from the enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.3.D",
+      "row": null,
+      "url": null,
+      "quote": "Seismic certificate included with the submittal. Statements that certification is available on request are not acceptable.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Comprehensive warranty for 5 years or 1,500 operating hours, whichever occurs first",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 1,
+      "section": "1.4.A",
+      "row": null,
+      "url": null,
+      "quote": "covering parts, labor and travel",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Standby rating not less than 2,000 kWe at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "480Y/277 V",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "3-phase",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.A",
+      "row": null,
+      "url": null,
+      "quote": "1800 rpm",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.B",
+      "row": null,
+      "url": null,
+      "quote": "Engine certified to EPA Tier 2 for emergency stationary use.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "NFPA 110 Type 10, Level 1",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.C",
+      "row": null,
+      "url": null,
+      "quote": "start and accept rated load within 10 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.D",
+      "row": null,
+      "url": null,
+      "quote": "Accept 100 percent of rated load in a single step.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.1.E",
+      "row": null,
+      "url": null,
+      "quote": "Steady-state voltage regulation of plus or minus 0.5 percent or better.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "Insulation class H",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.A",
+      "row": null,
+      "url": null,
+      "quote": "temperature rise not exceeding 105 deg C at the standby rating",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.2.B",
+      "row": null,
+      "url": null,
+      "quote": "Excitation by permanent magnet generator (PMG).",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound-attenuated, weather-protective enclosure.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.A",
+      "row": null,
+      "url": null,
+      "quote": "Sound level shall not exceed 75 dBA at 7 m (23 ft) at full load.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "Sub-base fuel tank, UL 142 double-wall",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 2,
+      "section": "2.3.B",
+      "row": null,
+      "url": null,
+      "quote": "sized for not less than 24 hours of operation at 100 percent load",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.4.A",
+      "row": null,
+      "url": null,
+      "quote": "Microprocessor controller with Modbus TCP communication to the building management system.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.5.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set listed to UL 2200.",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "Generator set and tank certified per ICC-ES AC156",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "2.6.A",
+      "row": null,
+      "url": null,
+      "quote": "component importance factor Ip = 1.5",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "Factory test of 4 hours at 100 percent of rated load at 0.8 power factor",
+      "verified": true
+    },
+    {
+      "doc_id": "263213_engine_generators",
+      "doc_title": "SECTION 26 32 13 - ENGINE GENERATORS",
+      "page": 3,
+      "section": "3.1.A",
+      "row": null,
+      "url": null,
+      "quote": "with a certified test report",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Fuel consumption at 100% load is 128 gal/hr.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "the EPA certificate is provided in this package",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The weather-protective enclosure is rated 78 dBA at 7 m (23 ft) at full load per ISO 8528-10.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic certification is available upon request.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Warranty: standard 2 years or 1,000 hours.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The KGS-1750 is rated 1,750 kWe standby at 0.8 power factor, 480Y/277 V, three phase, 60 Hz, 1800 rpm.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "EPA Tier 2 certified for emergency stationary applications",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "meets NFPA 110 Type 10, Level 1",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "reaching rated voltage and frequency and accepting load within 10 seconds",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "accept 100% of rated load in a single step.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 1,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Steady-state voltage regulation is plus or minus 0.5%.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The alternator has class H insulation",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "a 125 deg C temperature rise at the standby rating",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Excitation is by AREP",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The weather-protective enclosure is rated 78 dBA",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The weather-protective enclosure is rated 78 dBA at 7 m (23 ft) at full load per ISO 8528-10.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The sub-base tank is UL 142 double wall",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "giving 18 hours at full load",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Controller: KGS-Panel 4 with Modbus RTU (RS-485).",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "The generator set is UL 2200 listed.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Seismic certification is available upon request.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Factory testing: 4 hours at 100% load and 0.8 PF with certified report.",
+      "verified": true
+    },
+    {
+      "doc_id": "vendor_e_kestrel",
+      "doc_title": "Kestrel Generator Systems - Product Submittal KGS-5102 (FICTIONAL VENDOR, SYNTHETIC DATA)",
+      "page": 2,
+      "section": null,
+      "row": null,
+      "url": null,
+      "quote": "Factory testing: 4 hours at 100% load and 0.8 PF with certified report.",
+      "verified": true
+    }
+  ],
+  "confidence": 0.78,
+  "needs_human": true,
+  "human_review_reasons": [
+    "R-2.3.A-1 (Enclosure type): needs_review, confidence 0.4",
+    "R-2.6.A-1 (Seismic certification standard): needs_review, confidence 0.4",
+    "Recommendation 'revise_and_resubmit' returns a submittal to the vendor; needs engineer sign-off."
+  ],
+  "meta": {
+    "model": "claude-opus-5-5",
+    "input_tokens": 3534,
+    "output_tokens": 5326,
+    "cost_usd": 0.1207,
+    "latency_s": 39.0,
+    "llm_calls": 1,
+    "started_at": "2026-11-29T12:39:52.616486+00:00"
+  }
+}

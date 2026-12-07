@@ -23,11 +23,13 @@ _REPLACEMENTS = {
 MIN_QUOTE_CHARS = 6
 
 
-def normalize(text: str) -> str:
+def normalize(text: str, keep_line_hyphens: bool = False) -> str:
+    """keep_line_hyphens: treat a hyphen at a line break as a real hyphen ("cross-" + "sectional" -> "cross-sectional")
+    instead of a soft one ("manufac-" + "turer" -> "manufacturer"). PDFs mix both, so pages are checked both ways."""
     text = unicodedata.normalize("NFKC", text)
     for a, b in _REPLACEMENTS.items():
         text = text.replace(a, b)
-    text = re.sub(r"-\s*\n\s*", "", text)  # de-hyphenate line breaks
+    text = re.sub(r"-\s*\n\s*", "-" if keep_line_hyphens else "", text)  # join words split at a line break
     text = re.sub(r"[*_`|#>]", " ", text)  # markdown / table noise
     text = re.sub(r"\s+", " ", text)
     return text.strip().lower()
@@ -69,11 +71,44 @@ def verify_quote(doc: Document, quote: str | None, page_hint: int | None = None)
         order.insert(0, page_hint)
 
     for pg in order:
-        if _page_contains(normalize(doc.page_text(pg)), frags):
+        if _text_contains(doc.page_text(pg), frags):
             if page_hint and pg != page_hint:
                 return GroundingResult(True, pg, f"found on page {pg}, not cited page {page_hint}; page corrected")
             return GroundingResult(True, pg, "verbatim match")
+    # A sentence can start at the foot of one page and end at the top of the next. Join each pair of pages, with the
+    # running header and footer lines that repeat on most pages taken out, and cite the page the quote starts on.
+    boiler = _running_lines(doc)
+    for pg in order:
+        if pg + 1 > doc.page_count or not doc.page_text(pg).strip() or not doc.page_text(pg + 1).strip():
+            continue
+        joined = "\n".join(_drop_lines(doc.page_text(pg), boiler) + _drop_lines(doc.page_text(pg + 1), boiler))
+        if _text_contains(joined, frags):
+            return GroundingResult(True, pg, f"verbatim match across pages {pg}-{pg + 1}")
     return GroundingResult(False, None, "quote not found anywhere in document")
+
+
+def _text_contains(text: str, frags: list[str]) -> bool:
+    return _page_contains(normalize(text), frags) or _page_contains(normalize(text, keep_line_hyphens=True), frags)
+
+
+def _line_key(line: str) -> str:
+    return re.sub(r"\d+", "#", normalize(line))  # page numbers differ from page to page
+
+
+def _running_lines(doc: Document) -> set[str]:
+    """Lines (page numbers ignored) that appear on at least half the pages, and on 3 or more: headers and footers."""
+    pages = [t for t in doc.pages if t.strip()]
+    if len(pages) < 3:
+        return set()
+    counts: dict[str, int] = {}
+    for t in pages:
+        for k in {_line_key(ln) for ln in t.splitlines() if _line_key(ln)}:
+            counts[k] = counts.get(k, 0) + 1
+    return {k for k, n in counts.items() if n >= max(3, len(pages) / 2)}
+
+
+def _drop_lines(text: str, boiler: set[str]) -> list[str]:
+    return [ln for ln in text.splitlines() if _line_key(ln) not in boiler]
 
 
 def line_containing(doc: Document, page: int | None, quote: str | None) -> str | None:

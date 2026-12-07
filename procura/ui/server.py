@@ -59,8 +59,9 @@ FAILED_WINDOW_S = 600
 class Session:
     """One visitor's results. One project at a time: the demo, or one uploaded in this session."""
 
-    def __init__(self, demo: dict, unlocked: bool):
+    def __init__(self, demo: dict, unlocked: bool, demos: dict[str, dict] | None = None):
         self.demo = demo
+        self.demos = demos or {demo.get("demo_id", "demo"): demo}  # every recorded demo project, by id
         self.unlocked = unlocked
         self.lock = threading.Lock()
         self.load(copy.deepcopy(demo))
@@ -128,6 +129,9 @@ class Session:
             "requirements": self.requirements, "products": self.products, "suppliers": self.suppliers,
             "documents": sorted(self.docs),
             "source": p.get("source", "demo"),
+            "demo_id": p.get("demo_id"),
+            "demos": [{"id": k, "name": d["name"], "short": d.get("short", d["name"]), "note": d.get("note", ""),
+                       "package": d.get("package", "")} for k, d in self.demos.items()],
             "locked": not self.unlocked,
             "buyer_requirements": self.buyer_reqs, "pending_buyer": self.pending_buyer(),
             "leveling_stale": self.leveling_stale,
@@ -149,8 +153,8 @@ class Session:
 class Sessions:
     """Session per browser cookie, oldest dropped past MAX_SESSIONS. In memory: a restart starts everyone fresh."""
 
-    def __init__(self, demo: dict, access_code: str):
-        self.demo, self.access_code = demo, access_code
+    def __init__(self, demo: dict, access_code: str, demos: dict[str, dict] | None = None):
+        self.demo, self.access_code, self.demos = demo, access_code, demos
         self.items: OrderedDict[str, Session] = OrderedDict()
         self.lock = threading.Lock()
         self.failed: deque[float] = deque()
@@ -161,7 +165,7 @@ class Sessions:
                 self.items.move_to_end(sid)
                 return sid, self.items[sid]
             sid = secrets.token_urlsafe(18)
-            s = self.items[sid] = Session(self.demo, unlocked=not self.access_code)
+            s = self.items[sid] = Session(self.demo, unlocked=not self.access_code, demos=self.demos)
             while len(self.items) > MAX_SESSIONS:
                 self.items.popitem(last=False)
             return sid, s
@@ -201,6 +205,19 @@ async def _file_or_link(form, key: str, label: str) -> tuple[tuple[bytes, str] |
 Handler = Callable[[Request, Session], Awaitable[Response]]
 
 
+def load_demos(project_path: Path) -> dict[str, dict]:
+    """The given demo project first, then any other recorded demo next to it (demo/project_*.json)."""
+    paths = [project_path] + sorted(p for p in project_path.parent.glob("project_*.json")
+                                    if p.resolve() != project_path.resolve())
+    out: dict[str, dict] = {}
+    for path in paths:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        key = path.stem.removeprefix("project_")
+        d["demo_id"] = key
+        out[key] = d
+    return out
+
+
 def discovery_defaults(p: dict) -> dict:
     """Starting values for the discovery forms: the project's own (demo), else from its package and sellers."""
     d = dict(p.get("discovery") or {})
@@ -226,9 +243,10 @@ def model_label() -> str:
 
 
 def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | None = None) -> Starlette:
-    demo = json.loads(project_path.read_text(encoding="utf-8"))
+    demos = load_demos(project_path)
+    demo = next(iter(demos.values()))
     code = (os.getenv("PROCURA_ACCESS_CODE", "") if access_code is None else access_code).strip()
-    sessions = Sessions(demo, code)
+    sessions = Sessions(demo, code, demos)
     store = UploadStore(uploads_root)
 
     def per_session(fn: Handler, guarded: bool = False):
@@ -303,7 +321,9 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.suppliers = json.loads(f.read_text(encoding="utf-8")) if (f := snap / "suppliers.json").exists() else None
             s.docs = s._doc_index()
             s.mode = "replay"
-            await run_in_threadpool(s.run_risk)
+            s.risk = None
+            if s.project.get("schedule"):  # delivery risk needs the project schedule
+                await run_in_threadpool(s.run_risk)
         return JSONResponse(s.state())
 
     async def reset(_: Request, s: Session):
@@ -676,9 +696,13 @@ def build_app(project_path: Path, uploads_root: Path = ROOT, access_code: str | 
             s.load(project)
         return JSONResponse(s.state())
 
-    async def use_demo(_: Request, s: Session):
+    async def use_demo(request: Request, s: Session):
+        try:
+            want = str((await request.json()).get("demo", ""))
+        except Exception:  # noqa: BLE001
+            want = ""
         with s.lock:
-            s.load(copy.deepcopy(s.demo))
+            s.load(copy.deepcopy(s.demos.get(want, s.demo)))
         return JSONResponse(s.state())
 
     post = {"methods": ["POST"]}

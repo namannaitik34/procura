@@ -2,6 +2,10 @@
 
     python eval/run_compliance_eval.py [--gold eval/gold/project_alpha_compliance.json]
 
+A gold file names its spec, and either keeps each seller's submittal at <spec folder>/../submittals/<vendor>.md
+(Alpha, Beta) or lists the seller documents under "sellers" (the real-document sets; a path may carry a page range,
+"catalog.pdf#pages=12-20"). Fetch the real documents first: python eval/fetch_real_docs.py
+
 Uses the real model: the cloud one (needs ANTHROPIC_API_KEY), or the local open-weight one with
 PROCURA_BACKEND=local (run_private.ps1 -Eval). Requirements are extracted once
 and reused for every vendor, exactly as Amber would do it.
@@ -31,11 +35,24 @@ SEVERITY = ["deviates", "missing", "needs_review", "complies"]
 PROBLEM = {"deviates", "missing"}
 
 
-def section_status(findings: list[dict]) -> dict[str, str]:
+def scored_section(sec: str, keys: set[str] | None) -> str:
+    """With prefix matching, a deeper paragraph number counts toward the scored paragraph above it:
+    '2.2.F.2.e' -> '2.2.F.2' when '2.2.F.2' is labelled. Without it, the section is used as given."""
+    if not keys:
+        return sec
+    parts = sec.strip().rstrip(".").split(".")
+    for n in range(len(parts), 0, -1):
+        cand = ".".join(parts[:n])
+        if cand in keys:
+            return cand
+    return sec
+
+
+def section_status(findings: list[dict], keys: set[str] | None = None) -> dict[str, str]:
     """Several requirements can share a paragraph; the paragraph takes the worst status."""
     out: dict[str, str] = {}
     for f in findings:
-        sec, st = f["requirement"]["section"], f["status"]
+        sec, st = scored_section(f["requirement"]["section"], keys), f["status"]
         if sec not in out or SEVERITY.index(st) < SEVERITY.index(out[sec]):
             out[sec] = st
     return out
@@ -47,7 +64,13 @@ def main() -> int:
     a = ap.parse_args()
     gold = json.loads(Path(a.gold).read_text(encoding="utf-8"))
     spec = str(ROOT / gold["spec"])
-    sub_dir = Path(spec).parents[1] / "submittals"
+    sub_dir = Path(spec.split("#")[0]).parents[1] / "submittals"
+    sellers = gold.get("sellers", {})
+
+    def seller_docs(vendor: str) -> list[str]:
+        if vendor in sellers:
+            return [str(ROOT / d) for d in sellers[vendor]["docs"]]
+        return [str(sub_dir / f"{vendor}.md")]
 
     llm = default_llm()  # PROCURA_BACKEND=local scores the open-weight model on the same gold answers
     reqs = api.run_extract_requirements(spec, llm=llm)["result"]["requirements"]
@@ -56,8 +79,8 @@ def main() -> int:
                unverified=0, evidence=0)
     rows = []
     for vendor, labels in gold["vendors"].items():
-        out = api.run_compliance(spec, [str(sub_dir / f"{vendor}.md")], vendor, requirements=reqs, llm=llm)
-        got = section_status(out["result"]["findings"])
+        out = api.run_compliance(spec, seller_docs(vendor), vendor, requirements=reqs, llm=llm)
+        got = section_status(out["result"]["findings"], set(labels) if gold.get("match") == "prefix" else None)
         for f in out["result"]["findings"]:
             for e in f["evidence"]:
                 tot["evidence"] += 1

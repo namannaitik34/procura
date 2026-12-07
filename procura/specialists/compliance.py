@@ -103,6 +103,13 @@ listings/standards, features, accessories, warranty, and documents the submittal
 
 Rules:
 - One requirement per distinct checkable constraint. Split sentences that impose several constraints.
+- Lists: when a paragraph lists items (standards, features, functions, accessories; numbered 1., 2. or a), b) or
+  1), 2)), give EVERY item its own requirement, quoting that item. Never keep only some items of a list. The lead-in
+  line ("comply with the following standards:") is not a requirement on its own.
+- Choices are not lists to split: when the paragraph lets the supplier pick ONE of the items ("produced by one of
+  the following", "any of", "either ... or", a list of acceptable manufacturers or options), give ONE requirement with
+  operator 'in', the lead-in line as the quote, and every item in `value` (e.g. "Cutler-Hammer; General Electric;
+  Square D; Siemens"). Meeting any one item meets it.
 - `quote` must be copied character-for-character from the spec. Do not paraphrase. It will be verified by code.
 - `section` is the paragraph number (e.g. 2.2.C). `page` is the <page n> it appears on.
 - operator: '>=' minimum, '<=' maximum, '==' exact value, 'in' one of a list, 'present' a feature/document must be

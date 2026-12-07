@@ -1,0 +1,5 @@
+tag,description,vendor,po_date,po_status,submittal_status,submittal_date,quoted_lead_time,promised_ship_date
+GEN-B1,Diesel engine generators 2000 kWe standby (2 units),Award pending (see bid leveling),2026-12-20,planned,not_submitted,,40-44 weeks from approved drawings,
+SWBD-B1,Paralleling switchboard 4000 A 480Y/277 V,VND-041 (fictional),2026-10-05,placed,under_review,2026-11-18,36-40 weeks after approved submittals,
+XFMR-B1,Pad-mounted transformer 3000 kVA 12.47 kV to 480Y/277 V,VND-021 (fictional),2026-07-15,placed,approved,2026-09-02,48-52 weeks after receipt of order,2027-08-20
+UPS-B1,UPS modules 1000 kVA,VND-012 (fictional),2026-09-01,placed,approved,2026-10-06,30-34 weeks after receipt of order,

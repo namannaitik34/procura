@@ -1,5 +1,7 @@
 {
   "name": "Project Alpha - Data Hall 1",
+  "short": "Alpha · Switchboard",
+  "note": "Demo project used while building Procura",
   "package": "Switchboard MSB-1 - spec 26 24 13",
   "leveling_tag": "MSB-1",
   "as_of": "2026-11-26",
