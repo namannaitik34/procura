@@ -1,0 +1,19 @@
+{
+ "_about": "Freeze record for the blind generator set. eval/run_compliance_eval.py refuses to score eval/gold/real_gen_compliance.json unless every path below is identical to this commit and has no uncommitted changes, and the model settings match. Labels were reviewed and approved by the project author before this freeze; no Procura run has been made on this set.",
+ "commit": "0ea14a9a166008a4999a6b0753e7e9ed3c22f820",
+ "frozen_at": "2026-12-07",
+ "paths": {
+  "procura": "d1c016d6b9086ffc567b638376ce01c4a9cd6ced",
+  "eval/run_compliance_eval.py": "db206cba247352e99b7042fadf7036f2107ea068",
+  "eval/recheck_quotes.py": "c86239d5cb2bda04f44c81397062d557cf0bccb4",
+  "eval/fetch_real_docs.py": "bc2c5411d4bb516372b7f8f231ecba89f0dae007",
+  "data/real/sources.json": "4d753f43784cf39c34ff63593342f960fb2d103a",
+  "eval/gold/real_gen_compliance.json": "32a60d46e9d3e4fb4313642295ace7f02c05a9fd",
+  "pyproject.toml": "c7e6259176623438f49b3fecc9a83a21fc4d7f18"
+ },
+ "settings": {
+  "PROCURA_MODEL": "claude-opus-5-5",
+  "PROCURA_EFFORT": "high",
+  "PROCURA_BACKEND": "anthropic"
+ }
+}
