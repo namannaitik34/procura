@@ -25,11 +25,13 @@ score, and hands off to a human when it isn't sure.
 | 6 | **Product discovery** | ✅ built | item + spec (+ the late product) → equivalent products from other manufacturers, each data sheet checked against the spec's product lines: likely equivalent / unconfirmed / falls short, with the lines it meets, misses or does not show |
 | 7 | **Vendor & subcontractor discovery** | ✅ built | trade + region + must-haves → real companies from public pages, every name, capability, location and must-have quoted and checked, ranked, each with its next step (pre-qualification) |
 | 8 | **Private deployment** | ✅ built | the same specialists on an open-weight model served locally (Ollama), offline mode that blocks every outside connection, local library search, one command: `.\run_private.ps1` |
+| 9 | **Interface checks** | ✅ built | each package's submittal + which package feeds which → fault duty (transformer or generator fault current against each board's short-circuit or withstand rating), voltage / phase / frequency match, capacity, transformer secondary protection, bus vs main, ground-fault rule: pass / investigate / fail / indeterminate, every number shown |
 
 Specialists chain: compliance deviations feed bid leveling; the leveled bids feed pre-qualification (bonding is
 checked against each seller's own leveled bid) and the awarded vendor's lead time feeds the risk agent. When the
 award's lead time is too long, product discovery looks for equivalents, and vendor discovery widens the bidder list;
-new companies then go through pre-qualification.
+new companies then go through pre-qualification. Interface checks look across packages: each one can meet its own spec
+while the pair does not work together (a 42 kA board on a transformer that can deliver 45 kA).
 
 ## How it avoids making things up
 
@@ -44,6 +46,18 @@ new companies then go through pre-qualification.
 ```
 
 The model reads, and the code verifies. The model never sets its own confidence.
+
+Two more checks make sure nothing slips through the gaps:
+
+- **Spec coverage** (`procura/coverage.py`). Code splits the spec into its numbered paragraphs, without the model, and
+  matches every extracted requirement back to its paragraph. Each result says, for example, "89 of 96 normative
+  paragraphs have at least one requirement; not covered, for review: 1.2.A, 1.5.A.5, ...". A skipped paragraph is
+  named, not hidden. Part 3 (installation) is counted separately because a product submittal cannot show it.
+- **Independent quote re-check** (`eval/recheck_quotes.py`). A second checker, sharing no code with `grounding.py`
+  (its own file reading, its own letters-and-digits-only matching), re-opens every document and confirms every quote
+  Procura marked verified is on the cited page. It runs in CI on the recorded demo results and inside every
+  compliance evaluation. On real run 3 below it confirmed every verified quote in the four saved results (147 in the
+  extraction; 203, 204 and 174 in the Eaton, Siemens and Square D results, spec quotes included), 0 disagreements.
 
 | Evidence level | Meaning | Confidence |
 |---|---|---|
@@ -137,6 +151,40 @@ already holds them).
 
 The recorded demo includes this step (Claude Opus 5.5, 2026-12-05): Northbridge *prequalified*, Calder *not
 prequalified*, Westmark *conditional*, with every quote verified. `record_prequal.ps1` records it again with your key.
+
+## How interface checks work
+
+Packages come from different sellers, and each is checked against its own spec section. Nobody checks that they fit
+together until an engineer does it by hand. `check_interfaces` takes the packages, their submittals and which feeds
+which (`[["T-1", "MSB-1"], ["G-1", "ATS-1"], ...]`):
+
+1. **Read.** For each package the model lists its ratings (kVA, voltages, %Z, X"d, short-circuit or withstand rating,
+   bus and main ampere ratings, ...) with a verbatim quote. Code checks each quote is on the page and that the number
+   is in the quote; anything else is not used.
+2. **Check**, with code and the arithmetic shown in every result:
+
+| Check | Rule | How |
+|---|---|---|
+| Fault duty | NEC 110.10 | Transformer: full-load current ÷ %Z, at nominal %Z and at the low end of the IEEE C57.12.00 tolerance (±7.5 % unless the submittal states its own). Generator: rated current ÷ X"d. Infinite utility source unless you give `utility_fault_mva`; cable impedance ignored. Both make the figure higher, so the screen is conservative. The highest fault any path can deliver is carried down every link. Rating above the worst case: pass. Below nominal: fail. In between: investigate (needs a study with the tested %Z) |
+| Voltage, phases, frequency | | Source output against load input, and a UPS bypass input |
+| Capacity | | Load's main or ampere rating against the source's full-load current. A transfer switch smaller than its generator fails |
+| Transformer secondary protection | NEC 450.3(B), 240.6(A) | Main device no more than 125 % of secondary full-load current, rounded up to the next standard size |
+| Bus vs main | | Bus at least the main device rating |
+| Ground-fault protection | NEC 230.95 | 1000 A or larger main on a 480Y/277 V class board: GFP stated, or investigate (required on a service disconnect) |
+
+3. **Decide.** Any fail: `conflict`. Else any investigate: `investigate`. Else a missing rating: `incomplete`. Else
+   `coordinated`. When two documents give different figures, the worse one is used and the check cannot pass.
+
+This is a screen that tells the engineer of record where to look, not a short-circuit or coordination study. Each
+result lists what it does not cover (cable impedance, selective coordination, arc flash, feeder sizing, physical
+fit). A synthetic example ships in `data/interfaces_example/`; with its hand-written ratings it runs free and offline:
+
+```powershell
+python -m procura.cli interfaces --project data/interfaces_example/project.json --ratings data/interfaces_example/ratings.json
+```
+
+It finds one conflict: generator G-1 (2000 kW at 0.8 pf, 3,007 A) feeds a 2600 A transfer switch. Leave out
+`--ratings` to have the model read the four data sheets instead (4 calls).
 
 ## How product discovery works
 
@@ -284,6 +332,17 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 > install the dependencies to a short folder and point `PYTHONPATH` at it:
 > `pip install --target C:\pydeps anthropic pydantic pypdf "mcp>=2.3,<3" starlette uvicorn python-multipart pytest`, then `$env:PYTHONPATH="C:\pydeps;."`.
 
+### Docker
+
+```powershell
+docker compose up
+```
+
+Opens on http://127.0.0.1:8765 with the recorded demo; no key needed. For live runs set `ANTHROPIC_API_KEY` (and
+`PROCURA_ACCESS_CODE` if other people can reach the port) in your shell or a `.env` file first. Run logs are kept in
+a Docker volume. Other commands use the same image, for example the MCP server: `docker run --rm -i procura procura-mcp`.
+CI builds the image, runs the tests inside it and loads the UI on every push.
+
 ## Demo UI
 
 A local web page over the same specialists Amber calls over MCP:
@@ -428,7 +487,7 @@ For a private deployment, use `run_private.ps1 -Mcp` as the command, or set
 `"env": { "PROCURA_OFFLINE": "1", "PROCURA_LOCAL_MODEL": "qwen3:4b" }` with Ollama running.
 
 MCP tools: `extract_spec_requirements`, `check_submittal_compliance`, `level_bids`, `prequalify_vendor`,
-`predict_lead_time`, `assess_delivery_risk`, `find_equivalent_products`, `find_new_suppliers`.
+`predict_lead_time`, `assess_delivery_risk`, `check_interfaces`, `find_equivalent_products`, `find_new_suppliers`.
 
 Every call is logged to `runs/actions.jsonl` (inputs, each LLM call, tokens, latency, confidence) and the full
 output to `runs/<run_id>.json`.
@@ -443,8 +502,15 @@ python -m pytest -q
 ```
 
 **CI** (`.github/workflows/ci.yml`) runs on every push and pull request, on Ubuntu with Python 3.10 and 3.13 and on
-Windows with Python 3.13: install, byte-compile every module, the offline tests and the stress test. It has no API
-key and no secrets, so it makes no paid model calls; the actions are pinned to commit SHAs.
+Windows with Python 3.13: install, byte-compile every module, the offline tests, the stress test and the independent
+quote re-check of the recorded results. A second job builds the Docker image, runs the tests inside it and loads the
+UI. It has no API key and no secrets, so it makes no paid model calls; the actions are pinned to commit SHAs.
+
+Re-check any saved result yourself (name a document with `--doc ID=PATH` when two files share a name):
+
+```powershell
+python eval/recheck_quotes.py --docs data/project_alpha --docs data/reference demo/snapshot/*.json
+```
 
 Stress test: about 3,100 generated cases against the checking code, free and in about 20 seconds. It covers values
 written in many styles and units, real passages from the project documents (with noise, gaps, wrong pages, a changed
@@ -652,6 +718,13 @@ came after the Alpha and Beta runs above; those numbers are from the earlier cod
 Raw outputs: `eval/results/real_swbd_compliance_20261207_1622.txt` (run 1), `..._1650.txt` (run 2),
 `..._1755.txt` (run 3).
 
+**Checked afterwards, free, from run 3's saved outputs.** Spec coverage: 89 of 96 normative paragraphs have a
+requirement; the 7 others are named (for example 1.2.A "provide switchboard work as shown", 2.1.A "manufacturer's
+standard materials", two sub-items of the ground-fault test paragraph). 15 Part 3 installation paragraphs are counted
+separately. Independent re-check: every verified quote in the four saved results confirmed (147 + 203 + 204 +
+174, counted per result), 0 disagreements. Both now run inside
+the evaluation, so the next run prints them.
+
 ## Models, cost, latency
 
 | Setting | Default |
@@ -664,6 +737,8 @@ Raw outputs: `eval/results/real_swbd_compliance_20261207_1622.txt` (run 1), `...
 | Compliance on real catalogues: 8-page spec + 3 sellers, 38 catalogue pages (4 calls) | **$1.95 to $2.41, 711 to 767 s** (3 runs, 2026-12-07) |
 | Pre-qualification, 3 sellers (3 calls) | **$0.18, 56 s** total, about $0.06 / 19 s per seller (measured 2026-12-05) |
 | Lead time + delivery risk | no model; $0; under 2 s for the whole project (measured offline) |
+| Interface checks (1 call per package) | not measured yet; estimate under $0.05 and about 15 s per package for a few pages of data sheet. Re-checking saved ratings (`--ratings`): no model, $0 |
+| Spec coverage, independent quote re-check | no model; $0; under 2 s |
 | Equivalent products, 3 candidates (about 9 calls) | estimate about $0.50 and 2 to 3 minutes; plus $0.01 per web search when searching the web. `record_discovery.ps1` measures it |
 | New suppliers (2 calls) | estimate about $0.10 and under a minute; plus $0.01 per web search |
 | Private deployment | open-weight model on your own hardware: $0 per run. Measured: `qwen3:4b` on a 4 GB laptop GPU took 4 h 15 min for Beta compliance and scored 0/54 (0 false approvals); use 8B or larger on 8 GB or more |
@@ -683,6 +758,7 @@ procura/
   schemas.py        shared data formats (Envelope, Source, Requirement, findings)
   ingest.py         PDF / Markdown → page-tagged documents
   grounding.py      verbatim-quote verification (anti-hallucination)
+  coverage.py       spec coverage: every paragraph matched to a requirement or named for review
   units.py          unit normalization + numeric comparison
   llm.py            model structured-output wrapper (cloud or local open-weight), usage + cost tracking
   web.py            discovery search: web search + fenced page fetcher, or the local library
@@ -695,7 +771,9 @@ procura/
 demo/               project definition + recorded real-model run for replay
 data/project_alpha/ synthetic spec + 3 vendor submittals, bids and company papers (prequal/)
 data/reference/     lead-time history, approval cycles, default pre-qualification criteria
+data/interfaces_example/ synthetic transformer, switchboard, generator and transfer switch data sheets
 data/library/       sample data sheets and supplier pages (invented) searched by discovery offline
-eval/               gold labels + eval runner
+eval/               gold labels, eval runners, stress test, independent quote re-check
+Dockerfile, compose.yaml  container for the UI, CLI and MCP server
 tests/              offline tests
 ```

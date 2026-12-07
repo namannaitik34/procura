@@ -1,0 +1,327 @@
+{
+ "_about": "BLIND set on real public documents. Spec: Chicago Public Schools master spec 26 32 13 Engine Generators (CPS control 03_07/01/2025). Sellers: three manufacturers' public spec sheets, used as the 'submittal'. Labels DRAFTED 2026-12-07 from the PDFs before any Procura run on this set, by the same assistant that wrote the prompts; to be reviewed against the PDFs by the project author before the code is frozen and hashed. Scored once and reported as scored.",
+ "_rules": {
+  "complies": "every detail of the paragraph is stated on the seller's pages and met as standard",
+  "deviates": "the pages state something that contradicts the paragraph",
+  "missing": "the pages say nothing about at least one detail of the paragraph",
+  "needs_review": "offered only as an option or 'available', partly stated, or stated in a way a buyer must confirm",
+  "strict": "Unlike the practice set, a paragraph whose details are only partly stated is labelled [missing, needs_review], never complies. The practice set lost most of its points by accepting the headline, so this set fixes the rule before the run.",
+  "lists": "a list means any of those statuses is accepted; a paragraph takes the worst status of its requirements; deeper paragraph numbers (2.02.U.3.a) count toward the scored paragraph (2.02.U.3)",
+  "scope": "Only paragraphs a generator spec sheet can answer are scored: Part 2 product paragraphs, the NFPA 110 and UL 2200 items (1.05.A.1, 1.05.A.10) and the warranty (1.10.B). Blanks ('__ kW'), enclosure, day tank, controls and execution paragraphs are not scored."
+ },
+ "match": "prefix",
+ "spec": "data/real/raw/cps_263213/spec.pdf",
+ "sellers": {
+  "cummins_c1500d6e": {
+   "name": "Cummins Centum QSK38 C1500D6E spec sheet (07/22), pages 1-4",
+   "docs": [
+    "data/real/raw/cummins_c1500d6e/specsheet.pdf"
+   ]
+  },
+  "generac_sd1500": {
+   "name": "Generac SD1500 industrial diesel spec sheet (Rev. D 03/2024), pages 1-6",
+   "docs": [
+    "data/real/raw/generac_sd1500/specsheet.pdf"
+   ]
+  },
+  "kohler_kd2000f": {
+   "name": "Kohler KD2000-F spec sheet (KD2000-F-02-1), pages 1-5",
+   "docs": [
+    "data/real/raw/kohler_kd2000f/specsheet.pdf"
+   ]
+  }
+ },
+ "vendors": {
+  "cummins_c1500d6e": {
+   "1.05.A.1": [
+    "complies",
+    "needs_review"
+   ],
+   "1.05.A.10": "needs_review",
+   "1.10.B": [
+    "needs_review",
+    "deviates"
+   ],
+   "2.01.A": "complies",
+   "2.02.L": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.R.1": "complies",
+   "2.02.S.3": [
+    "complies",
+    "needs_review"
+   ],
+   "2.02.S.6": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.S.7": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.U.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.U.4": "complies",
+   "2.02.V.1": [
+    "complies",
+    "needs_review"
+   ],
+   "2.03.B.5": [
+    "missing",
+    "needs_review"
+   ],
+   "2.03.B.6": [
+    "missing",
+    "needs_review"
+   ],
+   "2.03.D.1": "complies",
+   "2.03.D.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.A": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.B.1": "complies",
+   "2.04.B.2": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.C": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.E": "complies",
+   "2.04.F": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.H": "complies"
+  },
+  "generac_sd1500": {
+   "1.05.A.1": [
+    "missing",
+    "needs_review"
+   ],
+   "1.05.A.10": [
+    "needs_review",
+    "complies"
+   ],
+   "1.10.B": [
+    "needs_review",
+    "deviates"
+   ],
+   "2.01.A": "complies",
+   "2.02.L": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.R.1": "complies",
+   "2.02.S.3": "complies",
+   "2.02.S.6": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.S.7": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.U.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.U.4": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.V.1": [
+    "complies",
+    "needs_review"
+   ],
+   "2.03.B.5": "complies",
+   "2.03.B.6": "complies",
+   "2.03.D.1": "complies",
+   "2.03.D.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.A": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.B.1": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.B.2": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.C": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.E": "complies",
+   "2.04.F": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.H": "complies"
+  },
+  "kohler_kd2000f": {
+   "1.05.A.1": [
+    "missing",
+    "needs_review"
+   ],
+   "1.05.A.10": [
+    "missing",
+    "needs_review"
+   ],
+   "1.10.B": [
+    "needs_review",
+    "deviates"
+   ],
+   "2.01.A": [
+    "deviates",
+    "needs_review"
+   ],
+   "2.02.L": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.R.1": "complies",
+   "2.02.S.3": "complies",
+   "2.02.S.6": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.S.7": [
+    "complies",
+    "needs_review"
+   ],
+   "2.02.U.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.02.U.4": "complies",
+   "2.02.V.1": [
+    "missing",
+    "needs_review"
+   ],
+   "2.03.B.5": "deviates",
+   "2.03.B.6": [
+    "missing",
+    "needs_review"
+   ],
+   "2.03.D.1": "complies",
+   "2.03.D.3": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.A": "deviates",
+   "2.04.B.1": "complies",
+   "2.04.B.2": [
+    "complies",
+    "needs_review"
+   ],
+   "2.04.C": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.E": "complies",
+   "2.04.F": [
+    "missing",
+    "needs_review"
+   ],
+   "2.04.H": [
+    "missing",
+    "needs_review"
+   ]
+  }
+ },
+ "_evidence": {
+  "cummins_c1500d6e": {
+   "1.05.A.1": "p1 'NFPA 110 Level 1 compliance' (control); p4 PTS meets NFPA 110 Level 1 prototype tests",
+   "1.05.A.10": "p4 'UL Listing to UL 2200 ... is available for this genset model': an option",
+   "1.10.B": "p1 standard standby warranty three years; p3 5-year extended warranty is an option",
+   "2.01.A": "Cummins Power Generation is on the diesel list",
+   "2.02.L": "p2 isochronous, random frequency variation +/-0.25; 2-second recovery and 'adjustable' not stated",
+   "2.02.R.1": "p1 'industrial diesel'",
+   "2.02.S.3": "p2 'Random frequency variation +/- 0.25' (no unit printed)",
+   "2.02.S.6": "p2 THDV < 5%; single-harmonic 3% and TIF not stated",
+   "2.02.S.7": "p1 'fault clearing short circuit capability' with PMG; no 250% / 10 s figure",
+   "2.02.U.3": "NFPA 110 Level 1 stated; Type 10 / 10-second start not stated (PMG is stated)",
+   "2.02.U.4": "p1 'accepts full rated load in a single step in accordance with NFPA 110'",
+   "2.02.V.1": "p4 EPA Stationary Emergency, 40 CFR 60 subpart IIII Tier 2; certificate itself not in the pages",
+   "2.03.B.5": "engine rpm not printed (4-pole 60 Hz implies 1800, but it is not stated)",
+   "2.03.B.6": "piston speed not printed",
+   "2.03.D.1": "p2 'Starting voltage 24 volts, negative ground'",
+   "2.03.D.3": "p2 battery charging alternator 100A (meets 35 A); solid-state regulation not stated",
+   "2.04.A": "p2 4 pole, revolving field, 60 Hz, flexible disc; NEMA MG1 and reconnectable leads not stated",
+   "2.04.B.1": "p2 'Brushless', exciter type PMG",
+   "2.04.B.2": "no 300% / 10 s figure",
+   "2.04.C": "p2 2/3 pitch; amortisseur winding not stated",
+   "2.04.E": "p2 class H",
+   "2.04.F": "'low reactance' only; no X\"d figure",
+   "2.04.H": "p2 THDV < 5%"
+  },
+  "generac_sd1500": {
+   "1.05.A.1": "p1 codes list 'NFPA 37, 70, 99, 110' with 'Not all codes and standards apply to all configurations'; Level 1 never stated",
+   "1.05.A.10": "p1 codes list 'UL2200' with the 'not all configurations' caveat",
+   "1.10.B": "p2 '2 Year Limited Warranty' standard; p3 5 Year warranties optional",
+   "2.01.A": "Generac Power Systems is on the diesel list",
+   "2.02.L": "p4 isochronous, +/-0.25% steady state; recovery time not stated",
+   "2.02.R.1": "p1 'INDUSTRIAL DIESEL GENERATOR SET'",
+   "2.02.S.3": "p4 frequency regulation (steady state) +/-0.25%",
+   "2.02.S.6": "p4 THD <5%, TIF <50; single-harmonic 3% not stated",
+   "2.02.S.7": "p4 'Prototype Short Circuit Test Yes'; no figure",
+   "2.02.U.3": "no start time; PMG stated",
+   "2.02.U.4": "p4 'Load Capacity - Standby 100%' is alternator capacity, not one-step acceptance",
+   "2.02.V.1": "p1 'EPA Certified Stationary Emergency', p4 Tier 2",
+   "2.03.B.5": "p5 rated engine speed 1,800 rpm",
+   "2.03.B.6": "p5 piston speed 2,126 ft/min, under 2250",
+   "2.03.D.1": "p4 system voltage 24 VDC, ground polarity negative",
+   "2.03.D.3": "battery charging alternator 'Standard'; no ampere rating",
+   "2.04.A": "p4 4 poles, rotating field, flexible disc; p1 MG1; p5 1,800 rpm; reconnectable leads not stated",
+   "2.04.B.1": "p2/p4 permanent magnet excitation; 'brushless' not stated",
+   "2.04.B.2": "no 300% / 10 s figure",
+   "2.04.C": "p2 2/3 pitch; amortisseur not stated",
+   "2.04.E": "p4 rotor and stator class H",
+   "2.04.F": "no X\"d figure",
+   "2.04.H": "p4 total harmonic distortion <5%"
+  },
+  "kohler_kd2000f": {
+   "1.05.A.1": "NFPA 110 not mentioned",
+   "1.05.A.10": "UL 2200 not mentioned; EU directives and ISO only",
+   "1.10.B": "p1/p4 standard three-year (EMEA) warranty; five-year warranties 'also available'",
+   "2.01.A": "Kohler is listed only under B (gas); the KD2000 is diesel, so not a listed diesel manufacturer",
+   "2.02.L": "p2 isochronous no-load to full-load, +/-0.25% steady state; recovery time not stated",
+   "2.02.R.1": "p2 recommended fuel #2 diesel",
+   "2.02.S.3": "p2 frequency regulation, steady state +/-0.25%",
+   "2.02.S.6": "only 'superior voltage waveform' (p3); no figures",
+   "2.02.S.7": "p3 'Sustained short-circuit current of up to 300% of the rated current for up to 10 seconds'",
+   "2.02.U.3": "no start time; PMG stated",
+   "2.02.U.4": "p1 'accepts rated load in one step'; 'One Step Load Acceptance 100%'",
+   "2.02.V.1": "p1 'Emission Level Compliance -' left blank; no EPA statement",
+   "2.03.B.5": "p2 rated rpm 1500 (50 Hz unit)",
+   "2.03.B.6": "piston speed not printed (175 x 215 mm at 1500 rpm would be about 2,116 fpm)",
+   "2.03.D.1": "p3 24 V DC, ground negative, electric starters",
+   "2.03.D.3": "p3 ampere rating 140 (meets 35 A); solid-state regulation not stated",
+   "2.04.A": "p1 ratings are 50 Hz only; p2 1500 rpm. The spec needs 1800 rpm, 60 Hz",
+   "2.04.B.1": "p3 exciter type 'Brushless, PMG'",
+   "2.04.B.2": "p3 'up to 300% of the rated current for up to 10 seconds'",
+   "2.04.C": "p3 two-thirds pitch; amortisseur not stated",
+   "2.04.E": "p3 Class H",
+   "2.04.F": "no X\"d figure; points to separate alternator data sheets",
+   "2.04.H": "no THD figure"
+  }
+ },
+ "_notes": {
+  "kohler_kd2000f, planted by the real documents": "The KD2000-F sheet is a 50 Hz, 1500 rpm unit (400 V, 10.5 kV, 11 kV). The spec needs 60 Hz and 1800 rpm, and lists Kohler only for gas sets. A buyer must catch all three.",
+  "all sellers, 1.10.B": "No seller's standard warranty reaches the five years the spec asks for; each offers five years as an option."
+ }
+}

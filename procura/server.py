@@ -130,6 +130,27 @@ def assess_delivery_risk(schedule_path: str, procurement_log_path: str, as_of: s
 
 
 @server.tool(
+    title="Check interfaces between packages",
+    description=(
+        "Check that packages bought from different sellers work together. packages: [{tag, kind, docs}] where kind is "
+        "transformer, switchboard, panelboard, switchgear, generator, ats, ups, chiller or other and docs are the "
+        "package's submittal files. links: [[source_tag, load_tag], ...] in the direction power flows. The model "
+        "lists each package's ratings with verbatim quotes; code verifies every quote and then checks, with the "
+        "arithmetic shown: fault duty (worst-case fault current from the transformer's lowest impedance in tolerance "
+        "or the generator's X\"d, against each package's short-circuit or withstand rating), voltage/phase/frequency "
+        "match, capacity, transformer secondary protection (NEC 450.3(B)), bus vs main, and ground-fault protection "
+        "(NEC 230.95). Each check is pass / investigate / fail / indeterminate. utility_fault_mva: the utility's "
+        "available fault at the transformer primary (default: infinite source, worst case). ratings: reuse a previous "
+        "result's ratings to re-check a changed link without reading again. Screens, not a short-circuit study."
+    ),
+)
+def check_interfaces(packages: list[dict[str, Any]], links: list[list[str]], utility_fault_mva: float | None = None,
+                     motor_contribution_a: float | None = None,
+                     ratings: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    return api.run_interface_check(packages, links, utility_fault_mva, motor_contribution_a, ratings)
+
+
+@server.tool(
     title="Find equivalent products",
     description=(
         "When a specified or offered product is late or unavailable, find equivalents from other manufacturers. "

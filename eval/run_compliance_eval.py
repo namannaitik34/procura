@@ -31,6 +31,9 @@ sys.path.insert(0, str(ROOT))
 from procura import api  # noqa: E402
 from procura.llm import default_llm  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "eval"))
+import recheck_quotes as recheck  # noqa: E402
+
 SEVERITY = ["deviates", "missing", "needs_review", "complies"]
 PROBLEM = {"deviates", "missing"}
 
@@ -58,10 +61,48 @@ def section_status(findings: list[dict], keys: set[str] | None = None) -> dict[s
     return out
 
 
+def check_freeze(gold_path: Path) -> str | None:
+    """A blind set has <gold>_freeze.json: the git hashes of the code, labels and settings it was frozen with.
+    Returns None when the checkout matches it exactly (nothing changed, nothing uncommitted), else what differs.
+    Runs before any model call, so a changed checkout costs nothing."""
+    import os
+    import subprocess
+
+    fz_path = gold_path.with_name(gold_path.stem + "_freeze.json")
+    if not fz_path.exists():
+        return None
+    fz = json.loads(fz_path.read_text(encoding="utf-8"))
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+    try:
+        problems = []
+        for path, want in fz["paths"].items():
+            have = git("rev-parse", f"HEAD:{path}")
+            if have != want:
+                problems.append(f"{path} differs from the frozen version")
+            elif git("status", "--porcelain", "--", path):
+                problems.append(f"{path} has uncommitted changes")
+    except (OSError, subprocess.CalledProcessError) as e:
+        return f"could not read git to verify the freeze ({e})"
+    for var, want in fz.get("settings", {}).items():
+        if os.getenv(var, want) != want:
+            problems.append(f"{var} is set to {os.getenv(var)!r}; the freeze uses {want!r}")
+    if problems:
+        return "; ".join(problems)
+    print(f"Frozen code verified: commit {fz['commit'][:12]}, frozen {fz['frozen_at']}")
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=str(ROOT / "eval" / "gold" / "project_alpha_compliance.json"))
     a = ap.parse_args()
+    bad = check_freeze(Path(a.gold))
+    if bad:
+        print(f"NOT RUN: this is a blind set and the checkout does not match its freeze record: {bad}")
+        return 2
     gold = json.loads(Path(a.gold).read_text(encoding="utf-8"))
     spec = str(ROOT / gold["spec"])
     sub_dir = Path(spec.split("#")[0]).parents[1] / "submittals"
@@ -73,14 +114,28 @@ def main() -> int:
         return [str(sub_dir / f"{vendor}.md")]
 
     llm = default_llm()  # PROCURA_BACKEND=local scores the open-weight model on the same gold answers
-    reqs = api.run_extract_requirements(spec, llm=llm)["result"]["requirements"]
+    extraction = api.run_extract_requirements(spec, llm=llm)["result"]
+    reqs = extraction["requirements"]
 
     tot = dict(n=0, correct=0, gold_prob=0, caught=0, flagged=0, flagged_ok=0, false_approve=0,
-               unverified=0, evidence=0)
+               unverified=0, evidence=0, rechecked=0)
     rows = []
+    recheck_cache: dict[Path, list[str]] = {}
+    recheck_bad: list[str] = []
     for vendor, labels in gold["vendors"].items():
         out = api.run_compliance(spec, seller_docs(vendor), vendor, requirements=reqs, llm=llm)
         got = section_status(out["result"]["findings"], set(labels) if gold.get("match") == "prefix" else None)
+        # second opinion on every quote Procura trusted, from code that shares nothing with procura/grounding.py
+        doc_files = {Path(d.split("#")[0]).stem: Path(d.split("#")[0]) for d in [spec, *seller_docs(vendor)]}
+        for s in recheck.sources(out):
+            if s.get("verified") is True and s.get("quote") and s.get("page") and s["doc_id"] in doc_files:
+                path = doc_files[s["doc_id"]]
+                if path not in recheck_cache:
+                    recheck_cache[path] = recheck.read_pages(path)
+                ok, why = recheck.on_page(recheck_cache[path], int(s["page"]), s["quote"])
+                tot["rechecked"] += 1
+                if not ok:
+                    recheck_bad.append(f"  {vendor} {s['doc_id']} p{s['page']}: {why}: {s['quote'][:100]!r}")
         for f in out["result"]["findings"]:
             for e in f["evidence"]:
                 tot["evidence"] += 1
@@ -109,7 +164,12 @@ def main() -> int:
     print(f"Problem recall:         {pct(tot['caught'], tot['gold_prob'])}")
     print(f"Problem precision:      {pct(tot['flagged_ok'], tot['flagged'])}")
     print(f"False approvals:        {tot['false_approve']}")
+    print(f"Spec coverage:          {extraction['coverage']['statement']}")
     print(f"Unverified evidence:    {tot['unverified']} of {tot['evidence']} quotes (caught, not trusted)")
+    print(f"Independent re-check:   {tot['rechecked'] - len(recheck_bad)} of {tot['rechecked']} verified quotes "
+          f"confirmed by eval/recheck_quotes.py")
+    for line in recheck_bad:
+        print(line)
     print(f"LLM calls / tokens:     {llm.usage.calls} / {llm.usage.input_tokens} in, {llm.usage.output_tokens} out")
     print(f"Cost (USD):             {llm.usage.cost_usd}")
     print(f"Total LLM latency (s):  {llm.usage.latency_s:.1f}")

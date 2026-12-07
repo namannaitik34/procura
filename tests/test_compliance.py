@@ -84,7 +84,11 @@ def test_vendor_c_normalised_units_comply(data_dir):
     f = out["result"]["findings"][0]
     assert f["status"] == "complies" and f["evidence_level"] == "normalized" and f["confidence"] >= 0.9
     assert out["result"]["recommendation"] == "approve"
-    assert out["needs_human"] is False
+    # the fake extraction kept 1 requirement of a 23-paragraph spec: the coverage proof catches the gap
+    cov = out["result"]["coverage"]
+    assert cov["covered"] == 1 and cov["normative"] > 20 and "2.2.C" not in [u["label"] for u in cov["uncovered"]]
+    assert out["needs_human"] is True
+    assert [r for r in out["human_review_reasons"] if not r.startswith("Spec coverage:")] == []
 
 
 def test_requirements_reuse_skips_extraction(data_dir):

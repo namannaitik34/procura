@@ -1,0 +1,10 @@
+{
+  "_about": "Synthetic interface-check example. Utility transformer T-1 feeds MSB-1; MSB-1 and generator G-1 feed ATS-1.",
+  "packages": [
+    {"tag": "T-1", "kind": "transformer", "docs": ["data/interfaces_example/xfmr_t1.md"]},
+    {"tag": "MSB-1", "kind": "switchboard", "docs": ["data/interfaces_example/swbd_msb1.md"]},
+    {"tag": "G-1", "kind": "generator", "docs": ["data/interfaces_example/gen_g1.md"]},
+    {"tag": "ATS-1", "kind": "ats", "docs": ["data/interfaces_example/ats_1.md"]}
+  ],
+  "links": [["T-1", "MSB-1"], ["MSB-1", "ATS-1"], ["G-1", "ATS-1"]]
+}

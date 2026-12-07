@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .coverage import spec_coverage
 from .ingest import load_document
 from .llm import LLM, default_llm
 from .runlog import record
@@ -165,14 +166,16 @@ def run_extract_requirements(spec_path: str, llm: LLM | None = None) -> dict[str
     m = llm.usage.mark()
     spec = load_document(spec_path)
     reqs, rejected = compliance.extract_requirements(spec, llm)
+    cov = spec_coverage(spec, reqs)
+    reasons = rejected + ([f"Spec coverage: {cov['statement']}"] if cov["uncovered"] else [])
     env = Envelope(
         specialist="spec_requirements",
         result={"spec_doc_id": spec.doc_id, "requirements": [r.model_dump(mode="json") for r in reqs],
-                "rejected": rejected},
+                "rejected": rejected, "coverage": cov},
         sources=[r.source for r in reqs],
         confidence=1.0 if not rejected else round(len(reqs) / (len(reqs) + len(rejected)), 2),
-        needs_human=bool(rejected),
-        human_review_reasons=rejected,
+        needs_human=bool(reasons),
+        human_review_reasons=reasons,
         meta=compliance._meta(llm, t0, m),
     )
     out = env.model_dump(mode="json")
@@ -207,6 +210,33 @@ def run_prequalification(
     out["run_id"] = record(pq.SPECIALIST, {"documents": document_paths, "vendor_id": vendor_id,
                                            "criteria": str(criteria_path or PREQUAL_CRITERIA), "as_of": as_of,
                                            "with_leveling": leveling is not None}, out, llm.usage.since(m).log)
+    return out
+
+
+def run_interface_check(
+    packages: list[dict[str, Any]],
+    links: list[list[str]],
+    utility_fault_mva: float | None = None,
+    motor_contribution_a: float | None = None,
+    ratings: list[dict[str, Any]] | None = None,
+    llm: LLM | None = None,
+) -> dict[str, Any]:
+    """Check the connections between packages. packages: [{"tag": "XFMR-1", "kind": "transformer", "docs": [paths]}];
+    links: [[source_tag, load_tag], ...]. ratings: a previous run's result.ratings, to re-check without reading."""
+    from .schemas import Rating
+    from .specialists import interfaces
+
+    llm = llm or default_llm()
+    m = llm.usage.mark()
+    docs = {} if ratings is not None else {p["tag"]: [load_document(d) for d in p.get("docs", [])] for p in packages}
+    env = interfaces.check_interfaces(
+        packages, docs, links, llm, utility_fault_mva=utility_fault_mva, motor_contribution_a=motor_contribution_a,
+        ratings=None if ratings is None else [Rating.model_validate(r) for r in ratings])
+    out = env.model_dump(mode="json")
+    out["run_id"] = record(interfaces.SPECIALIST, {"packages": packages, "links": links,
+                                                   "utility_fault_mva": utility_fault_mva,
+                                                   "motor_contribution_a": motor_contribution_a,
+                                                   "reused_ratings": ratings is not None}, out, llm.usage.since(m).log)
     return out
 
 

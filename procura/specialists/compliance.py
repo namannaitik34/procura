@@ -19,6 +19,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from ..coverage import spec_coverage
 from ..grounding import ground_source, normalize, verify_quote
 from ..ingest import Document
 from ..llm import LLM, LLMRefusal
@@ -335,8 +336,12 @@ def check_compliance(
 
     try:
         rejected: list[str] = []
+        coverage = None
         if requirements is None:
             requirements, rejected = extract_requirements(spec, llm, include_eligibility)
+            coverage = spec_coverage(spec, requirements)
+            if coverage["uncovered"]:
+                rejected.append(f"Spec coverage: {coverage['statement']}")
         reasons += rejected
 
         req_lines = "\n".join(
@@ -370,6 +375,7 @@ def check_compliance(
         package=package or spec.title, vendor=vendor, spec_doc_id=spec.doc_id,
         submittal_doc_ids=[d.doc_id for d in submittals], findings=findings, summary=summary,
         critical_deviations=crit_bad, recommendation=rec, language=results_language(requirements),
+        coverage=coverage,
     )
 
     for f in findings:

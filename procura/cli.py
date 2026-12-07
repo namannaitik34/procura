@@ -66,6 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     fv.add_argument("--exclude", action="append", default=[], help="company already known (repeatable)")
     fv.add_argument("--library", help="search this folder instead of the web")
 
+    it = sub.add_parser("interfaces", help="check the connections between packages (fault duty, voltage, ...)")
+    it.add_argument("--project", required=True, help='JSON: {"packages": [{"tag", "kind", "docs": [...]}], '
+                    '"links": [[source, load], ...], "utility_fault_mva": optional}')
+    it.add_argument("--ratings", help="a previous interfaces result JSON: re-check its ratings without reading")
+
     a = p.parse_args(argv)
     from .offline import enforce_if_offline
 
@@ -82,6 +87,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "suppliers":
         out = api.run_vendor_discovery(a.trade, a.region, a.must_have, a.exclude, library=a.library)
+        json.dump(out, sys.stdout, indent=2)
+        print()
+        return 0
+    if a.cmd == "interfaces":
+        with open(a.project, encoding="utf-8") as f:
+            proj = json.load(f)
+        ratings = None
+        if a.ratings:
+            with open(a.ratings, encoding="utf-8") as f:
+                ratings = json.load(f)["result"]["ratings"]
+        out = api.run_interface_check(proj["packages"], proj["links"], proj.get("utility_fault_mva"),
+                                      proj.get("motor_contribution_a"), ratings)
         json.dump(out, sys.stdout, indent=2)
         print()
         return 0

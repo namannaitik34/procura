@@ -1,0 +1,17 @@
+# docker compose up   ->  http://127.0.0.1:8765
+# Live runs: put ANTHROPIC_API_KEY (and PROCURA_ACCESS_CODE if others can reach the port) in your shell or a .env file.
+services:
+  procura:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      PROCURA_ACCESS_CODE: ${PROCURA_ACCESS_CODE:-}
+      PROCURA_MODEL: ${PROCURA_MODEL:-claude-opus-5-5}
+    volumes:
+      - procura-runs:/app/runs   # the audit log of every run survives a restart
+    restart: unless-stopped
+
+volumes:
+  procura-runs:

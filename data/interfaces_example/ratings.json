@@ -1,0 +1,319 @@
+{
+ "_about": "Ratings for data/interfaces_example, written by hand from the four synthetic data sheets so the interface check can be tried with no model and no key. Every quote is re-checked against the files in CI (eval/recheck_quotes.py).",
+ "result": {
+  "ratings": [
+   {
+    "package": "T-1",
+    "name": "kva",
+    "value": "2500 kVA",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Rating: 2500 kVA, 3-phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "T-1",
+    "name": "primary_voltage",
+    "value": "13.8 kV",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Primary: 13.8 kV delta.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "T-1",
+    "name": "secondary_voltage",
+    "value": "480Y/277 V",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Secondary: 480Y/277 V, solidly grounded neutral.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "T-1",
+    "name": "phases",
+    "value": "3-phase",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Rating: 2500 kVA, 3-phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "T-1",
+    "name": "frequency",
+    "value": "60 Hz",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Rating: 2500 kVA, 3-phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "T-1",
+    "name": "impedance",
+    "value": "5.75 %",
+    "source": {
+     "doc_id": "xfmr_t1",
+     "page": 1,
+     "quote": "Impedance: 5.75 % at rated kVA",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "voltage",
+    "value": "480Y/277 V",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "System: 480Y/277 V, 3 phase, 4 wire, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "phases",
+    "value": "3 phase",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "System: 480Y/277 V, 3 phase, 4 wire, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "frequency",
+    "value": "60 Hz",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "System: 480Y/277 V, 3 phase, 4 wire, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "bus_ampacity",
+    "value": "4000 A",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "Main bus: 4000 A copper, silver-plated.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "main_device",
+    "value": "4000 A",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "Main device: 4000 A insulated-case circuit breaker, LSIG trip.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "sccr",
+    "value": "65 kA",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "Short-circuit current rating: 65 kA symmetrical at 480 V, fully rated.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "MSB-1",
+    "name": "ground_fault_protection",
+    "value": "integral to the main breaker trip unit",
+    "source": {
+     "doc_id": "swbd_msb1",
+     "page": 1,
+     "quote": "Ground fault protection: integral to the main breaker trip unit.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "kw",
+    "value": "2000 kW",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Standby rating: 2000 kW at 0.8 power factor.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "power_factor",
+    "value": "0.8",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Standby rating: 2000 kW at 0.8 power factor.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "voltage",
+    "value": "480 V",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Output: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "phases",
+    "value": "3 phase",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Output: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "frequency",
+    "value": "60 Hz",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Output: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "G-1",
+    "name": "subtransient_reactance",
+    "value": "0.14 per unit",
+    "source": {
+     "doc_id": "gen_g1",
+     "page": 1,
+     "quote": "Alternator subtransient reactance X\"d: 0.14 per unit.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "ATS-1",
+    "name": "voltage",
+    "value": "480 V",
+    "source": {
+     "doc_id": "ats_1",
+     "page": 1,
+     "quote": "Rated voltage: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "ATS-1",
+    "name": "phases",
+    "value": "3 phase",
+    "source": {
+     "doc_id": "ats_1",
+     "page": 1,
+     "quote": "Rated voltage: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "ATS-1",
+    "name": "frequency",
+    "value": "60 Hz",
+    "source": {
+     "doc_id": "ats_1",
+     "page": 1,
+     "quote": "Rated voltage: 480 V, 3 phase, 60 Hz.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "ATS-1",
+    "name": "rated_current",
+    "value": "2600 A",
+    "source": {
+     "doc_id": "ats_1",
+     "page": 1,
+     "quote": "Continuous current rating: 2600 A.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   },
+   {
+    "package": "ATS-1",
+    "name": "sccr",
+    "value": "65 kA",
+    "source": {
+     "doc_id": "ats_1",
+     "page": 1,
+     "quote": "Withstand and closing rating: 65 kA for 3 cycles with any breaker.",
+     "verified": true
+    },
+    "used": true,
+    "note": null
+   }
+  ]
+ }
+}

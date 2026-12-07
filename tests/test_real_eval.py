@@ -64,7 +64,7 @@ def test_prefix_matching_takes_worst_status():
 def test_real_gold_matches_sources():
     sources = json.loads((ROOT / "data" / "real" / "sources.json").read_text(encoding="utf-8"))
     files = {d["file"] for d in sources["documents"].values()}
-    for name in ("real_swbd",):  # real_gen is added once its labels exist
+    for name in ("real_swbd", "real_gen"):
         gold = json.loads((ROOT / "eval" / "gold" / f"{name}_compliance.json").read_text(encoding="utf-8"))
         assert gold["match"] == "prefix" and set(gold["sellers"]) == set(gold["vendors"])
         assert set(gold["sellers"]) == set(sources["sets"][name]["sellers"])
@@ -117,3 +117,30 @@ def test_extraction_prompt_keeps_choice_lists_whole():
     from procura.specialists.compliance import EXTRACT_SYSTEM
 
     assert "Choices are not lists to split" in EXTRACT_SYSTEM and "operator 'in'" in EXTRACT_SYSTEM
+
+
+def test_freeze_check_blocks_a_changed_checkout(tmp_path, monkeypatch):
+    import json as _json
+    import subprocess
+
+    ev = _scorer()
+    gold = tmp_path / "x_compliance.json"
+    gold.write_text("{}", encoding="utf-8")
+    assert ev.check_freeze(gold) is None                              # no freeze record: not a blind set
+    try:
+        real = subprocess.run(["git", "rev-parse", "HEAD:pyproject.toml"], cwd=ev.ROOT, capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return                                                         # not a git checkout (e.g. inside Docker)
+    rec = {"commit": "0" * 40, "frozen_at": "2026-12-07", "paths": {"pyproject.toml": "0" * 40},
+           "settings": {"PROCURA_MODEL": "claude-opus-5-5"}}
+    (tmp_path / "x_compliance_freeze.json").write_text(_json.dumps(rec), encoding="utf-8")
+    assert "differs from the frozen version" in ev.check_freeze(gold)
+    rec["paths"]["pyproject.toml"] = real
+    (tmp_path / "x_compliance_freeze.json").write_text(_json.dumps(rec), encoding="utf-8")
+    monkeypatch.setenv("PROCURA_MODEL", "claude-sonnet-5-5")
+    assert "PROCURA_MODEL" in ev.check_freeze(gold)
+    monkeypatch.delenv("PROCURA_MODEL")
+    if not subprocess.run(["git", "status", "--porcelain", "--", "pyproject.toml"], cwd=ev.ROOT,
+                          capture_output=True, text=True).stdout.strip():
+        assert ev.check_freeze(gold) is None

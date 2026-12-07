@@ -155,6 +155,8 @@ class ComplianceReport(BaseModel):
     recommendation: Literal["approve", "approve_as_noted", "revise_and_resubmit", "reject", "needs_review"]
     language: Optional[str] = Field(default=None, description="Language results are also given in (the spec's), "
                                                               "or null when everything is English")
+    coverage: Optional[dict[str, Any]] = Field(default=None, description="Spec coverage (procura.coverage) when this "
+                                               "run extracted the requirements")
 
 
 # --------------------------------------------------------------------------
@@ -362,3 +364,47 @@ class PrequalReport(BaseModel):
                                          "approves before anything is sent")
     award_check: Optional[str] = Field(default=None, description="Set when a leveling result was given: whether "
                                        "its recommended award can stand")
+
+
+# ---------------------------------------------------------------------------
+# Interface checks (between packages)
+# ---------------------------------------------------------------------------
+
+
+class InterfaceStatus(str, Enum):
+    PASS = "pass"
+    INVESTIGATE = "investigate"  # may be fine, but depends on something the documents do not settle
+    FAIL = "fail"
+    INDETERMINATE = "indeterminate"  # a rating needed for the check is not in the documents
+
+
+class Rating(BaseModel):
+    package: str
+    name: str = Field(description="One of the rating names in procura.specialists.interfaces.RATINGS")
+    value: str = Field(description="As the document states it, with units")
+    source: Source
+    used: bool = Field(default=True, description="False when the quote or the value could not be verified")
+    note: Optional[str] = None
+
+
+class InterfaceCheck(BaseModel):
+    check_id: str
+    check: str = Field(description="e.g. 'fault_duty', 'voltage_match', 'secondary_protection'")
+    between: list[str] = Field(description="Package tags: [source, load], or one tag for a check on one package")
+    status: InterfaceStatus
+    detail: str = Field(description="The arithmetic, with every number shown")
+    basis: str = Field(description="The engineering rule or standard the check follows")
+    assumptions: list[str] = Field(default_factory=list)
+    inputs: list[Source] = Field(default_factory=list, description="The verified quotes the check used")
+
+
+class InterfaceReport(BaseModel):
+    packages: dict[str, str] = Field(description="Package tag -> kind")
+    links: list[list[str]] = Field(description="[source, load] pairs: power flows from the first to the second")
+    ratings: list[Rating]
+    available_fault_a: dict[str, Optional[float]] = Field(
+        default_factory=dict, description="Worst-case symmetrical fault current at each package's line terminals")
+    checks: list[InterfaceCheck]
+    summary: dict[str, int] = Field(default_factory=dict)
+    decision: Literal["coordinated", "investigate", "conflict", "incomplete"]
+    not_checked: list[str] = Field(default_factory=list, description="What this specialist does not cover")

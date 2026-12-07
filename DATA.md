@@ -40,6 +40,14 @@ website is **invented** (websites use the reserved `.example` domain).
 | `vendors/gulf_coast_ema_members.md` | Association member list | state written "TX"; an installer without UL 891 |
 | `vendors/pecos_switchgear_about.md` | Company page | the same company as in the member list: must be merged, not counted twice |
 
+## Interface-check example (`data/interfaces_example/`)
+
+Synthetic, written for this project. Four one-page data sheets from fictional sellers: a 2500 kVA 13.8 kV to
+480Y/277 V transformer (T-1), a 4000 A 65 kA switchboard (MSB-1), a 2000 kW standby generator (G-1) and a 2600 A
+transfer switch (ATS-1). `project.json` says which feeds which. `ratings.json` holds their ratings written by hand,
+so the check runs with no model; every quote in it is re-checked against the four files in CI. The transfer switch
+is planted too small for the generator (2600 A against 3,007 A).
+
 ## Reference tables (`data/reference/`)
 
 | File | What it is |
