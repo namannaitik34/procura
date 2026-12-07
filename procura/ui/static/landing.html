@@ -58,8 +58,8 @@
         <a class="key big" href="/app#demo">See the demo results</a>
       </div>
       <dl class="spec-row">
-        <div><dt>Accuracy, unseen documents</dt><dd>100%</dd></div>
-        <div><dt>False approvals</dt><dd>0</dd></div>
+        <div><dt>Accuracy, blind real documents</dt><dd>86%</dd></div>
+        <div><dt>False approvals, 165 checks</dt><dd>3</dd></div>
         <div><dt>Per full run</dt><dd>$0.66</dd></div>
       </dl>
     </div>
@@ -226,14 +226,15 @@
 <section class="sec tight" id="numbers">
   <div class="in">
     <div class="head"><p class="label"><span class="idx">05</span>By the numbers</p>
-      <h2>Measured on a project the prompts never saw</h2></div>
+      <h2>Measured on real documents the code never saw</h2></div>
     <div class="readouts">
-      <div><b>100%</b><span>compliance accuracy on the held-out project (54 of 54), first run on frozen code</span></div>
-      <div><b>0</b><span>false approvals: no real problem was ever marked “complies”</span></div>
+      <div><b>86%</b><span>compliance accuracy on three blind sets of real public specs and seller sheets (142 of 165: generators 94%, transformers 81%, UPS 80%), scored once on frozen code</span></div>
+      <div><b>3</b><span>false approvals in those 165 checks, each one named in the README; 97% of real problems caught</span></div>
       <div><b>14/14</b><span>end-to-end chain checks pass (12/14 on the first run, also published)</span></div>
       <div><b>~3 min</b><span>and $0.66 for compliance and leveling of three sellers</span></div>
     </div>
-    <p class="fine">Demo and test projects use synthetic documents with fictional vendors, labelled as such. Full method and
+    <p class="fine">The blind sets use public documents from Chicago Public Schools and seven manufacturers. Demo and test projects
+      use synthetic documents with fictional vendors, labelled as such. Full method and
       every run in the <a href="https://github.com/namannaitik34/procura#tests-and-evaluation" target="_blank" rel="noopener">README</a>.</p>
   </div>
 </section>
@@ -307,7 +308,7 @@
           <tr><td>Steps chained: compliance → bids → schedule</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
           <tr><td>Exact page quoted for every answer</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
           <tr><td>Quotes and numbers re-checked by code</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
-          <tr><td>Accuracy published on unseen documents</td><td class="us">✓ 54/54</td><td class="n">Not shown</td><td class="n">Vendor-reported gains</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
+          <tr><td>Accuracy published on unseen documents</td><td class="us">✓ 3 blind sets, 86%</td><td class="n">Not shown</td><td class="n">Vendor-reported gains</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
           <tr><td>Callable by another AI agent (MCP)</td><td class="us">✓</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td><td class="n">Not shown</td></tr>
         </tbody>
       </table>
