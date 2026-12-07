@@ -14,6 +14,7 @@ from evidence it has verified.
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Literal, Optional
 
@@ -33,7 +34,7 @@ from ..schemas import (
     RunMeta,
     Source,
 )
-from ..units import compare, guess_decimal, parse_quantities
+from ..units import _NUM, _QTY, compare, guess_decimal, parse_quantities, parse_quantity, to_float
 
 LANG_NAMES = {"de": "German", "ru": "Russian", "uk": "Ukrainian", "fr": "French", "es": "Spanish", "it": "Italian",
               "pl": "Polish", "nl": "Dutch", "pt": "Portuguese", "cs": "Czech", "ro": "Romanian", "tr": "Turkish",
@@ -176,7 +177,41 @@ def _value_in_quote(value: str | None, quote: str | None, decimal: str | None = 
         return True
     vq = parse_quantities(value, decimal)
     qq = parse_quantities(quote, decimal)
-    return any(abs(a.value - b.value) < 1e-6 and a.dimension == b.dimension for a in vq for b in qq)
+    if any(abs(a.value - b.value) < 1e-6 and a.dimension == b.dimension for a in vq for b in qq):
+        return True
+    return bool(vq) and _table_value(vq[0], value, quote, decimal)
+
+
+_QUOTE_NUM = re.compile(rf"(?<![\w.,])(?:{_NUM})(?![\w]|[.,]\d)")
+_UNIT_WORD = re.compile(r"[^\W\d_]+(?:/[^\W\d_]+)?")
+
+
+def _table_value(q, value: str, quote: str, decimal: str | None) -> bool:
+    """A spec-sheet table prints the unit in the row or column header and the number on its own:
+    'Piston Speed ft/min (m/min) 2,126 (648)', 'Volts (DC) 24'. The value's number must stand alone in the quote
+    (not attached to some other unit: '100 kA' never matches '100 A'), and the quote must name a unit of the same
+    kind (a header word such as 'Volts' or 'ft/min')."""
+    m = re.search(_NUM, value)
+    if not m:
+        return False
+    try:
+        want = to_float(m.group(0), decimal)
+    except ValueError:
+        return False
+    bare = False
+    for n in _QUOTE_NUM.finditer(quote):
+        try:
+            if abs(to_float(n.group(0), decimal) - want) > 1e-9:
+                continue
+        except ValueError:
+            continue
+        if _QTY.match(quote, n.start()):
+            continue  # this number carries its own (different) unit
+        bare = True
+        break
+    if not bare:
+        return False
+    return any((u := parse_quantity("1 " + w)) and u.dimension == q.dimension for w in _UNIT_WORD.findall(quote))
 
 
 ELIGIBILITY_ADDON = """

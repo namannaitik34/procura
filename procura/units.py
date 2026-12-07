@@ -37,6 +37,9 @@ _UNITS: dict[str, tuple[str, float]] = {
     "мм": ("length", 1), "см": ("length", 10), "м": ("length", 1000),
     "in": ("length", 25.4), "inch": ("length", 25.4), "inches": ("length", 25.4), '"': ("length", 25.4),
     "ft": ("length", 304.8), "feet": ("length", 304.8),
+    # speed (m/s), e.g. an engine's piston speed
+    "ft/min": ("speed", 0.00508), "fpm": ("speed", 0.00508), "m/min": ("speed", 1 / 60), "m/s": ("speed", 1),
+    "ft/s": ("speed", 0.3048),
     # mass (kg)
     "kg": ("mass", 1), "lb": ("mass", 0.45359237), "lbs": ("mass", 0.45359237), "кг": ("mass", 1),
     # temperature (C)  ("°С" written with a Cyrillic С is folded to "°C" before parsing)
@@ -76,7 +79,8 @@ _CASE_SENSITIVE = {"А": ("current", 1), "В": ("voltage", 1)}
 # A number in any common format: 1250 | 1,250 | 1.250 | 1 250 | 1'250 | 1250,5 | 1.250,5 | 1,250.5 | 12,50,000 (India)
 _NUM = (r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?"
         r"|\d{1,3}(?:[   '’.,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?")
-_LETTER_AFTER = r"(?![^\W\d_])"  # the unit must not run on into another word, in any script
+_LETTER_AFTER = r"(?![^\W\d_])(?!\s*/\s*[^\W\d_])"  # not into another word, and not "per" something: "2,126 ft/min"
+# is a speed, never 2,126 ft
 _UNIT_ALT = "|".join(re.escape(u) for u in sorted(_UNITS, key=len, reverse=True))
 _QTY = re.compile(
     rf"(?P<num>{_NUM})\s*(?:y/\d+\s*)?(?:°\s*)?(?:(?P<unit>{_UNIT_ALT})|(?-i:(?P<cs>[АВ])))\.?{_LETTER_AFTER}",

@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from procura import api
 from tests.conftest import FakeLLM
 
@@ -158,3 +160,22 @@ def test_long_requirement_lists_are_checked_in_batches(data_dir, monkeypatch):
     assert [c["task"] for c in llm.usage.log] == ["evaluate_Westmark_part1", "evaluate_Westmark_part2",
                                                   "evaluate_Westmark_part3"]
     assert len(out["result"]["findings"]) == 3
+
+
+# Found by the blind run on real spec sheets: tables print the unit in the header and the number alone.
+@pytest.mark.parametrize("value,quote,ok", [
+    ("2,126 ft/min (648 m/min)", "Piston Speed ft/min (m/min) 2,126 (648)", True),   # Generac 2.03.B.6
+    ("24 V DC, negative ground", "Volts (DC) 24", True),                            # Kohler 2.03.D.1
+    ("100 kA", "Short circuit rating 100 A", False),     # the number carries a different unit
+    ("24 V", "Cylinders 24", False),                     # no unit of the same kind anywhere in the quote
+    ("2,126 ft/min", "Piston speed ft/min 2,127", False),
+])
+def test_value_in_table_quote(value, quote, ok):
+    from procura.specialists.compliance import _value_in_quote
+    assert _value_in_quote(value, quote) is ok
+
+
+def test_per_minute_is_a_speed_not_a_length():
+    from procura.units import compare, parse_quantities
+    assert [q.dimension for q in parse_quantities("2,126 ft/min (648 m/min)")] == ["speed", "speed"]
+    assert compare("2250 fpm", "<=", "2,126 ft/min").ok

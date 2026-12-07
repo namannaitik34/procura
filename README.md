@@ -771,8 +771,11 @@ deviations and the warranty shortfall for every seller.
 - **Generac 2.03.B.6 and Kohler 2.03.D.1: the code was too strict.** The model was right (piston speed 2,126 under
   2,250 fpm; 24 V negative ground), but it wrote the value in a different form from the quote ("2,126 ft/min (648
   m/min)" against "Piston Speed ft/min (m/min) 2,126 (648)"), so the value-in-quote check sent both to a person. Safe
-  direction, and fixable without loosening the check: compare the numbers, not the strings. Not fixed in the frozen
-  code.
+  direction. **Fixed after the run** (not in the frozen code; the score above stays as scored): a spec-sheet table
+  prints the unit in the header and the number alone, so the check now also accepts the value's number when it stands
+  alone in the quote and the quote names a unit of the same kind ("Volts", "ft/min"). A number that carries a
+  different unit still fails ("100 kA" never matches "100 A"). The same run showed "ft/min" was read as feet; per-minute
+  and per-second units are now speeds. Both cases are tests in `tests/test_compliance.py`.
 - **Cummins 2.02.V.1: our label was looser than our own rule.** The paragraph also asks for the factory emissions
   certificate with the submittal; the sheet states EPA Tier 2 certification but does not include the certificate, so
   the model said "missing". Under the strict rule that is right. The label stays as written; the score stays as
